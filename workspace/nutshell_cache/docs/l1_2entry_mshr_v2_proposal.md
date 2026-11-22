@@ -21,6 +21,12 @@ report and [`l1_miss_under_miss_v1_3_phase2_contract.md`](l1_miss_under_miss_v1_
 
 ## Goal and scope
 
+> The proposal text in this section was written before the v1.3 implementation.
+> Its statements that there is one issued miss per L1, that the second entry
+> waits in a queue, or that same-core Directory issue is not concurrent are
+> obsolete. Keep them as design history only. The current contract is in
+> `cache_v1.3_nonblocking_l1_spec.md` and the Phase 2 contract.
+
 Each of the two L1s may retain two different-line CPU misses concurrently, so
 the subsystem can accept and track four independent CPU miss requests before
 the first response completes. Each L1 still has one MESI controller. Its first

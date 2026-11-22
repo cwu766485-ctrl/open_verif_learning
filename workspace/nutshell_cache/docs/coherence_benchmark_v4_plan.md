@@ -1,5 +1,9 @@
 # Dual-L1 MESI Cache Benchmark v4 Plan
 
+> Benchmark v4 is the immutable v1.1-era Cache-only workload/results set. Its
+> blocking-L1 assumptions and measurements are historical, not a v1.3
+> Miss-under-Miss comparison. Keep new v1.3 A/B results in a separate report.
+
 ## Scope
 
 Benchmark v4 measures the Cache subsystem through two LSU agents and the
@@ -8,11 +12,11 @@ CPI, MPKI, CoreMark, and application-level performance are out of scope. The
 results are RTL simulation cycles and modeled memory traffic, not silicon
 frequency, physical DRAM bandwidth, area, power, or PPA.
 
-The DUT uses two private 32 KiB, four-way L1 caches and an inclusive 256 KiB,
-eight-way shared L2/Directory. Refill MSHRs and Directory contexts are counted
-as distinct resources. L1 controllers remain blocking, and the L2 fill and
-coherence data paths have shared resources; reported concurrency is the
-measured behavior of this RTL and agent pair.
+The v1.1 DUT snapshot used two private 32 KiB, four-way L1 caches and an
+inclusive 256 KiB, eight-way shared L2/Directory. Refill MSHRs and Directory
+contexts were counted as distinct resources. That snapshot used blocking L1
+controllers; v1.3 has per-L1 miss contexts and separate targeted tests. Shared
+L2 fill/coherence resources remain constrained by the current RTL.
 
 ## Metric contract
 

@@ -1,5 +1,10 @@
 # RTL Performance Optimization: P0 Profile and P1 Hit-under-Miss
 
+> Historical P0/P1 design note. The limitation statements below predate the
+> v1.3 two-entry L1 miss-context implementation. They describe the older
+> optimization step only; current behavior and open constraints are in
+> `cache_v1.3_nonblocking_l1_spec.md`.
+
 ## Scope
 
 This change implements the first measured RTL optimization after profiling: a

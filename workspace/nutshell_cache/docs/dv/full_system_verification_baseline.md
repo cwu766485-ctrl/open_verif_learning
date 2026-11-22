@@ -1,5 +1,9 @@
 # Full-System Python/Toffee Verification — Baseline Freeze
 
+> Historical baseline frozen on 2026-11-01 for the pre-v1.3 design. Statements
+> below describe that baseline only; use the v1.3 specification, current test
+> plan, and SHA-bound run reports for current L1 miss-context behavior.
+
 Snapshot: 2026-11-01 (Asia/Singapore)
 Repository: `cwu766485-ctrl/open_verif_learning`, branch `cache_coherence`
 Project: `workspace/nutshell_cache`

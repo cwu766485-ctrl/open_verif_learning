@@ -1,4 +1,9 @@
-# NutShell Cache v1.1 Verification Release Candidate
+# NutShell Cache v1.1 Verification Release Candidate — Historical Report
+
+> This report is a v1.1 historical snapshot. Its architecture, CPU blocking
+> statements, coverage, and CI results are tied to the source SHAs listed below
+> and do not describe or sign off v1.3. Current v1.3 state is recorded in the
+> v1.3 specification and the clean-SHA verification report.
 
 **Decision: OPEN.** The existing v1.1 design has a substantial passing DV baseline, but the raw RTL coverage review is incomplete. This report is not an ASIC, FPGA, or tapeout sign-off.
 

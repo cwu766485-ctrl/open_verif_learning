@@ -3,6 +3,8 @@
 **文档版本**：v1.0.1 Frozen Candidate  
 **冻结日期**：2026-10-29（新加坡时间）  
 **设计状态**：v1.0.1 冻结候选，冻结范围为当前 RTL 可复现的协议与接口行为。双 L1 + 共享 L2/Directory 含 4 个 Directory context、4 个 refill MSHR、64-bit AXI4 line adapter 和 APB 性能 CSR。每份 L1 仍为 blocking；L2 数据/元数据/传输端口仲裁及同 L2 set ownership admission 仍限制并发。组件级 bounded formal 已通过；无界全子系统 formal 与物理 PPA 不属于本版本签核范围。
+
+> **历史版本说明：** 本文件冻结并描述 v1.0.1（2026-10-29）的设计状态。其“L1 blocking / 每核最多一笔未完成 miss”描述不适用于 v1.3；当前两-entry L1 miss-context 契约见 [`cache_v1.3_nonblocking_l1_spec.md`](cache_v1.3_nonblocking_l1_spec.md)。本文件保留为历史规格，不作为当前 RTL 状态来源。
 **现有仓库**：`cwu766485-ctrl/open_verif_learning`，分支 `cache_coherence`  
 **参考路径**：`workspace/nutshell_cache/`（已验证的单 L1 DCache）、`workspace/nutshell_src/`（NutShell Chisel SoC 源码）
 
@@ -383,9 +385,10 @@ ID 区分请求。MESI 子系统也配置四个 Directory context 和四个读 r
 不同地址的 refill 可以同时 outstanding，R beat 按 ID 分别收集；B 根据 BID 关联，
 允许不同 ID 的写响应乱序。AXI4 W 通道没有 WID，因此适配器按 AW 握手顺序缓存并
 发送完整 W burst。L2 fill/grant、Snoop、Put 和 writeback 仍是共享串行资源；同一
-L2 set 上有未完成 refill 时会阻止新的该 set miss，避免替换 way 冲突。两个 L1
-控制器各自仍只允许一个 blocking CPU miss，因此当前双 LSU 最多同时产生两笔 CPU
-miss；四个 MSHR 为更高并发请求源预留容量。系统级 reset 必须同时作用于 AXI
+L2 set 上有未完成 refill 时会阻止新的该 set miss，避免替换 way 冲突。（本段为
+v1.0.1 历史状态）控制器各自当时只允许一个 blocking CPU miss，因此双 LSU 最多同时
+产生两笔 CPU miss；四个 MSHR 为更高并发请求源预留容量。v1.3 将 L1 提升为每核两个
+miss context，具体接收/退休、替换和 Snoop 约束见 v1.3 规格。系统级 reset 必须同时作用于 AXI
 memory/interconnect，因为 AXI 本身没有取消已接受事务的通道。
 
 APB3 performance CSR 是只读寄存器窗口：`0x00` hit、`0x04` miss、`0x08` snoop、
@@ -536,7 +539,7 @@ SRAM 端口/bank/reset 映射见第 6.3 节；现有 `logic` 数组仍是行为�
 | P0 基线冻结 | 保存单 L1 RTL、修订 SPEC；解释 Probe 保留 Line；定位长冲突 Trace 超时 | 旧 pytest/coverage/formal 可复现，已知问题单独登记 |
 | P1 协议与 FSM | Coherence Protocol Package + 独立 MESI FSM + Directory FSM（无需真实 L2） | 全部合法稳态/暂态、One-Hot、Protocol Assert |
 | P2 双 L1 Coherence 子系统 | 双 L1、仲裁、Directory、L2 和阻塞式 Memory adapter 已连通；PutS/PutE/PutM 替换与 miss 重放已接入 | GetS/GetM/Upgrade、Owner Snoop、M/S/E replacement、并发、主要通道反压和 reset 定向用例通过 |
-| P3 AXI/APB 外部集成 | `CoherentCacheAxiSubsystem`、四笔 outstanding 的 64-bit 8-beat AXI4 adapter、只读 APB CSR；四笔事务 adapter 测试和带并发 refill 检查的 AXI RAM model 端到端压力回归加入 Make/CI | `coherence_bus_blocks`、`coherence_axi_e2e` 与 `coherence_axi_lint` 通过；Directory 与读 MSHR 容量 4，L1 仍 blocking |
+| P3 AXI/APB 外部集成（v1.0.1 时点） | `CoherentCacheAxiSubsystem`、四笔 outstanding 的 64-bit 8-beat AXI4 adapter、只读 APB CSR | 当时 Directory/读 MSHR 容量为 4、L1 blocking；v1.3 状态以 v1.3 规格及对应干净 SHA 的验证报告为准 |
 | P4 签收强化 | 子系统随机/断言、arbiter formal、Directory/L1 bounded safety checks 已建立 | 仍需无界控制器/全 subsystem formal、更多 corner/mutation/覆盖率与性能基线 |
 | P5 可选优化 | 每份 L1 多 MSHR/ICache/DMA/真实双核 | 新增 Spec、各级 Regression 与性能对照 |
 

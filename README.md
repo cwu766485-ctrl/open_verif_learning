@@ -1,63 +1,47 @@
-# Open Verify Learning Notes
+# NutShell Cache Verification Project
 
 [![NutShell Cache DV CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml/badge.svg?branch=codex%2Fnutshell-cache-dv)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml)
 
-这是基于[万众一芯开放验证](https://open-verify.cc/)新手任务的个人学习仓库：先用 Picker、Toffee 和 pytest 验证同步 FIFO，再完成 NutShell Cache 的验证实战。
+这是一个双核、目录式 MESI Cache 子系统及其 Python/Toffee 验证项目。架构包括每核 32 KiB L1、共享 inclusive L2 与 Directory、AXI4 line-memory adapter、MMIO 路径和 APB 性能 CSR。v1.3 为每个 L1 配置两个 miss context；设计和验证边界见 [`workspace/nutshell_cache/README.md`](workspace/nutshell_cache/README.md)。
 
-仓库保留可阅读、可复现的源码、测试、报告和学习笔记；本机虚拟环境、编译缓存、仿真库、波形和覆盖率原始数据均由 `.gitignore` 排除。
+当前分支以可复现验证和风险收敛为重点。基线完整回归已在 v1.3 sign-off 分支的 WP0 执行；本轮最终数字与签核状态将在 [`workspace/nutshell_cache/docs/dv/v1.3_signoff.md`](workspace/nutshell_cache/docs/dv/v1.3_signoff.md) 更新。此项目不代表芯片级 PPA、STA、真实 SRAM macro 或物理签核结果。
 
-## 内容
+## 项目导航
 
-| 目录 | 内容 |
+| 路径 | 内容 |
 | --- | --- |
-| `docs/` | 芯片验证基础、Picker、Toffee 及两个学习任务的中文笔记 |
-| `workspace/picker_fifo/` | 学习任务 1：Picker 生成 Python DUT，完成复位、读写及波形测试 |
-| `workspace/toffee_fifo/` | 学习任务 2：Toffee Bundle、Agent、参考模型、功能覆盖率 |
-| `workspace/nutshell_cache/` | 学习任务 3：果壳 Cache 的 Toffee/Picker 验证、功能测试、覆盖率和报告 |
-| `workspace/nutshell_src/` | NutShell Chisel/Scala 源码副本；Cache 已按公共类型、三级流水线和顶层连线拆分 |
+| [`workspace/nutshell_cache/rtl/`](workspace/nutshell_cache/rtl/) | Legacy L1 与 MESI Cache RTL |
+| [`workspace/nutshell_cache/dv/`](workspace/nutshell_cache/dv/) | Python/Toffee agents、monitor、reference model、scoreboard、checker 与 coverage |
+| [`workspace/nutshell_cache/tests/`](workspace/nutshell_cache/tests/) | pytest 功能、压力、litmus、MSHR 与集成验证入口 |
+| [`workspace/nutshell_cache/formal/`](workspace/nutshell_cache/formal/) | SymbiYosys harness、properties 与 mutation 目标 |
+| [`workspace/nutshell_cache/benchmarks/`](workspace/nutshell_cache/benchmarks/) | 固定 workload、Benchmark v3/v4 和独立 Miss-under-Miss A/B |
+| [`workspace/nutshell_cache/docs/`](workspace/nutshell_cache/docs/) | 规格、架构、验证计划、Benchmark 与签核文档 |
+| [`docs/`](docs/) | 万众一芯课程与开源验证学习笔记 |
+| [`workspace/picker_fifo/`](workspace/picker_fifo/) | Picker FIFO 入门练习 |
+| [`workspace/toffee_fifo/`](workspace/toffee_fifo/) | Toffee FIFO 入门练习 |
 
-## 已完成的验证
+## 验证方式
 
-- 同步 FIFO：32 bit 宽、深度 16、同步低有效复位。
-- Picker：导出 Python DUT，比较 `AsRiseWrite()` 与 `AsImmWrite()`，并生成 FST 波形。
-- Toffee：实现读/写/控制/内部状态 Bundle，FIFO Agent，Python `deque` 参考模型，以及功能覆盖率。
-- Toffee FIFO：4 个 pytest 用例通过；功能覆盖率为 13/13 bins（100%）。
-- 果壳 Cache：`make report` 通过 39/39 个 pytest cases，命中 37/37 功能覆盖目标；维护 RTL 原始行覆盖率 98.0%（845/862），waiver 调整后 100%（845/845），含生成 wrapper 的全源覆盖率 95.1%（1423/1496）。
-- Cache 验证覆盖复位/流水线排空、cold miss/refill/hit、写回、byte mask、MMIO 隔离、下游 backpressure、coherence probe、跨 line 访问和长随机序列。
-- NutShell Cache 源码：已完成 Chisel 源码级模块化，生成 RTL 的模块名按 ICache、DCache、L2Cache 角色区分。
-
-## 运行
-
-建议在 Ubuntu WSL 中使用。先按[万众一芯安装文档](https://open-verify.cc/mlvp/docs/quick-start/installer/)准备 Picker、Toffee、Python 和 Verilator 环境；本仓库不提交这些本机工具文件。
+Ubuntu/WSL 下先进入 Cache 工程并加载仓库工具环境：
 
 ```bash
-# 学习任务 1：Picker
-cd workspace/picker_fifo
-make test
-
-# 学习任务 2：Toffee
-cd ../toffee_fifo
-make test
-make report
-make clean
-
-# 学习任务 3：果壳 Cache
-cd ../nutshell_cache
-make report
+cd workspace/nutshell_cache
+source scripts/env.sh
+make doctor
+make COHERENCE_JOBS=2 coherence_verify
 ```
 
-课程 2 的 `make test` 会在需要时运行 `picker export`，生成本地 `generated/` DUT；课程 3 则复用它。
+Full-system、stress、formal、coverage 和 benchmark 的独立入口及其限制见 [Cache 项目 README](workspace/nutshell_cache/README.md) 和 [DV 文档](workspace/nutshell_cache/docs/dv/)。工具环境不提交到仓库；生成文件由各自的 clean target 和 `.gitignore` 管理。
 
-NutShell 源码重构和 Chisel→FIRRTL/CIRCT→Verilog 生成命令见 [`workspace/nutshell_src/CACHE_REFACTOR.md`](workspace/nutshell_src/CACHE_REFACTOR.md)。生成目录由 `.gitignore` 排除，可随时重新生成。
+## 学习记录
 
-提交材料索引见 [`workspace/SUBMISSION.md`](workspace/SUBMISSION.md)，Discussion #13 的可复制提交文字见 [`workspace/SUBMISSION_POST.md`](workspace/SUBMISSION_POST.md)。
+本仓库最初用于记录万众一芯开放验证新手任务：先学习 Picker、Toffee 和 pytest，再把这些工具用于 FIFO 和 Cache 验证。下列材料保留课程背景和提交资料，不是 Cache v1.3 验证状态的来源。
 
-## 学习资源与来源
+- [`docs/`](docs/)：芯片验证基础、Picker、Toffee 及课程笔记。
+- [`workspace/picker_fifo/`](workspace/picker_fifo/)：Picker 生成 Python DUT，测试复位、读写和波形。
+- [`workspace/toffee_fifo/`](workspace/toffee_fifo/)：Toffee Bundle、Agent、参考模型和功能覆盖率。
+- [`workspace/nutshell_src/`](workspace/nutshell_src/)：NutShell Chisel/Scala 源码副本及模块重构笔记。
+- [`workspace/SUBMISSION.md`](workspace/SUBMISSION.md)：提交材料索引。
+- [`workspace/SUBMISSION_POST.md`](workspace/SUBMISSION_POST.md)：Discussion #13 可复制提交文字。
 
-- [新手任务](https://open-verify.cc/beginner/task/)
-- [同步 FIFO 规格与参考 RTL](https://open-verify.cc/beginner/task/sync_fifo)
-- [学习任务 1：Picker](https://open-verify.cc/beginner/task/course/2-picker/)
-- [学习任务 2：Toffee](https://open-verify.cc/beginner/task/toffee/)
-- [XS-MLVP 开源组织](https://github.com/XS-MLVP)
-
-本仓库是个人学习笔记，不代表万众一芯官方项目或其背书。第三方材料的归属与许可见 [NOTICE.md](NOTICE.md)。
+课程来源：[万众一芯新手任务](https://open-verify.cc/beginner/task/)、[Picker](https://open-verify.cc/beginner/task/course/2-picker/)、[Toffee](https://open-verify.cc/beginner/task/toffee/) 和 [XS-MLVP](https://github.com/XS-MLVP)。本仓库为个人学习项目，不代表课程或开源组织的官方项目或背书。第三方材料的归属与许可见 [NOTICE.md](NOTICE.md)。

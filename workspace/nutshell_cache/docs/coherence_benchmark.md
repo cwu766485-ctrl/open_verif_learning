@@ -1,5 +1,10 @@
 # Dual-L1 MESI Cache Benchmarking
 
+> The v2–v4 workloads and results below are historical v1.1-era measurements
+> unless a section explicitly names a later source SHA. The old blocking-L1
+> throughput is not a v1.3 comparison. Keep v1.3 Miss-under-Miss A/B in its
+> own report and do not overwrite these data.
+
 ## Benchmark v4
 
 Benchmark v4 is the Cache-only performance suite. It measures L1 read/write
@@ -53,8 +58,9 @@ not a claim about physical DRAM.
 
 `make coherence_verify` includes the Python benchmark and the AXI top-level
 simulation in the full regression. The direct 4-outstanding AXI adapter stress
-is a separate test: the integrated dual-L1 CPU workload currently peaks at two
-simultaneous read bursts because each L1 controller is blocking.
+is a separate test. The original two-read-burst statement describes the
+historical v1.1 integrated workload; it is not the current v1.3 system peak.
+Consult the source-SHA-bound v1.3 run evidence for current layer occupancies.
 
 ## Workloads and checks
 

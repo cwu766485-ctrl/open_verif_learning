@@ -26,9 +26,15 @@ UVM-style separation of responsibilities; it is not SystemVerilog UVM.
 | Coverage | `FullSystemCoverage` and JSON plan | Counts checked events and crosses only after the corresponding checker succeeds |
 | Sequence/replay | `FullSystemRandomSequence`, `full_system_replay.py` | Seeded legal perturbation, dual-lane pairs, saved JSONL trace and CPU transaction replay |
 
-The CPU lanes are blocking at the architectural API. The driver may issue two
-lanes together and can retire one response while continuing to offer another
-lane, but this does not add CPU-side MSHRs or claim four concurrent CPU misses.
+The v1.3 CPU interface remains port-compatible and has no upstream request-ID
+input. Each L1 tracks up to two distinct outstanding miss contexts. Internal
+transaction IDs route Directory/Grant/refill events; they are not upstream
+tags. Miss responses for one core retire in acceptance order. The documented
+resident-read Hit-under-Miss bypass may complete independently of a pending
+miss, so there is no blanket promise that all CPU responses are globally in
+order. The two cores are independent. The ordinary `access_pair` helper remains
+a paired-transaction convenience; dedicated nonblocking-L1 tests exercise
+multiple requests per core and check their actual handshakes.
 
 ## Data independence and observation
 
@@ -93,17 +99,20 @@ in [`final_verification_report.md`](final_verification_report.md) and the
 
 The stress tier currently runs 280 environments across CPU-random,
 CPU/MMIO/APB/AXI mixed traffic, resource-aware snoop/refill, reset, injected
-AXI error and reset-with-directory/snoop-pending campaigns. Optional/planned
-entries such as four concurrent CPU misses remain outside the top-level
-blocking CPU contract. Four-context MSHR activity is checked at the
-DirectoryMshrBank block; multi-ID B response behavior is checked at the AXI
+AXI error and reset-with-directory/snoop-pending campaigns. The v1.3 targeted
+suite additionally drives two misses per core and has a four-miss system
+scenario. Its historical dirty-snapshot maxima are not current sign-off
+evidence; use the clean-SHA run manifest before citing exact Directory,
+refill-MSHR, or AXI peaks. Four-context block tests remain a separate
+elaborated-top dataset. Multi-ID B response behavior is checked at the AXI
 adapter.
 
 Still open are broad combinations of channel-specific backpressure, APB
 counter overflow/saturation, exhaustive L2 victim state/core combinations,
 and full independent prediction of every MSHR and L2-directory transition.
-The top-level two-lane CPU interface is blocking, so four concurrent CPU
-misses cannot be generated through it. The integrated write path serializes
+The packed two-lane CPU interface has no external request tag; per-L1 miss
+responses retire in acceptance order, and arbitrary miss-response reordering
+is not supported. The integrated write path serializes
 writebacks, so B response reordering is only meaningful at the adapter.
 The RVALID gaps in the integrated test are source pacing, not RREADY
 backpressure. Random scheduling targets legal MESI transitions, two-MSHR

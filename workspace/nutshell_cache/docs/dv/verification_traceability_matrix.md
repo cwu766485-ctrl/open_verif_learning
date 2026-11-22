@@ -40,8 +40,9 @@ all Core, address, response-order, stall, error and reset combinations.
 | Same-address dual-store ordering | `SC06`, `test_same_address_dual_core_store_serialization` | Directory acceptance order and both responses | Acceptance-ordered memory model and final readback | `FS.CONCURRENCY.SAME_ADDRESS_DUAL_WRITE`; verified |
 | Paired same-set cold misses | `test_paired_cold_miss_same_set_uses_directory_accept_order` | CPU/Directory accept, AXI IDs/refills and response order | Request-order/data checker | `FS.CROSS.PAIRED_MISS_ORDERING`; verified |
 | Repeated paired replacement | `test_repeated_paired_misses_replace_one_l2_set` | Four victim choices over two rounds | Victim-way, invalidation, data and readback checker | `FS.CROSS.PAIRED_SAME_SET_REPLACEMENTS`; verified |
-| Refill MSHR lifecycle / out-of-order AXI R | `SC08`, paired-miss tests | Allocation/retirement, AXI ID/beat correlation; peak two active system refills | Per-ID data and lifecycle checker | `FS.MSHR.OCCUPANCY_2`, `FS.AXI.READ_OUT_OF_ORDER`; verified; CPU lanes remain blocking |
-| Four Directory contexts | `DirectoryMshrBank` block tests and formal harness | Four contexts, transfer-start backpressure, reset cancellation | Block lifecycle assertions/checker and bounded formal | Block scope only; not four concurrent CPU misses |
+| Refill MSHR lifecycle / out-of-order AXI R | `SC08`, paired-miss tests | Allocation/retirement, AXI ID/beat correlation; SC08 is the historical paired-miss scope | Per-ID data and lifecycle checker | `FS.MSHR.OCCUPANCY_2`, `FS.AXI.READ_OUT_OF_ORDER`; separate from v1.3 same-core miss-under-miss |
+| Four Directory contexts | `DirectoryMshrBank` block tests and formal harness | Four contexts, transfer-start backpressure, reset cancellation | Block lifecycle assertions/checker and bounded formal | Block scope is one dataset; v1.3 adds a separate four-CPU-miss system scenario, whose clean-SHA resource maxima must come from its own run evidence |
+| v1.3 two-entry L1 MSHR | `test_nonblocking_l1_mshr.py`, collision tests | Two distinct same-core misses accepted and Directory-handshaken before first miss response; misses retire in acceptance order | Full-system lifecycle/data checker | Targeted feature exists; historical run artifacts are not current-SHA sign-off evidence |
 | L2 live victim / dirty owner writeback | `SC07/SC10`, dense-set tests | Victim snoop, directory clear, owner beats and memory writeback | Independent directory/data model and memory readback | L2 victim/writeback bins; verified for directed cases |
 | Hit-under-miss on instrumented subsystem top | `hit_under_miss_coverage.svh` in `CoherentCacheSubsystem_tb` | Pending cold miss, resident hit response, distinct transaction IDs, 3-cycle response stall, then miss completion | Data/response checker checks both values and response stability | Main subsystem raw LCOV: related source lines 419–422 and 425–427 hit; remaining zero-count branch/points stay open |
 | Hit-under-miss in AXI wrapper | `tests/full_system/test_hit_under_miss_axi.py` | ID wrap/stall, remote Snoop while another line is pending, reset cancellation | CPU/AXI ID and data correlation, reset epoch and response checker | H-u-M AXI functional tests; verified; separate raw dataset |
@@ -52,8 +53,10 @@ all Core, address, response-order, stall, error and reset combinations.
 ## Contract and limitations
 
 - The CPU wrapper has two packed request lanes and no externally supplied
-  request tag. A resident hit can respond before a different pending miss, as
-  tested by Hit-under-Miss; arbitrary completion reordering is not specified.
+  request tag. Each L1 tracks two miss contexts; internal transaction IDs route
+  downstream grants/refills. Miss responses retire in acceptance order. The
+  documented resident-hit bypass may complete before a pending miss; arbitrary
+  response reordering is not specified.
 - Full-system coverage uses `dv/coverage/full_system_coverage_plan.json`.
   Coherence block Python bins, full-system bins, block SV results, formal
   properties, and raw Verilator points have different denominators and are not

@@ -149,67 +149,50 @@ serializes new ownership requests sharing that set, while Put requests bypass
 the lock so L1 replacement can retire. Distinct sets can still use all four
 contexts. This does not imply four-way same-set miss parallelism.
 
-## v1.3 Two-entry L1 MSHR verification
+## v1.3 Two-entry L1 MSHR and Miss-under-Miss verification
 
-The v1.3 interface and lifecycle contract is specified in
-[`cache_v1.3_nonblocking_l1_spec.md`](cache_v1.3_nonblocking_l1_spec.md).
-This section adds verification obligations; it does not revise existing
-v1.1 functional bins or claim new coverage until the corresponding checker
-passes.
-
-| Feature | Testpoint | Required observation | Checker / status |
-|---|---|---|---|
-| Per-L1 two-entry occupancy | Two different cold misses accepted by each core before any response | Four L1 valid bits set at once; no CPU response has handshaken | `L1MshrLifecycleChecker`; L1 peak 4 (2/core), first response after all four allocations; PASS |
-| Resource separation | `test_four_l1_misses_occupy_two_entries_per_core` | L1 MSHR peak 4 (2/core); Directory Context peak 2; refill MSHR peak 2; AXI read outstanding peak 2 | FullSystemMonitor per-resource histograms and trace `resource_peaks`; PASS |
-| Refill association | Delayed and cross-core reordered AXI R responses | First two AXI reads return in reverse ID order; each of six lines has eight correctly routed beats; CPU responses match requests | `MshrLifecycleChecker` + `L1MshrLifecycleChecker`; 48/48 R beats and 48/48 L2 refill beats checked; PASS |
-| Full backpressure | `test_four_l1_misses_occupy_two_entries_per_core`; `test_cpu_response_backpressure_retains_active_and_queued_mshrs` | `ready=0` with both local entries full; stable request/response payload; later acceptance and ordered completion | CPU handshake checks, MSHR lifecycle checker and response hold checker; PASS |
-| Same-line conflict | `test_same_line_second_miss_waits_then_relooks_up_as_hit` | No duplicate MSHR or Directory transaction; held request re-looks up as a hit after retirement | Directory request count, address/data checker; PASS |
-| Snoop/replacement collision | `test_queued_store_relooks_up_after_remote_snoop`; existing `test_l1_replacement_putm_races_remote_snoop`, `test_dirty_l2_victim_snoops_live_modified_owner`, and `test_owner_snoop_overlaps_independent_memory_refill` | Queued store observes the intervening invalidation; existing replacement PutM and owner-data Snoop paths make progress under resource contention | Snoop/Directory commit checks, full-system data checker and six targeted regression cases; PASS |
-| Reset cancellation | `test_reset_cancels_active_and_queued_l1_mshrs` | Both valid bits clear; reset epoch advances; no stale CPU response; post-reset request succeeds | Reset cancellation monitor and post-reset data check; PASS |
-| Legacy preservation | Existing hit-under-miss and MESI replacement paths | Existing results remain passing | `coherence_hit_under_miss` (2 Python tests + 3 AXI-top tests), fresh `coherence_cluster`, and six PutM/Owner-Snoop regression cases; PASS |
-
-Do not infer four downstream transactions from four valid L1 entries. The
-current per-core MESI controller dispatches one miss at a time. Directory,
-refill-MSHR and AXI peaks are separate measurements, not coverage substitutes.
-
-### v1.3 Phase 2 target: same-L1 Miss-under-Miss (not implemented)
-
-The proposed acceptance/issue/response and array arbitration contract is in
+The current contract is specified in
+[`cache_v1.3_nonblocking_l1_spec.md`](cache_v1.3_nonblocking_l1_spec.md) and
 [`l1_miss_under_miss_v1_3_phase2_contract.md`](l1_miss_under_miss_v1_3_phase2_contract.md).
-These rows are planned obligations only. They do not add or close existing
-Functional/Cross bin IDs.
+These obligations preserve existing Functional/Cross bin IDs; new checked bins
+are credited only after an independent checker passes.
 
-| Feature | Testpoint | Required observation | Checker / status |
+| Feature | Testpoint | Required observation | Checker / recorded status |
 |---|---|---|---|
-| Same-L1 concurrency | Two independent different-set misses accepted by one core before first CPU response | Two distinct live MSHRs are both Directory-accepted; response order remains FIFO | Independent MSHR/Directory/data checker; OPEN |
-| Four-miss overlap | CPU0 A/B and CPU1 C/D cold misses | Four issued L1 MSHRs before first response; report Directory, refill and AXI peaks independently | Full-system monitor + independent checker; OPEN |
-| Refill association | Same-core refill IDs return out of issue order | Beat/line/ID association correct; CPU miss responses remain in acceptance order | MSHR lifecycle scoreboard; OPEN |
-| Array arbitration | Hit, refill, store, snoop and replacement target shared ports | No stale read, duplicate victim, partial-line observation or lost write | Array protocol checker; OPEN |
-| Resource boundary | Two MSHRs full, third request held | Stable request payload and exactly one acceptance after retirement | CPU handshake + MSHR lifecycle checker; OPEN |
-| Conflicts and recovery | Same-line, same-set, live snoop, PutM replacement, reset with two misses | Defined retry/serialization, no stale response, and forward progress | Independent MESI/data checker; OPEN |
+| Per-L1 MSHR concurrency | `test_same_core_two_distinct_misses_reach_directory_before_first_response` | Two different-set misses from one core both Directory-handshake before first miss response; miss responses retire in acceptance order | L1/MSHR lifecycle checker; historical dirty-snapshot PASS, clean-HEAD rerun required |
+| Four-miss resource overlap | `test_four_l1_misses_occupy_two_entries_per_core` | Two accepted/issued contexts per core before first response; independent occupancy for each layer | FullSystemMonitor plus lifecycle/data checker; historical dirty-snapshot evidence only, exact per-layer peaks require clean-HEAD rerun |
+| Refill association | Four-miss scenario with reversed AXI R IDs | Correct ID-to-line and 8-beat routing; per-core FIFO CPU miss responses | MSHR lifecycle checker and data scoreboard; recorded PASS (clean-HEAD rerun required) |
+| Full-bank backpressure | Third request with two local contexts live | Valid/payload stable until one entry retires; exactly-once later acceptance | CPU handshake and lifecycle checker; recorded PASS |
+| Same-line conflict | `test_same_line_second_miss_waits_then_relooks_up_as_hit` | No duplicate MSHR/Directory transaction; later request re-lookup | Directory event and data checker; recorded PASS |
+| Live owner Snoop | `test_owner_snoop_progresses_while_two_l1_misses_are_live` | Peer owner-data Snoop progresses and returns correct data with two local misses live | Snoop, Directory and lifecycle checkers; historical PASS for tested schedule |
+| Reset cancellation | `test_reset_cancels_active_and_queued_l1_mshrs` | Context cancellation, no stale response, post-reset recovery | Reset epoch/lifecycle checker; recorded PASS for tested phase |
+| Hit-under-Miss | Existing bypass and full-bank policy | Eligible resident read may bypass one pending miss; when both contexts are full and bypass is ineligible, request is backpressured | CPU response/lifecycle checker; tested cases are recorded in validation history; reset/stall cross combinations remain open |
 
-### v1.3 true Miss-under-Miss acceptance gates
+The earlier SC08 row in this matrix describes a paired dual-core miss workload;
+it is not evidence for two misses per L1. The later v1.3 targeted test above is
+the distinct system-level four-miss scenario. Its L1, Directory, refill-MSHR
+and AXI maxima must each be read from the same clean-SHA run's independent
+monitors. The PASS labels above refer to historical runs and are not assertions that
+those artifacts were generated from the current clean sign-off HEAD. WP8 must
+rerun on a clean SHA and update this matrix with exact command, source SHA,
+checker results and artifact paths. Resource maxima are independent: a hit in
+one layer cannot be substituted for another.
 
-The test sequence below is deliberately split so an L1 allocation peak cannot
-be mistaken for downstream concurrency. All current rows are **OPEN**; this
-section does not add Functional/Cross bin IDs or alter the legacy bins.
+### Required conflict and recovery closure
 
-| Gate | Testpoint | Required sampled event | Independent checker / status |
-|---|---|---|---|
-| MUM-01 | Two misses from one L1 | Two distinct line IDs both handshake at Directory before either corresponding CPU response | `MshrLifecycleChecker` correlates CPU accept, Directory request, grant, 8-beat refill, commit, CPU response; OPEN |
-| MUM-02 | Four total misses | CPU0 A/B and CPU1 C/D are all Directory-accepted before the first CPU miss response | L1 issued-MSHR bitmap + separate Directory/refill/AXI occupancy; unique live IDs, address/data/order scoreboard; OPEN |
-| MUM-03 | Out-of-order completion and FIFO retirement | Two same-core refill contexts finish in reverse order where the shared datapath allows it | Per-ID beat routing, response queue and accepted-order CPU response checker; OPEN |
-| MUM-04 | ID lifetime/wrap | Repeated allocations across the configured ID-space wrap with two live entries | No live-ID alias; every response maps to the original address and request; OPEN |
-| MUM-05 | Array and replacement ownership | Refill, Store, Snoop, and PutM/owner-data streams contend for the L1 array | Ready/valid stability, full-line integrity, directory/data model and bounded progress; OPEN |
-| MUM-06 | Capacity and recovery | Third miss under full occupancy, response stall, reset with two active misses | Stable CPU request, exactly-once later acceptance, epoch cancellation and post-reset recovery; OPEN |
+| Testpoint | Required stimulus and checker | Status |
+|---|---|---|
+| Same-set/victim reservation | Same-core misses map to the same full set; sweep arrival offset; clean and dirty victim; check no two live MSHRs reserve the same `(set, way)` and Put completes before reuse | OPEN |
+| Dirty PutM versus peer Snoop | Two misses remain live while a dirty victim PutM races peer GetS/GetM; check data, PutAck/Grant order and final Directory/L1 state | OPEN |
+| Cross-core same-line races | GetS/GetS, GetS/GetM, GetM/GetS and GetM/GetM across offsets and initial I/S/E/M states; check SWMR, returned data, directory and completion | OPEN |
+| Store/refill byte masks | Single-byte, halfword, full-word and sparse masks at pre-refill, inter-beat and post-refill phases; byte-addressed reference checker | OPEN |
+| Full MSHR policy | With both entries full, eligible/ineligible hit and miss requests follow documented acceptance/backpressure policy; stable payload and exactly-once later completion | OPEN for full policy matrix |
+| Reset phase matrix | Two issued misses reset at AR-before-R, partial R, array refill and Grant-before-ack; check epoch cancellation and ID reuse | OPEN |
+| Live-ID wrap | Recycle protocol IDs through wrap with two contexts live; verify no alias and correct line/data association | OPEN |
 
-Resource counters are separate evidence: L1 allocated/issued MSHRs, Directory
-contexts, refill MSHRs, shared line-engine transaction, AXI read outstanding,
-and AXI write outstanding. A peak at one layer never substitutes for another.
-
-Until these checks pass, the existing measured limits remain one issued miss per
-L1 and a peak of two issued misses across the two-core subsystem in the
-four-entry occupancy test.
+The reusable targeted entry point is `make coherence_nonblocking_l1_mshr`.
+The current task adds `make coherence_mum_contract` and includes it in
+`coherence_verify`; its PASS is not claimed until it is implemented and run.
 
 **Stale Upgrade recovery:** `test_python_stale_upgrade_recovers_after_peer_invalidation`
 starts from an independently established S/S line, queues two competing
