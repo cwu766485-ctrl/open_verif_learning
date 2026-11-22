@@ -132,3 +132,50 @@ jobs:
             workspace/nutshell_cache/reports/formal/
             workspace/nutshell_cache/reports/full_system/
           if-no-files-found: warn
+
+  full-system-stress:
+    name: Full System Stress
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up RTL and formal tools
+        uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: "2026-10-21"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: bash .github/scripts/install-apt-deps-with-retry.sh
+      - name: Create project Python environment
+        run: |
+          python3 -m venv .tooling/venv
+          source .tooling/venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -r workspace/nutshell_cache/requirements-dv.txt
+      - name: Build pinned Picker open-source RTL bridge
+        run: |
+          git clone --filter=blob:none https://github.com/XS-MLVP/picker.git .tooling/picker
+          git -C .tooling/picker checkout c100874936aad4030d3bc4c8425ab652f2fbc7ad
+          make -C .tooling/picker init
+          git -C .tooling/picker/dependence/xcomm fetch --depth=1 origin 23ba5c47310a74dab1567a4ca54ad85dec4512cb
+          git -C .tooling/picker/dependence/xcomm checkout 23ba5c47310a74dab1567a4ca54ad85dec4512cb
+          source .tooling/venv/bin/activate
+          make -C .tooling/picker install \
+            ARGS="-DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/.tooling/picker-install"
+      - name: Run full-system stress regression
+        run: make -C workspace/nutshell_cache COHERENCE_JOBS=2 coherence_full_system_stress
+      - name: Upload stress reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-system-stress-reports
+          path: workspace/nutshell_cache/reports/full_system/
+          if-no-files-found: warn
+          retention-days: 30
