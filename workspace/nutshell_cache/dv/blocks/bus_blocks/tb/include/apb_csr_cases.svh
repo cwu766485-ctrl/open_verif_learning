@@ -25,6 +25,26 @@
     apb_read(32'h14, 32'd1);
     apb_read(32'h18, 32'd1);
 
+    // Fault-inject an unsupported CSR offset through a real APB read
+    // handshake. The read-only CSR block must complete the transfer while
+    // reporting PSLVERR and returning the defined zero default payload.
+    @(negedge clock);
+    apb_psel = 1'b1;
+    apb_penable = 1'b0;
+    apb_pwrite = 1'b0;
+    apb_paddr = 32'h0000_001c;
+    #1;
+    if (apb_pready)
+      $fatal(1, "APB PREADY must remain low for unsupported-address setup");
+    @(negedge clock);
+    apb_penable = 1'b1;
+    #1;
+    if (!apb_pready || !apb_pslverr || (apb_prdata != 32'b0))
+      $fatal(1, "unsupported APB CSR read must return PSLVERR and zero data");
+    @(negedge clock);
+    apb_psel = 1'b0;
+    apb_penable = 1'b0;
+
     @(negedge clock);
     apb_psel = 1'b1;
     apb_penable = 1'b0;

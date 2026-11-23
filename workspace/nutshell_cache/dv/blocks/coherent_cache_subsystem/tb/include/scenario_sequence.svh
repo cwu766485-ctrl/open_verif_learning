@@ -148,6 +148,8 @@
 
 `include "include/hit_under_miss_coverage.svh"
 
+`include "include/same_core_miss_under_miss_coverage.svh"
+
 `include "include/mesi_and_concurrency_cases.svh"
 
 `include "include/replacement_and_l2_victims.svh"

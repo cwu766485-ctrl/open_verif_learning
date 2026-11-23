@@ -1,0 +1,3 @@
+change,point_id,old_status,current_status,note
+old-only,Bus blocks|line:rtl/bus/apb/CachePerformanceCsr.sv:77,OPEN,,No current zero-count record; inspect same Top current raw point status before treating as hit.
+intersection-count,998,,,Count only; rows remain dataset-scoped and OPEN as stated in matrix.

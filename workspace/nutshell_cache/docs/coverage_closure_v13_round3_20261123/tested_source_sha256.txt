@@ -1,0 +1,4 @@
+Tested source snapshot SHA-256 (these exact bytes were compiled/executed by the audit):
+d27ac17b3ab5a7ca0a4ee0123ff3048fb565cbc0546294e10b777d31e1d56902  test_sources/apb_csr_cases.svh
+68b0457dfcdbd9f187a16b0d263ee9115745f2b3acf6b22dd7d0f57dc45c3db9  test_sources/same_core_miss_under_miss_coverage.svh
+b8712c11ca5bd2cc312557bacc6a1b0241b39ba8746d79baef58df7c79c883f2  test_sources/scenario_sequence.svh

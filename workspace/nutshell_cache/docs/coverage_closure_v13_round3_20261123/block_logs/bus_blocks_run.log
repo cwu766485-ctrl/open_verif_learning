@@ -1,0 +1,5 @@
+PASS: AXI4 burst adapter and APB performance CSR
+- ../dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh:31: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 3ns; walltime 0.044 s; speed 67.503 ns/s
+- Verilator: cpu 0.044 s on 1 threads; allocated 7 MB

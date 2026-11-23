@@ -1,0 +1,28 @@
+PASS: grant read backpressure holds state and retires after eight accepted beats
+PASS: immediate L2 hit enters grant stream and waits for final data beat
+PASS: immediate L2 miss after grant is rejected
+PASS: grant read L2 miss is rejected as a protocol error
+PASS: L2 refill hit completes and cold miss requests backing memory
+PASS: PutM forwards one ordered eight-beat line and completes once
+PASS: PutM skipped beat is rejected
+PASS: clean invalid L2 victim is reclaimed without dirty writeback
+PASS: clean shared L2 victim is snooped, directory-cleared and invalidated
+PASS: dirty owner data is collected, written back, then victim is reclaimed
+PASS: malformed memory R channel is rejected with protocol error
+PASS: matched memory R error fail-stops without protocol misclassification
+PASS: write response outside an owned write transaction is rejected with protocol error
+PASS: inconsistent invalid-victim directory metadata is rejected with protocol error
+PASS: skipped memory write beat is rejected with protocol error
+PASS: write response transaction ID mismatch is rejected with protocol error
+PASS: matching write ID with error status fail-stops as memory error
+PASS: unsupported line-transfer opcode is rejected with protocol error
+PASS: dirty-owner snoop response transaction ID mismatch is rejected with protocol error
+PASS: dirty-owner no-data response is rejected with protocol error
+PASS: owner data beat index mismatch is rejected with protocol error
+PASS: owner data early last marker is rejected with protocol error
+PASS: owner data transaction ID mismatch is rejected with protocol error
+PASS: SharedLineEngine grant, victim reclaim/writeback and fault cases
+- ../dv/blocks/shared_line_engine/tb/SharedLineEngine_tb.sv:151: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 2us; walltime 0.013 s; speed 189.852 us/s
+- Verilator: cpu 0.013 s on 1 threads; allocated 5 MB

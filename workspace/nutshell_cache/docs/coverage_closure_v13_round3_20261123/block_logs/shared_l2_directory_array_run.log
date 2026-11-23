@@ -1,0 +1,5 @@
+PASS SharedL2DirectoryArray_tb
+- ../dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv:161: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 550ps; walltime 0.017 s; speed 32.189 ns/s
+- Verilator: cpu 0.017 s on 1 threads; allocated 6 MB

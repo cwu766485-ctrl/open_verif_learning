@@ -1,0 +1,9 @@
+PASS: DIR_I Upgrade reports protocol error and fail-stops without Grant/refill
+PASS: nine interface faults fail-stop and reset recovers checked legal refill
+PASS: both requesters legal shared/unique/last-sharer/stale-Put permission matrix
+PASS: unique Upgrade and non-owner Put/reserved Snoop response checks
+PASS DirectoryController_tb
+- ../dv/blocks/directory_controller/tb/include/test_sequence.svh:263: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 5ns; walltime 0.020 s; speed 257.320 ns/s
+- Verilator: cpu 0.020 s on 1 threads; allocated 6 MB
