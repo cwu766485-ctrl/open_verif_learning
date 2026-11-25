@@ -19,7 +19,11 @@ module CoherentCacheSubsystem_tb;
 
 `include "include/cpu_drivers.svh"
 
+`include "include/r6_directed_tasks.svh"
+
 `include "include/transaction_checkers.svh"
 
 `include "include/scenario_sequence.svh"
+
+`include "include/r6_fsm_monitor.svh"
 endmodule

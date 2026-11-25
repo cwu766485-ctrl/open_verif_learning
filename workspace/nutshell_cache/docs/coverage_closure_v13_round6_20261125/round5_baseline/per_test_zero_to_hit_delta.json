@@ -1,0 +1,65 @@
+[
+  {
+    "test": "smoke",
+    "line": 897,
+    "branch": 610,
+    "toggle": 30434,
+    "fsm_state": 70,
+    "fsm_arc": 21,
+    "zero_to_hit_points": 32032
+  },
+  {
+    "test": "multisnoop",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_00000001",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_00001234",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_5EEDC0DE",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_DEADBEEF",
+    "line": 7,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 7
+  },
+  {
+    "test": "seed_2468ACE0",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  }
+]

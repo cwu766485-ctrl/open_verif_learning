@@ -180,6 +180,8 @@
         cover_mmio_resp_stall <= cover_mmio_resp_stall + 1;
       if (mem_rd_req_valid && !mem_rd_req_ready)
         cover_mem_rd_req_stall <= cover_mem_rd_req_stall + 1;
+      if (stall_mem_rd_data && (dut.monitor_mem_mshr_valid != 4'b0000))
+        cover_mem_rd_data_delay <= cover_mem_rd_data_delay + 1;
       if (dut.mem_fill_writer_active_q && !dut.l2_line_wr_ready)
         cover_l2_fill_stall <= cover_l2_fill_stall + 1;
       if (mem_wr_req_valid && !mem_wr_req_ready)

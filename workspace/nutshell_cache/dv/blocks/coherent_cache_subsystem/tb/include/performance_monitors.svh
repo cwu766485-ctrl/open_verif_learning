@@ -159,6 +159,7 @@
   integer cover_mmio_req_stall = 0;
   integer cover_mmio_resp_stall = 0;
   integer cover_mem_rd_req_stall = 0;
+  integer cover_mem_rd_data_delay = 0;
   integer cover_l2_fill_stall = 0;
   integer cover_mem_wr_req_stall = 0;
   integer cover_mem_wr_data_stall = 0;

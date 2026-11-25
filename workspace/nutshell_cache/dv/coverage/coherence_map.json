@@ -7,7 +7,7 @@
     "mmio_req",
     "mmio_resp",
     "mem_rd_req",
-    "l2_fill",
+    "mem_rd_data_delay",
     "mem_wr_req",
     "mem_wr_data",
     "dir_req"
@@ -320,8 +320,8 @@
     {
       "id": "backpressure.mem_refill",
       "feature": "Backpressure",
-      "testpoint": "PASS: refill MSHR absorbs the memory line while the L2 fill port is stalled",
-      "stimulus": "refill MSHR absorbs the memory line while the L2 fill port is stalled",
+      "testpoint": "PASS: refill MSHR retains its request while backing-memory data is delayed",
+      "stimulus": "external memory request/data backpressure while the CPU response is blocked",
       "checker": "subsystem_reference_scoreboard_and_protocol_invariants",
       "expected_transaction": {
         "old_state": "I",

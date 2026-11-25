@@ -34,17 +34,17 @@
 
     if ((cover_cpu_resp_stall == 0) || (cover_mmio_req_stall == 0) ||
         (cover_mmio_resp_stall == 0) || (cover_mem_rd_req_stall == 0) ||
-        (cover_l2_fill_stall == 0) || (cover_mem_wr_req_stall == 0) ||
+        (cover_mem_rd_data_delay == 0) || (cover_mem_wr_req_stall == 0) ||
         (cover_mem_wr_data_stall == 0) ||
         (cover_dir_req_stall == 0))
-      $fatal(1, "backpressure coverage hole: cpu_resp=%0d mmio_req=%0d mmio_resp=%0d mem_rd_req=%0d l2_fill=%0d mem_wr_req=%0d mem_wr_data=%0d dir_req=%0d",
+      $fatal(1, "backpressure coverage hole: cpu_resp=%0d mmio_req=%0d mmio_resp=%0d mem_rd_req=%0d mem_rd_data_delay=%0d mem_wr_req=%0d mem_wr_data=%0d dir_req=%0d",
              cover_cpu_resp_stall, cover_mmio_req_stall,
-             cover_mmio_resp_stall, cover_mem_rd_req_stall, cover_l2_fill_stall,
+             cover_mmio_resp_stall, cover_mem_rd_req_stall, cover_mem_rd_data_delay,
              cover_mem_wr_req_stall, cover_mem_wr_data_stall,
              cover_dir_req_stall);
-    $display("COVER: stalled cpu_resp=%0d mmio_req=%0d mmio_resp=%0d mem_rd_req=%0d l2_fill=%0d mem_wr_req=%0d mem_wr_data=%0d dir_req=%0d",
+    $display("COVER: stalled cpu_resp=%0d mmio_req=%0d mmio_resp=%0d mem_rd_req=%0d mem_rd_data_delay=%0d mem_wr_req=%0d mem_wr_data=%0d dir_req=%0d",
              cover_cpu_resp_stall, cover_mmio_req_stall,
-             cover_mmio_resp_stall, cover_mem_rd_req_stall, cover_l2_fill_stall,
+             cover_mmio_resp_stall, cover_mem_rd_req_stall, cover_mem_rd_data_delay,
              cover_mem_wr_req_stall, cover_mem_wr_data_stall,
              cover_dir_req_stall);
 

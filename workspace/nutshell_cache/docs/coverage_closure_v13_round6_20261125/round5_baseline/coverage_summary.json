@@ -1,0 +1,139 @@
+{
+  "run_label": "Round 5 frozen legal baseline",
+  "top": "CoherentCacheSubsystem_tb",
+  "metrics": {
+    "legal": {
+      "line": {
+        "hit": 904,
+        "total": 1025,
+        "miss": 121
+      },
+      "branch": {
+        "hit": 610,
+        "total": 688,
+        "miss": 78
+      },
+      "toggle": {
+        "hit": 30434,
+        "total": 33746,
+        "miss": 3312
+      },
+      "fsm_state": {
+        "hit": 70,
+        "total": 80,
+        "miss": 10
+      },
+      "fsm_arc": {
+        "hit": 21,
+        "total": 70,
+        "miss": 49
+      }
+    },
+    "fault": {
+      "line": {
+        "hit": 685,
+        "total": 1025,
+        "miss": 340
+      },
+      "branch": {
+        "hit": 433,
+        "total": 688,
+        "miss": 255
+      },
+      "toggle": {
+        "hit": 4845,
+        "total": 33746,
+        "miss": 28901
+      },
+      "fsm_state": {
+        "hit": 30,
+        "total": 80,
+        "miss": 50
+      },
+      "fsm_arc": {
+        "hit": 5,
+        "total": 70,
+        "miss": 65
+      }
+    },
+    "comprehensive": {
+      "line": {
+        "hit": 909,
+        "total": 1025,
+        "miss": 116
+      },
+      "branch": {
+        "hit": 611,
+        "total": 688,
+        "miss": 77
+      },
+      "toggle": {
+        "hit": 30450,
+        "total": 33746,
+        "miss": 3296
+      },
+      "fsm_state": {
+        "hit": 71,
+        "total": 80,
+        "miss": 9
+      },
+      "fsm_arc": {
+        "hit": 23,
+        "total": 70,
+        "miss": 47
+      }
+    }
+  },
+  "legal_profiles": [
+    {
+      "name": "smoke",
+      "raw_sha256": "eaf88c9d8e939323af8a6d2e22773d1e99417d80d7d832318b3fbbd4cb5fb771"
+    },
+    {
+      "name": "multisnoop",
+      "raw_sha256": "35ea855b3aa8e48f50c8c1c309f4e1d492545fa7bb3d1a00876c933a02919b2c"
+    },
+    {
+      "name": "seed_00000001",
+      "raw_sha256": "eba31c37be281393d7c6ebfa215048d78647416cd25807552e02bd4f11e84ced"
+    },
+    {
+      "name": "seed_00001234",
+      "raw_sha256": "b823db7bbf5e0f77b40d55e01d73e75a0e754e9455c4e4602ca7b601a8082493"
+    },
+    {
+      "name": "seed_5EEDC0DE",
+      "raw_sha256": "e2b617c729ab9b7634b5f8d8687349fabfaf3c35caef6ac81eee02041f345d68"
+    },
+    {
+      "name": "seed_DEADBEEF",
+      "raw_sha256": "cdf194fe21903864d28c80fa872fe3c0eb62c2e4c17df646e932a45f6c68fd82"
+    },
+    {
+      "name": "seed_2468ACE0",
+      "raw_sha256": "cfd0e4e1ffd1bb8f16cd2614c5d3edaa6acb9892c39abea61caa4239c63f3783"
+    }
+  ],
+  "fault_profiles": [
+    {
+      "name": "fault_invalid_snoop",
+      "raw_sha256": "61bd2e0b2f6f932594f31e40118b42eee0893bf65be144b29875d86738f7e0fe"
+    }
+  ],
+  "product_rtl_sources": 21,
+  "product_rtl_fingerprint": "b1ff15d44aa321f9e23e421647e26c418311c41a8fc88bf1ca4af9968f71b24d",
+  "filelist_sha256": "63f6a41a226ebc808c66cf5cdcd9f9707fa2fb2dc6f4b76eebee18b2fc673e3f",
+  "testbench_sha256": "2e7bde12f99922f60f43fbd2706524a6203af50db2add586bdabde6422d53ecf",
+  "verilator_version": "Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)",
+  "instrumentation": [
+    "coverage-line",
+    "coverage-branch",
+    "coverage-toggle",
+    "coverage-fsm"
+  ],
+  "legal_merged_sha256": "ac49ff53584a63ca239d2f7a326905b091f2eaddf5af2f4d4b5fea30677dd9b9",
+  "fault_merged_sha256": "61bd2e0b2f6f932594f31e40118b42eee0893bf65be144b29875d86738f7e0fe",
+  "comprehensive_merged_sha256": "07e19c475b332c5318bffc4596a8e407e3cd070ca8b912661cb9b374cd07ae69",
+  "inventory_rows": 35609,
+  "remaining_gap_rows": 3570
+}

@@ -171,6 +171,8 @@
       $finish;
     end
 
+`include "include/r6_directed_modes.svh"
+
     line_addr = 32'h0000_1000;
     word_addr = line_addr + 32'd24;
     initial_word = memory_word(line_addr, 3'd3);

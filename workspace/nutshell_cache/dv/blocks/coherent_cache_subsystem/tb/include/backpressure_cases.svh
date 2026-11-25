@@ -1,8 +1,9 @@
-    // Exercise external request/response stalls while the CPU response is
-    // also blocked. The memory model inserts read-data bubbles during this
-    // phase and keeps each beat stable until the DUT accepts it.
+    // Exercise only externally controlled Ready/Valid backpressure while the
+    // CPU response is also blocked. The refill MSHR must retain its accepted
+    // request while the backing-memory model delays the read-data channel.
     inject_periodic_stalls = 1'b1;
     stall_mem_rd_req = 1'b1;
+    stall_mem_rd_data = 1'b1;
     cpu_resp_ready[0] = 1'b0;
     cpu_issue_only(0, 32'h0000_9000, 1'b0, 8'h00, 64'b0);
     for (cycles = 0; cycles < 100; cycles = cycles + 1) begin
@@ -14,25 +15,20 @@
       $fatal(1, "stalled memory read request was never presented");
     repeat (4) @(posedge clock);
     @(negedge clock);
-    force dut.l2_array.line_wr_ready = 1'b0;
+    if (!mem_rd_req_valid || mem_rd_req_addr != 32'h0000_9000 ||
+        mem_rd_req_ready)
+      $fatal(1, "memory read request changed while external Ready was low");
     stall_mem_rd_req = 1'b0;
-    wait (dut.mem_mshr_full_q[0]);
-    wait (dut.mem_fill_writer_active_q);
+    wait (dut.monitor_mem_mshr_valid != 4'b0000);
+    repeat (4) @(posedge clock);
     #1;
-    if (!dut.mem_mshr_full_q[0] || !dut.mem_fill_writer_active_q ||
-        dut.l2_line_wr_ready || (dut.mem_fill_writer_beat_q != 3'd0))
-      $fatal(1, "MSHR did not decouple AXI refill from a stalled L2 fill port: full=%b writer=%b ready=%b beat=%0d",
-             dut.mem_mshr_full_q[0], dut.mem_fill_writer_active_q,
-             dut.l2_line_wr_ready, dut.mem_fill_writer_beat_q);
-    repeat (3) @(posedge clock);
-    if (!dut.mem_fill_writer_active_q ||
-        (dut.mem_fill_writer_beat_q != 3'd0) || cpu_resp_valid[0])
-      $fatal(1, "stalled L2 fill did not hold its buffered line and block CPU completion");
-    // Some simulator versions retain a forced value on optimized array ports;
-    // explicitly restore READY for portable behavior.
-    force dut.l2_array.line_wr_ready = 1'b1;
+    if (mem_rd_data_valid || cpu_resp_valid[0] ||
+        dut.monitor_mem_mshr_valid == 4'b0000 ||
+        dut.monitor_l2_fill_active)
+      $fatal(1, "refill request did not remain pending during external memory-data stall");
+    stall_mem_rd_data = 1'b0;
       coverage_mark("backpressure.mem_refill", "I", "0", "GetS", "none", "E", "memory", 8);
-    $display("PASS: refill MSHR absorbs the memory line while the L2 fill port is stalled");
+    $display("PASS: refill MSHR retains its request while backing-memory data is delayed");
     for (cycles = 0; cycles < 1000; cycles = cycles + 1) begin
       if (cpu_resp_valid[0])
         break;

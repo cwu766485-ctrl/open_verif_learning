@@ -1,0 +1,160 @@
+{
+  "round": "Round 5 frozen baseline for Round 6",
+  "source_git_head": "af121654b21ba54ab3d99f601b44d9d2c06e7131",
+  "branch_at_freeze": "codex/v1.3-coverage-closure-round4",
+  "top": "CoherentCacheSubsystem_tb",
+  "profiles": [
+    {
+      "name": "smoke",
+      "plusargs": "",
+      "source_dat_sha256": "eaf88c9d8e939323af8a6d2e22773d1e99417d80d7d832318b3fbbd4cb5fb771",
+      "archived_dat_gz": "raw_coverage/smoke.dat.gz"
+    },
+    {
+      "name": "multisnoop",
+      "plusargs": "+l2_multisnoop_only",
+      "source_dat_sha256": "35ea855b3aa8e48f50c8c1c309f4e1d492545fa7bb3d1a00876c933a02919b2c",
+      "archived_dat_gz": "raw_coverage/multisnoop.dat.gz"
+    },
+    {
+      "name": "seed_00000001",
+      "plusargs": "+seed=00000001",
+      "source_dat_sha256": "eba31c37be281393d7c6ebfa215048d78647416cd25807552e02bd4f11e84ced",
+      "archived_dat_gz": "raw_coverage/seed_00000001.dat.gz"
+    },
+    {
+      "name": "seed_00001234",
+      "plusargs": "+seed=00001234",
+      "source_dat_sha256": "b823db7bbf5e0f77b40d55e01d73e75a0e754e9455c4e4602ca7b601a8082493",
+      "archived_dat_gz": "raw_coverage/seed_00001234.dat.gz"
+    },
+    {
+      "name": "seed_5EEDC0DE",
+      "plusargs": "+seed=5EEDC0DE",
+      "source_dat_sha256": "e2b617c729ab9b7634b5f8d8687349fabfaf3c35caef6ac81eee02041f345d68",
+      "archived_dat_gz": "raw_coverage/seed_5EEDC0DE.dat.gz"
+    },
+    {
+      "name": "seed_DEADBEEF",
+      "plusargs": "+seed=DEADBEEF",
+      "source_dat_sha256": "cdf194fe21903864d28c80fa872fe3c0eb62c2e4c17df646e932a45f6c68fd82",
+      "archived_dat_gz": "raw_coverage/seed_DEADBEEF.dat.gz"
+    },
+    {
+      "name": "seed_2468ACE0",
+      "plusargs": "+seed=2468ACE0",
+      "source_dat_sha256": "cfd0e4e1ffd1bb8f16cd2614c5d3edaa6acb9892c39abea61caa4239c63f3783",
+      "archived_dat_gz": "raw_coverage/seed_2468ACE0.dat.gz"
+    }
+  ],
+  "separate_fault_profile": {
+    "name": "invalid_snoop_fault_only",
+    "plusargs": "+invalid_snoop_fault_only",
+    "source_dat_sha256": "61bd2e0b2f6f932594f31e40118b42eee0893bf65be144b29875d86738f7e0fe",
+    "archived_dat_gz": "raw_coverage/fault_invalid_snoop.dat.gz",
+    "merged_into_legal": false
+  },
+  "legal_merged_source_sha256": "ac49ff53584a63ca239d2f7a326905b091f2eaddf5af2f4d4b5fea30677dd9b9",
+  "legal_merged_archive": "raw_coverage/main_legal_merged.dat.gz",
+  "legal_line_info_sha256": "172c33528195e050481b8aeef0a8cdcdd64edcffb9b7be8fbbb9167530945ede",
+  "metrics": {
+    "line": "904/1025",
+    "branch": "610/688",
+    "toggle": "30434/33746",
+    "fsm_state": "70/80",
+    "fsm_arc": "21/70"
+  },
+  "round4_to_round5_denominator_change": {
+    "line": "1024 -> 1025 (+1)",
+    "branch": "684 -> 688 (+4)"
+  },
+  "build": {
+    "verilator_version": "Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)",
+    "coverage_tool_version": "Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)",
+    "compile_flags": [
+      "--binary",
+      "--timing",
+      "--assert",
+      "--coverage-line",
+      "--coverage-branch",
+      "--coverage-toggle",
+      "--coverage-fsm",
+      "-j 2",
+      "-CFLAGS -O0",
+      "-Wall",
+      "-Wno-fatal",
+      "-Wno-BLKSEQ",
+      "--unroll-count 10000",
+      "--top-module CoherentCacheSubsystem_tb"
+    ],
+    "filelist": "dv/blocks/coherent_cache_subsystem/filelist.f",
+    "filelist_sha256": "63f6a41a226ebc808c66cf5cdcd9f9707fa2fb2dc6f4b76eebee18b2fc673e3f",
+    "top_rtl": "rtl/top/CoherentCacheSubsystem.sv",
+    "top_rtl_sha256": "aa8a27344d12a6a779adc5226269f25111826238ea733e9811e947a180f1146f",
+    "testbench": "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv",
+    "testbench_sha256": "2e7bde12f99922f60f43fbd2706524a6203af50db2add586bdabde6422d53ecf",
+    "elaboration_parameters": "No -G overrides. CoherentCacheSubsystem parameters use testbench instantiation defaults; see compiled Verilator manifest.",
+    "source_manifest_archive": "build/verilator_files.dat"
+  },
+  "reproduction": {
+    "compile": "source scripts/env.sh && make COHERENCE_JOBS=2 coherence_build",
+    "legal": "make COHERENCE_JOBS=2 coherence_regression",
+    "fault": "reports/coherence/obj_dir/VCoherentCacheSubsystem_tb +invalid_snoop_fault_only +verilator+coverage+file+reports/coherence/fault_invalid_snoop.dat"
+  },
+  "notes": [
+    "Legal raw coverage consists of seven profiles from a single build.",
+    "Fault-injection raw coverage remains independent.",
+    "Functional 38/38 evidence is independent of RTL coverage.",
+    "Round 5 working-tree source snapshot is frozen by its own Round 5 report and hashes; source was not cleanly committed at freeze time."
+  ],
+  "product_rtl_fingerprint_round5": "b1ff15d44aa321f9e23e421647e26c418311c41a8fc88bf1ca4af9968f71b24d",
+  "coverage_summary_sha256": "39d6a72e1a70e96d9c056880ecae8ff8680d47c9a24c2582ed1c0bbfeacf4b48",
+  "raw_merged_sha256": {
+    "legal": "ac49ff53584a63ca239d2f7a326905b091f2eaddf5af2f4d4b5fea30677dd9b9",
+    "fault": "61bd2e0b2f6f932594f31e40118b42eee0893bf65be144b29875d86738f7e0fe",
+    "comprehensive": "07e19c475b332c5318bffc4596a8e407e3cd070ca8b912661cb9b374cd07ae69"
+  },
+  "testbench_changes_r4_to_r5": {
+    "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv": {
+      "round4_sha256": "2e7bde12f99922f60f43fbd2706524a6203af50db2add586bdabde6422d53ecf",
+      "round5_sha256": "2e7bde12f99922f60f43fbd2706524a6203af50db2add586bdabde6422d53ecf",
+      "changed": false
+    },
+    "dv/blocks/coherent_cache_subsystem/tb/include/scenario_sequence.svh": {
+      "round4_sha256": "b8712c11ca5bd2cc312557bacc6a1b0241b39ba8746d79baef58df7c79c883f2",
+      "round5_sha256": "223d96abe244256969b5bacf9595ba44d5738b17d397340be298d07d3247889b",
+      "changed": true
+    },
+    "dv/blocks/coherent_cache_subsystem/tb/include/memory_model.svh": {
+      "round4_sha256": "a04663cc80cbfa61f8e82f9cda33133c7a15874ca634df158dc19d08215a71a7",
+      "round5_sha256": "f655acc5a592ceabbc25fbb0c40c6678dbf9d45840a50cbbffa94914d5c2a290",
+      "changed": true
+    },
+    "dv/blocks/coherent_cache_subsystem/tb/include/performance_monitors.svh": {
+      "round4_sha256": "845950c568da8315a9954528044ea1ee9a49325021831fbcb62b0459edde7fb3",
+      "round5_sha256": "9e74578f9bf8b663c237f4aa969233e2a29143631dabbbfb8da98175a9dddfc8",
+      "changed": true
+    },
+    "dv/blocks/coherent_cache_subsystem/tb/include/replacement_and_l2_victims.svh": {
+      "round4_sha256": "967e0e6ea59d48f7136c72cba529f51943aecdba07373687c23f000f8028e342",
+      "round5_sha256": "c7ff3480d975cbe1e9126fa3544f29f631c5adb29e62d244295370d0aef896f4",
+      "changed": true
+    }
+  },
+  "tested_r5_includes": [
+    "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv",
+    "dv/blocks/coherent_cache_subsystem/tb/include/scenario_sequence.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/memory_model.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/performance_monitors.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/replacement_and_l2_victims.svh"
+  ],
+  "inventory_artifacts": {
+    "point_id_inventory.csv": "88cc15d4d8ff6e8a064dea71c9eb695de576ad8486dbf86082f4b72f49598e9f",
+    "remaining_gap_matrix.csv": "d5ce719cc10c8458e267c36b31c384325d326a2df9c5ee215a956617a6a8bed7",
+    "fsm_state_arc_mapping.csv": "5581fd27fdb1ef3a20e2f685ab6dc9393be82ad4e44456dd7fde711283fc7aed",
+    "per_test_zero_to_hit_delta.csv": "859144b201dac3d3ea5db34c10a5daad5936e60e04faf98c673476d899c5579f",
+    "per_test_zero_to_hit_delta.json": "4fcdbb724ec00a0596a9d32281d899d15741d8819ebe1bdafa6ee67760ff6440",
+    "round4_round5_point_id_delta.csv": "d1e98934e1255254c22b5d3cc7de97afe9aca980444ced7874258c55ac25eddf",
+    "round4_round5_point_id_delta_summary.csv": "384ffb7402872661510e0c85dd873aac6a1d7d97337210f28ee155bc0e3baebb"
+  }
+}
