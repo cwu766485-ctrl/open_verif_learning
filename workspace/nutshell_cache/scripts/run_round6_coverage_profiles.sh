@@ -28,9 +28,11 @@ run_profile seed_5EEDC0DE +seed=5EEDC0DE
 run_profile seed_DEADBEEF +seed=DEADBEEF
 run_profile seed_2468ACE0 +seed=2468ACE0
 run_profile legal_branch_closure +r6_legal_branch_closure
+run_profile legal_mshr_store_overlap +r6_write_mshr_overlap
 
 # Keep protocol and reset fault datasets separate from normal legal traffic.
 run_profile fault_error_matrix +r6_error_matrix
+run_profile fault_invalid_snoop +invalid_snoop_fault_only
 run_profile fault_reset_directory +r6_reset_directory
 run_profile fault_reset_miss +r6_reset_miss
 run_profile fault_reset_snoop +r6_reset_snoop
@@ -38,3 +40,4 @@ run_profile fault_engine_protocol +r6_engine_protocol_faults
 run_profile fault_directory_protocol +r6_directory_protocol_faults
 run_profile fault_engine_guard +r6_engine_guard_faults
 run_profile fault_array_boundary +r6_array_boundary_faults
+run_profile fault_snoop_boundary +r6_snoop_boundary_faults

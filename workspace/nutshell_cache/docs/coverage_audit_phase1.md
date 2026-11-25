@@ -1,13 +1,13 @@
 # Phase 1 Coverage Infrastructure Audit and Baseline Freeze
 
-Generated from the full regression artifacts on 2026-11-24 00:00 +08.
+Generated from the full regression artifacts on 2026-11-26 01:07 +08.
 
 ## Scope and source accounting
 
 No RTL behavior, interface, testcase sequence, Functional Coverage Bin ID, or waiver was changed. Product RTL classification uses exact normalized path membership in rtl/Coherence.files.f.
 
 - RTL Source Manifest: **21 files**; Verilator __verFiles.dat RTL source set: **21 files**; exact match: **PASS**.
-- LCOV source records: **37**; product RTL manifest files with executable line points: **15**; files with no line points in this selected top/run: **6**.
+- LCOV source records: **48**; product RTL manifest files with executable line points: **15**; files with no line points in this selected top/run: **6**.
 - A manifest source with no executable LCOV line points is reported as N/A, not as 0% coverage. Such files can still be parsed/compiled but may be packages, unelaborated top wrappers, or blocks outside this simulation top.
 
 ### LCOV line reconciliation
@@ -16,10 +16,10 @@ Each normalized (source, line) record is counted once. Hit + missed must equal t
 
 | Category | Hit | Total | Missed | Reconciliation |
 | --- | ---: | ---: | ---: | --- |
-| Product RTL | 896 | 1024 | 128 | 896 + 128 = 1024 |
-| Testbench | 863 | 875 | 12 | 863 + 12 = 875 |
+| Product RTL | 904 | 1025 | 121 | 904 + 121 = 1025 |
+| Testbench | 1299 | 1956 | 657 | 1299 + 657 = 1956 |
 | Generated/Other | 0 | 0 | 0 | 0 + 0 = 0 |
-| **All source records** | **1759** | **1899** | **140** | **1759 + 140 = 1899** |
+| **All source records** | **2203** | **2981** | **778** | **2203 + 778 = 2981** |
 
 ## Native Verilator coverage by source category
 
@@ -27,8 +27,8 @@ Native point totals are parsed from merged coverage.dat by point type; point hit
 
 | Category | Branch hit/total | Toggle hit/total | FSM state hit/total | FSM arc hit/total |
 | --- | ---: | ---: | ---: | ---: |
-| Product RTL | 587/684 | 26131/33746 | 47/80 | 18/70 |
-| Testbench | 272/320 | 4532/6632 | N/A (0 points) | N/A (0 points) |
+| Product RTL | 610/688 | 30434/33746 | 70/80 | 21/70 |
+| Testbench | 381/624 | 5333/6712 | N/A (0 points) | N/A (0 points) |
 | Generated/Other | N/A (0 points) | N/A (0 points) | N/A (0 points) | N/A (0 points) |
 
 ## Product RTL module raw coverage
@@ -39,27 +39,27 @@ Line columns use unique LCOV source-line records. Native columns use point recor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `rtl/bus/apb/CachePerformanceCsr.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 0 | 32/34 | 445/738 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 80/83 | 3 | 166/182 | 8089/10456 | N/A | N/A |
-| `rtl/coherence/SharedLineEngine.sv` | 73/104 | 31 | 36/52 | 509/648 | N/A | N/A |
+| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 0 | 34/34 | 640/738 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 80/83 | 3 | 171/182 | 9750/10456 | N/A | N/A |
+| `rtl/coherence/SharedLineEngine.sv` | 73/104 | 31 | 37/52 | 513/648 | N/A | N/A |
 | `rtl/common/CoherenceProtocol.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/directory/DirectoryController.sv` | 125/182 | 57 | 30/42 | 521/612 | 18/40 | 9/36 |
-| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 10 | 73/86 | 953/2292 | N/A | N/A |
-| `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | 0 | N/A | 350/414 | N/A | N/A |
-| `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 0 | 4/4 | 222/260 | N/A | N/A |
-| `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 3 | 18/20 | 1608/1872 | N/A | N/A |
-| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 0 | 4/4 | 1274/1374 | N/A | N/A |
-| `rtl/l1/MesiL1Array.sv` | 67/67 | 0 | 54/62 | 1449/2054 | N/A | N/A |
-| `rtl/l1/MesiL1Controller.sv` | N/A | N/A | N/A | 1208/1326 | N/A | N/A |
-| `rtl/l1/MesiL1MissContext.sv` | 71/83 | 12 | 38/48 | 1239/1800 | 19/28 | 5/24 |
+| `rtl/directory/DirectoryController.sv` | 125/182 | 57 | 32/42 | 521/612 | 36/40 | 11/36 |
+| `rtl/directory/DirectoryMshrBank.sv` | 101/104 | 3 | 80/86 | 1885/2292 | N/A | N/A |
+| `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | 0 | N/A | 354/414 | N/A | N/A |
+| `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 0 | 4/4 | 224/260 | N/A | N/A |
+| `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 3 | 18/20 | 1810/1872 | N/A | N/A |
+| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 0 | 4/4 | 1276/1374 | N/A | N/A |
+| `rtl/l1/MesiL1Array.sv` | 67/67 | 0 | 54/62 | 1959/2054 | N/A | N/A |
+| `rtl/l1/MesiL1Controller.sv` | N/A | N/A | N/A | 1226/1326 | N/A | N/A |
+| `rtl/l1/MesiL1MissContext.sv` | 71/83 | 12 | 40/48 | 1623/1800 | 24/28 | 6/24 |
 | `rtl/l1/MesiL1MissResponseOrder.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | 0 | N/A | 230/272 | N/A | N/A |
-| `rtl/l1/MesiL1SnoopEngine.sv` | 38/46 | 8 | 15/26 | 616/706 | 10/12 | 4/10 |
+| `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | 0 | N/A | 236/272 | N/A | N/A |
+| `rtl/l1/MesiL1SnoopEngine.sv` | 38/46 | 8 | 15/26 | 640/706 | 10/12 | 4/10 |
 | `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 4 | 67/74 | 1096/1324 | N/A | N/A |
 | `rtl/top/CoherentCacheAxiSubsystem.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 0 | 50/50 | 6322/7598 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 123/123 | 0 | 54/54 | 6681/7598 | N/A | N/A |
 
-## Every uncovered Product RTL line (128 lines)
+## Every uncovered Product RTL line (121 lines)
 
 Each missed executable source line is linked to its original RTL path and line. Categories are source-context review labels: the default/FSM label is only an unreachability candidate, never a proof; error labels identify checks/actions, and legal/recovery labels identify paths for which directed stimulus is appropriate. No category automatically waives a line.
 
@@ -70,7 +70,7 @@ Each missed executable source line is linked to its original RTL path and line. 
 | FSM/default 防御分支（不可达候选，未证明） | 8 |
 | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | 3 |
 | 合法 Grant Read / L2 Hit 等待路径（独立 Block 有命中） | 1 |
-| 合法 ready/valid Offer Lock（独立 Block 有命中） | 10 |
+| 合法 ready/valid Offer Lock（独立 Block 有命中） | 3 |
 | 合法路径未命中 | 8 |
 | 非法协议检测 / 错误处理 | 90 |
 
@@ -170,13 +170,6 @@ Each missed executable source line is linked to its original RTL path and line. 
 | [`rtl/directory/DirectoryMshrBank.sv:339`](../rtl/directory/DirectoryMshrBank.sv#L339) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (dir_write_valid && !dir_write_ready && !write_offer_lock_q) begin` |
 | [`rtl/directory/DirectoryMshrBank.sv:340`](../rtl/directory/DirectoryMshrBank.sv#L340) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `write_offer_lock_q <= 1'b1;` |
 | [`rtl/directory/DirectoryMshrBank.sv:341`](../rtl/directory/DirectoryMshrBank.sv#L341) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `write_offer_idx_q <= write_sel;` |
-| [`rtl/directory/DirectoryMshrBank.sv:362`](../rtl/directory/DirectoryMshrBank.sv#L362) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (line_xfer_start_valid && !line_xfer_start_ready &&` |
-| [`rtl/directory/DirectoryMshrBank.sv:363`](../rtl/directory/DirectoryMshrBank.sv#L363) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `!xfer_offer_lock_q) begin` |
-| [`rtl/directory/DirectoryMshrBank.sv:364`](../rtl/directory/DirectoryMshrBank.sv#L364) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `xfer_offer_lock_q <= 1'b1;` |
-| [`rtl/directory/DirectoryMshrBank.sv:365`](../rtl/directory/DirectoryMshrBank.sv#L365) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `xfer_offer_idx_q <= xfer_sel;` |
-| [`rtl/directory/DirectoryMshrBank.sv:372`](../rtl/directory/DirectoryMshrBank.sv#L372) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (grant_valid && !grant_ready && !grant_offer_lock_q) begin` |
-| [`rtl/directory/DirectoryMshrBank.sv:373`](../rtl/directory/DirectoryMshrBank.sv#L373) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `grant_offer_lock_q <= 1'b1;` |
-| [`rtl/directory/DirectoryMshrBank.sv:374`](../rtl/directory/DirectoryMshrBank.sv#L374) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `grant_offer_idx_q <= grant_sel;` |
 | [`rtl/interconnect/CpuMmioRouter.sv:162`](../rtl/interconnect/CpuMmioRouter.sv#L162) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `default: begin` |
 | [`rtl/interconnect/CpuMmioRouter.sv:163`](../rtl/interconnect/CpuMmioRouter.sv#L163) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `protocol_error <= 1'b1;` |
 | [`rtl/interconnect/CpuMmioRouter.sv:164`](../rtl/interconnect/CpuMmioRouter.sv#L164) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `mmio_state_q <= MMIO_IDLE;` |
@@ -212,7 +205,7 @@ Each missed executable source line is linked to its original RTL path and line. 
 | `rtl/cluster/DualL1MesiCluster.sv` | 3 (859–861) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/coherence/SharedLineEngine.sv` | 31 (133–135, 141–143, 182–184, 191–193, 232–235, 246–248, 276, 278–280, 331–334, 348, 366–368) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/directory/DirectoryController.sv` | 57 (238–241, 299–302, 353, 358–360, 362–365, 384–385, 388–397, 409–414, 434–437, 484–489, 491–494, 497–500, 525, 527–530) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
-| `rtl/directory/DirectoryMshrBank.sv` | 10 (339–341, 362–365, 372–374) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/directory/DirectoryMshrBank.sv` | 3 (339–341) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/interconnect/CpuMmioRouter.sv` | 3 (162–164) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/l1/MesiL1MissContext.sv` | 12 (152–154, 185–187, 215–216, 243, 245–247) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/l1/MesiL1SnoopEngine.sv` | 8 (140–141, 183–184, 198, 200–202) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
