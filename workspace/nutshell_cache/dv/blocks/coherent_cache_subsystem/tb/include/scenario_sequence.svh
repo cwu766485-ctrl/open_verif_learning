@@ -46,14 +46,19 @@
     integer core;
     integer l2_line_number;
     integer memory_slot_index;
+    integer invalid_snoop_cycles;
+    logic invalid_snoop_injected;
+    logic [31:0] invalid_snoop_line;
     logic found_written_victim;
     logic failed_victim_found;
     logic failed_victim_dirty;
 
     reset = 1'b1;
     stall_mem_rd_req = 1'b0;
+    stall_mem_rd_data = 1'b0;
     stall_mem_wr_req = 1'b0;
     stall_mem_wr_data = 1'b0;
+    stall_mem_wr_rsp = 1'b0;
     stall_mmio_req = 1'b0;
     inject_periodic_stalls = 1'b0;
     inject_next_mem_rd_error = 1'b0;
@@ -125,6 +130,47 @@
     cpu_req_valid[1] = 1'b0;
     reset = 1'b0;
 
+    // Keep malformed-protocol fault coverage out of the legal Main Top
+    // regression dataset. Run it separately with +invalid_snoop_fault_only.
+    if ($test$plusargs("invalid_snoop_fault_only")) begin
+      reference_clear();
+      invalid_snoop_line = 32'h0018_0000;
+      cpu_access(0, invalid_snoop_line + 32'd24, 1'b1, 8'hFF,
+                 64'hD1CE_0008_A55A_3CC3, ignored);
+      cpu_issue_only(1, invalid_snoop_line + 32'd24,
+                     1'b0, 8'h00, 64'b0);
+      invalid_snoop_injected = 1'b0;
+      for (invalid_snoop_cycles = 0; invalid_snoop_cycles < 1000;
+           invalid_snoop_cycles = invalid_snoop_cycles + 1) begin
+        @(negedge clock);
+        if (dut.snoop_rsp_valid_core[0] &&
+            dut.snoop_rsp_ready_core[0] &&
+            (dut.snoop_rsp_opcode_core[0] == SNOOP_RSP_DATA)) begin
+          force dut.snoop_rsp_opcode_core[0] = snoop_response_t'(2'b11);
+          @(posedge clock);
+          #1;
+          release dut.snoop_rsp_opcode_core[0];
+          invalid_snoop_injected = 1'b1;
+          break;
+        end
+      end
+      if (!invalid_snoop_injected || !dut.directory_protocol_error ||
+          (dut.directory_protocol_error_code != 4'd8) || !fatal_error)
+        $fatal(1, "invalid SnoopRead response did not raise Directory error code 8");
+      @(negedge clock);
+      reset = 1'b1;
+      reference_clear();
+      repeat (3) @(posedge clock);
+      @(negedge clock);
+      reset = 1'b0;
+      if (fatal_error || dut.directory_protocol_error ||
+          (dut.monitor_l1_mshr_valid != 4'b0000) ||
+          (dut.monitor_directory_active_contexts != 4'b0000))
+        $fatal(1, "reset after invalid Snoop response did not clear the failed transaction");
+      $display("PASS: isolated invalid SnoopRead response raises Directory error code 8; reset clears the failed context");
+      $finish;
+    end
+
     line_addr = 32'h0000_1000;
     word_addr = line_addr + 32'd24;
     initial_word = memory_word(line_addr, 3'd3);
@@ -150,6 +196,10 @@
 
 `include "include/same_core_miss_under_miss_coverage.svh"
 
+`include "include/four_cpu_miss_pressure.svh"
+
+`include "include/four_context_owner_snoop.svh"
+
 `include "include/mesi_and_concurrency_cases.svh"
 
 `include "include/replacement_and_l2_victims.svh"
@@ -157,6 +207,18 @@
 `include "include/phase4_replacement_race.svh"
 
 `include "include/risk_closure_patterns.svh"
+
+`include "include/r5_data_address_sweep.svh"
+
+`include "include/r5_replacement_pointer_sweep.svh"
+
+`include "include/r5_mshr_write_payload.svh"
+
+`include "include/r5_hit_under_miss_toggle.svh"
+
+`include "include/r5_four_context_address_toggle.svh"
+
+`include "include/r5_mmio_data_toggle.svh"
 
 `include "include/risk_reset_states.svh"
 

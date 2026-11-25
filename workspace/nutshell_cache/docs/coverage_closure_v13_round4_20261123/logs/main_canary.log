@@ -1,0 +1,77 @@
+COV_EVENT: id=mmio.bypass checker=PASS old_state=na requester=both opcode=MMIO snoop_target=none new_state=na data_source=MMIO beats=0
+PASS: MMIO read/write bypasses L1, L2, and backing memory
+FREEZE_CONTEXT_PEAK: active=0001 count=1
+COV_EVENT: id=mmio.address_boundaries checker=PASS old_state=na requester=both opcode=MMIO_boundary snoop_target=none new_state=na data_source=MMIO beats=0
+PASS: cacheable/MMIO address-domain boundary cases
+COV_EVENT: id=backpressure.mem_refill checker=PASS old_state=I requester=0 opcode=GetS snoop_target=none new_state=E data_source=memory beats=8
+PASS: refill MSHR absorbs the memory line while the L2 fill port is stalled
+COV_EVENT: id=backpressure.independent_channels checker=PASS old_state=mixed requester=both opcode=GetS+GetM snoop_target=none new_state=mixed data_source=memory beats=8
+PASS: memory request/refill and CPU response survive independent stalls
+COV_EVENT: id=backpressure.mmio checker=PASS old_state=na requester=0 opcode=MMIO snoop_target=none new_state=na data_source=MMIO beats=0
+PASS: MMIO request and response payloads remain stable under backpressure
+COV_EVENT: id=mesi.gets_cold_refill checker=PASS old_state=I requester=0 opcode=GetS snoop_target=none new_state=E data_source=memory beats=8
+PASS: Core0 GetS refill from backing memory
+PASS: raw RTL Hit-under-Miss preserves both checked responses and distinct transaction IDs under backpressure
+FREEZE_CONTEXT_PEAK: active=0011 count=2
+PASS: same-core two-MSHR miss association, Directory handshakes, stalled ordered responses and data snapshots
+COV_EVENT: id=mesi.snoop_waits_store_commit checker=PASS old_state=E requester=1 opcode=GetS+StoreCommit snoop_target=0 new_state=S data_source=L1_owner beats=8
+PASS: same-line SnoopRead waits for local E-to-M write commit
+COV_EVENT: id=mesi.e_to_m_silent checker=PASS old_state=E requester=0 opcode=Store snoop_target=none new_state=M data_source=local_L1 beats=0
+PASS: E-to-M local write is silent and preserves the full line
+COV_EVENT: id=mesi.gets_share_m_owner checker=PASS old_state=M requester=1 opcode=GetS snoop_target=0 new_state=S data_source=remote_owner beats=8
+PASS: Core1 GetS shares the full latest line from the M owner
+COV_EVENT: id=mesi.getm_upgrade_s checker=PASS old_state=S requester=0 opcode=GetM snoop_target=1 new_state=M data_source=L1_peer beats=0
+PASS: shared-to-exclusive upgrade invalidates peer; remote read sees M data
+COV_EVENT: id=mesi.getm_remote_owner checker=PASS old_state=M requester=0 opcode=GetM snoop_target=1 new_state=M data_source=remote_owner beats=8
+PASS: remote GetM invalidates an M owner and preserves its latest data
+COV_EVENT: id=mesi.masked_owner_write checker=PASS old_state=M requester=1 opcode=GetS_after_MaskedStore snoop_target=0 new_state=S data_source=remote_owner beats=8
+PASS: byte-masked write is visible after remote owner intervention
+COV_EVENT: id=cpu_pair.same_line checker=PASS old_state=mixed requester=both opcode=GetS+GetM snoop_target=both new_state=M data_source=mixed beats=8
+PASS: same-line simultaneous GetS/GetM and byte-mask corner cases
+COV_EVENT: id=cpu_pair.different_lines checker=PASS old_state=I requester=both opcode=GetS snoop_target=none new_state=E data_source=memory beats=8
+PASS: different-address concurrent misses route to the correct cores
+COV_EVENT: id=mesi.getm_remote_clean_e checker=PASS old_state=E requester=0 opcode=GetM snoop_target=1 new_state=M data_source=clean_L1_peer beats=8
+PASS: remote GetM invalidates a clean E owner and receives all beats
+COV_EVENT: id=cpu_pair.snoop_progress checker=PASS old_state=S requester=1 opcode=GetM_Upgrade snoop_target=0 new_state=M data_source=local_L1 beats=0
+PASS: different-line SnoopInvalidate progresses during a local CPU response stall
+COV_EVENT: id=l1.putm checker=PASS old_state=M requester=0 opcode=PutM snoop_target=none new_state=I data_source=L1_owner beats=8
+PASS: dirty M victim uses PutM, returns to L2, then refills by peer
+COV_EVENT: id=l1.pute checker=PASS old_state=E requester=0 opcode=PutE snoop_target=none new_state=I data_source=L2 beats=0
+PASS: clean E victim is removed with PutE; dirty L2 data is preserved
+COV_EVENT: id=l1.puts checker=PASS old_state=S requester=0 opcode=PutS snoop_target=none new_state=I data_source=L2 beats=0
+PASS: shared S victim is removed with PutS while the peer retains its copy
+COV_EVENT: id=l2.live_u_victim checker=PASS old_state=M requester=1 opcode=L2_Evict snoop_target=1 new_state=I data_source=L1_owner beats=8
+PASS: L2 live victim back-invalidates an M owner and writes back its line
+COV_EVENT: id=l2.dirty_owner_writeback checker=PASS old_state=M requester=1 opcode=L2_Evict snoop_target=1 new_state=I data_source=backing_memory beats=8
+PASS: dirty owner data survives L2 eviction through backing memory
+COV_EVENT: id=l2.shared_multisnoop checker=PASS old_state=S requester=both opcode=L2_Evict snoop_target=both new_state=I data_source=L2_dirty beats=8
+PASS: DIR_S L2 victim invalidates both sharers and writes back dirty L2 data
+PHASE4: checked replacement/snoop timing sweep; owner=0 observed retry responses=2
+PHASE4: checked replacement/snoop timing sweep; owner=1 observed retry responses=2
+PASS: same-top high address tags, eight word offsets, each byte lane, ones/zeros and remote owner data checked
+PASS: seven observed Directory transient reset cancellations and checked recovery reads
+COV_EVENT: id=random.seeded_data checker=PASS old_state=mixed requester=both opcode=random snoop_target=mixed new_state=mixed data_source=mixed beats=8
+PASS: seeded 80-operation coherence/data scoreboard regression seed=37998081
+COVER: stalled cpu_resp=458 mmio_req=4 mmio_resp=5 mem_rd_req=32 l2_fill=2 mem_wr_req=17 mem_wr_data=986 dir_req=501
+COV_EVENT: id=reset.refill checker=PASS old_state=I requester=0 opcode=GetS+Reset snoop_target=none new_state=I data_source=memory beats=0
+PASS: reset cancels an active refill without a stale response
+COV_EVENT: id=reset.mmio checker=PASS old_state=na requester=0 opcode=MMIO+Reset snoop_target=none new_state=na data_source=MMIO beats=0
+PASS: reset cancels a backpressured MMIO response
+COV_EVENT: id=reset.cpu_rsp checker=PASS old_state=E requester=0 opcode=GetS+Reset snoop_target=none new_state=I data_source=L1 beats=0
+PASS: reset cancels a stalled cache response without replay
+COV_EVENT: id=reset.snoop_data checker=PASS old_state=M requester=0 opcode=SnoopData+Reset snoop_target=1 new_state=I data_source=L1_owner beats=8
+PASS: reset cancels an active owner SnoopData stream
+COV_EVENT: id=reset.l2_writeback checker=PASS old_state=M requester=1 opcode=L2_Writeback+Reset snoop_target=1 new_state=I data_source=backing_memory beats=8
+PASS: reset cancels a stalled dirty L2 writeback beat
+COV_EVENT: id=error.mem_read checker=PASS old_state=I requester=0 opcode=GetS+MemError snoop_target=none new_state=I data_source=memory_error beats=1
+PASS: terminal memory read error suppresses success and blocks new requests
+COV_EVENT: id=error.mem_write checker=PASS old_state=M requester=0 opcode=L2_Writeback+MemError snoop_target=none new_state=M data_source=backing_memory beats=8
+PASS: failed write response preserves the valid dirty L2 victim
+PASS: hit/miss/snoop/writeback and completed-access performance events observed
+BENCH: l1_hit_count=68 l1_hit_avg_cycles=3 l1_miss_count=3010 l1_miss_avg_cycles=21 read_hit_count=50 read_hit_avg_cycles=3 write_hit_count=18 write_hit_avg_cycles=4 upgrade_count=1354 upgrade_avg_cycles=10 l1_cold_miss_count=1656 l1_cold_miss_avg_cycles=30 cpu_req_ready_stall_cycles=0 snoop_count=2752 snoop_avg_cycles=15
+PASS: dual-L1 MESI directed, backpressure, reset, concurrency, and random regression
+- ../dv/blocks/coherent_cache_subsystem/tb/include/error_and_summary_cases.svh:111: Verilog $finish
+FREEZE_OBSERVATIONS: peak=2 ctx2_cycles=0 ctx3_cycles=0 grant_read_checks=1663 write_producer_checks=368
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 704us; walltime 13.871 s; speed 50.751 us/s
+- Verilator: cpu 13.994 s on 1 threads; allocated 85 MB

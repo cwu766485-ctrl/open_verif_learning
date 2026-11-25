@@ -1,0 +1,35 @@
+AXI RAM: AR=15 R-beats=120 peak-RD=2 AW=4 W-beats=32 B=4 stalls(ar/aw/w)=7/3/11
+AXI_TOP_BENCH,{"seed":12648430,"cycles":1870,"ops":64,"mean_latency_cycles":28.687500,"p95_latency_cycles":88,"ops_per_cycle":0.03422460,"read_beats":120,"write_beats":32,"read_bytes_per_cycle":0.51336898,"write_bytes_per_cycle":0.13689840,"total_bytes_per_cycle":0.65026738,"peak_read_outstanding":2,"ar_stalls":7,"aw_stalls":3,"w_stalls":11,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- ../dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh:192: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 19us; walltime 0.520 s; speed 36.025 us/s
+- Verilator: cpu 0.525 s on 1 threads; allocated 42 MB
+AXI RAM: AR=19 R-beats=152 peak-RD=2 AW=7 W-beats=56 B=7 stalls(ar/aw/w)=11/4/19
+AXI_TOP_BENCH,{"seed":195936478,"cycles":2090,"ops":64,"mean_latency_cycles":32.203125,"p95_latency_cycles":88,"ops_per_cycle":0.03062201,"read_beats":152,"write_beats":56,"read_bytes_per_cycle":0.58181818,"write_bytes_per_cycle":0.21435407,"total_bytes_per_cycle":0.79617225,"peak_read_outstanding":2,"ar_stalls":11,"aw_stalls":4,"w_stalls":19,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- ../dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh:192: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 21us; walltime 0.518 s; speed 40.421 us/s
+- Verilator: cpu 0.565 s on 1 threads; allocated 42 MB
+AXI RAM: AR=18 R-beats=144 peak-RD=2 AW=7 W-beats=56 B=7 stalls(ar/aw/w)=9/3/16
+AXI_TOP_BENCH,{"seed":219540062,"cycles":2000,"ops":64,"mean_latency_cycles":30.750000,"p95_latency_cycles":91,"ops_per_cycle":0.03200000,"read_beats":144,"write_beats":56,"read_bytes_per_cycle":0.57600000,"write_bytes_per_cycle":0.22400000,"total_bytes_per_cycle":0.80000000,"peak_read_outstanding":2,"ar_stalls":9,"aw_stalls":3,"w_stalls":16,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- ../dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh:192: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 20us; walltime 0.594 s; speed 33.748 us/s
+- Verilator: cpu 0.648 s on 1 threads; allocated 42 MB
+AXI RAM: AR=16 R-beats=128 peak-RD=2 AW=5 W-beats=40 B=5 stalls(ar/aw/w)=9/4/12
+AXI_TOP_BENCH,{"seed":24301,"cycles":1990,"ops":64,"mean_latency_cycles":30.734375,"p95_latency_cycles":95,"ops_per_cycle":0.03216080,"read_beats":128,"write_beats":40,"read_bytes_per_cycle":0.51457286,"write_bytes_per_cycle":0.16080402,"total_bytes_per_cycle":0.67537688,"peak_read_outstanding":2,"ar_stalls":9,"aw_stalls":4,"w_stalls":12,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- ../dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh:192: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 20us; walltime 0.523 s; speed 38.182 us/s
+- Verilator: cpu 0.523 s on 1 threads; allocated 42 MB
+AXI RAM: AR=16 R-beats=128 peak-RD=2 AW=5 W-beats=40 B=5 stalls(ar/aw/w)=7/5/13
+AXI_TOP_BENCH,{"seed":6699,"cycles":1841,"ops":64,"mean_latency_cycles":28.437500,"p95_latency_cycles":85,"ops_per_cycle":0.03476372,"read_beats":128,"write_beats":40,"read_bytes_per_cycle":0.55621945,"write_bytes_per_cycle":0.17381858,"total_bytes_per_cycle":0.73003802,"peak_read_outstanding":2,"ar_stalls":7,"aw_stalls":5,"w_stalls":13,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- ../dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh:192: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 18us; walltime 0.531 s; speed 34.747 us/s
+- Verilator: cpu 0.531 s on 1 threads; allocated 42 MB

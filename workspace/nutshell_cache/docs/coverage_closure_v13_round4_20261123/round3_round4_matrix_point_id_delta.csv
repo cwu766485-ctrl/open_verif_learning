@@ -1,0 +1,2 @@
+point_id,comparison,round3_dataset,round4_dataset,note
+Bus blocks|line:rtl/bus/apb/CachePerformanceCsr.sv:77,ROUND3_ONLY,Round 3 matrix,,Historical zero-count record absent from regenerated Round 4 matrix; absence is not a closure claim.

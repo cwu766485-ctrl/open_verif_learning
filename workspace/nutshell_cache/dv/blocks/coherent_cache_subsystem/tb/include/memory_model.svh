@@ -32,7 +32,8 @@
 
     mem_rd_req_ready = !stall_mem_rd_req && (memory_free_slot >= 0) &&
                        (!inject_periodic_stalls || (cycle_count % 4 != 0));
-    mem_rd_data_valid = (memory_response_slot >= 0) &&
+    mem_rd_data_valid = !stall_mem_rd_data &&
+                        (memory_response_slot >= 0) &&
                         (memory_read_valid_held_q ||
                          !inject_periodic_stalls || (cycle_count % 3 != 0));
     mem_rd_data_txn_id = '0;
@@ -59,7 +60,7 @@
                        (!inject_periodic_stalls || (cycle_count % 3 != 0));
     mem_wr_data_ready = !stall_mem_wr_data &&
                         (!inject_periodic_stalls || (cycle_count % 4 == 1));
-    mem_wr_rsp_valid = memory_write_response_pending_q;
+    mem_wr_rsp_valid = memory_write_response_pending_q && !stall_mem_wr_rsp;
     mem_wr_rsp_txn_id = memory_write_response_txn_q;
     mem_wr_rsp_error = memory_write_response_error_q;
     mmio_req_ready = !stall_mmio_req && !mmio_response_valid_q &&

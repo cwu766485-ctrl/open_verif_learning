@@ -472,24 +472,30 @@ module CoherentCacheSubsystem #(
   assign dir_write_ready = l2_dir_write_ready &&
                            (engine_state_q != ENGINE_VICTIM_CLEAR_DIR);
 
-  // The active Directory transaction owns the metadata lookup port while a
-  // line transfer starts. A queued request from the other L1 must not redirect
-  // the lookup used to decide whether this refill hits or needs a victim.
-  assign l2_lookup_addr = dir_xfer_start_valid ? dir_xfer_addr :
+  // The L2 metadata lookup is shared. While the line engine is busy, a
+  // backpressured transfer offer does not consume the lookup, so the port can
+  // serve another Directory request. Reserve it for the transfer whenever
+  // the engine is idle; that keeps the refill hit/victim decision paired with
+  // the transfer address without a combinational dependency on ready.
+  assign l2_lookup_addr = (dir_xfer_start_valid &&
+                           (engine_state_q == ENGINE_IDLE)) ? dir_xfer_addr :
                           dir_grant_valid ? dir_grant_addr :
                           cluster_dir_req_valid ? cluster_dir_req_addr :
+                          dir_xfer_start_valid ? dir_xfer_addr :
                           engine_addr_q;
-  // The L2 metadata lookup is shared. Do not allocate a new Directory
-  // context while a transfer-start or grant lookup owns that port, or the
-  // newly accepted request can capture another line's owner/sharer state.
-  assign dir_lookup_available = !reset && !dir_xfer_start_valid &&
-                                !dir_grant_valid;
+  // Do not accept a request while a grant owns the lookup or while an idle
+  // engine may accept a pending transfer. When the engine is busy, requests
+  // can fill remaining Directory contexts behind a held transfer offer.
+  assign dir_lookup_available = !reset && !dir_grant_valid &&
+                                !(dir_xfer_start_valid &&
+                                  (engine_state_q == ENGINE_IDLE));
   assign dir_req_ready = dir_bank_req_ready && dir_lookup_available;
   assign l2_alloc_addr = dir_xfer_start_valid ? dir_xfer_addr : engine_addr_q;
   assign monitor_dir_lookup_conflict_valid = !reset && cluster_dir_req_valid &&
     dir_bank_req_ready && (dir_xfer_start_valid || dir_grant_valid);
   assign monitor_dir_lookup_conflict_incoming_addr = cluster_dir_req_addr;
-  assign monitor_dir_lookup_conflict_active_addr = l2_lookup_addr;
+  assign monitor_dir_lookup_conflict_active_addr = dir_xfer_start_valid ?
+    dir_xfer_addr : dir_grant_addr;
   assign monitor_dir_lookup_conflict_is_transfer = dir_xfer_start_valid;
   assign monitor_dir_transfer_grant_conflict_valid = !reset &&
     dir_xfer_start_valid && dir_xfer_start_ready && dir_grant_valid &&
@@ -564,6 +570,10 @@ module CoherentCacheSubsystem #(
     if (!reset && cluster_dir_req_valid && dir_req_ready) begin
       assert (l2_lookup_addr == cluster_dir_req_addr)
         else $error("Directory accepted a request with a mismatched L2 lookup");
+    end
+    if (!reset && dir_xfer_start_valid && dir_xfer_start_ready) begin
+      assert (l2_lookup_addr == dir_xfer_addr)
+        else $error("Directory transfer started with a mismatched L2 lookup");
     end
     if (!reset && dir_xfer_start_valid && dir_xfer_start_ready &&
         dir_grant_valid && dir_grant_has_data) begin

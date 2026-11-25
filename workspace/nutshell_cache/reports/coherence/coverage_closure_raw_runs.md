@@ -10,34 +10,37 @@ Main subsystem smoke, multisnoop and five seeded regressions, all from one commo
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 864/992 | 128 |
-| branch | 473/556 | 83 |
-| toggle | 21931/27474 | 5543 |
-| fsm_state | 30/54 | 24 |
-| fsm_arc | 13/48 | 35 |
+| line | 896/1024 | 128 |
+| branch | 587/684 | 97 |
+| toggle | 26131/33746 | 7615 |
+| fsm_state | 47/80 | 33 |
+| fsm_arc | 18/70 | 52 |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 32/34 | 445/738 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 51/54 | 73/82 | 5846/6796 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 80/83 | 166/182 | 8089/10456 | N/A | N/A |
 | `rtl/coherence/SharedLineEngine.sv` | 73/104 | 36/52 | 509/648 | N/A | N/A |
 | `rtl/directory/DirectoryController.sv` | 125/182 | 30/42 | 521/612 | 18/40 | 9/36 |
-| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 73/86 | 929/2292 | N/A | N/A |
+| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 73/86 | 953/2292 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | N/A | 350/414 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 4/4 | 222/260 | N/A | N/A |
 | `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 18/20 | 1608/1872 | N/A | N/A |
 | `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 4/4 | 1274/1374 | N/A | N/A |
 | `rtl/l1/MesiL1Array.sv` | 67/67 | 54/62 | 1449/2054 | N/A | N/A |
-| `rtl/l1/MesiL1Controller.sv` | 106/126 | 32/46 | 1400/1532 | 12/14 | 4/12 |
+| `rtl/l1/MesiL1Controller.sv` | N/A | N/A | 1208/1326 | N/A | N/A |
+| `rtl/l1/MesiL1MissContext.sv` | 71/83 | 38/48 | 1239/1800 | 19/28 | 5/24 |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | N/A | 230/272 | N/A | N/A |
+| `rtl/l1/MesiL1SnoopEngine.sv` | 38/46 | 15/26 | 616/706 | 10/12 | 4/10 |
 | `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 67/74 | 1096/1324 | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 50/50 | 6052/7286 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 50/50 | 6322/7598 | N/A | N/A |
 
 No Product RTL points emitted in this run:
 
 - `rtl/bus/apb/CachePerformanceCsr.sv`
 - `rtl/bus/axi/LineMemoryAxi4Adapter.sv`
 - `rtl/common/CoherenceProtocol.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 - `rtl/top/CoherentCacheAxiSubsystem.sv`
 
 ## AXI cache subsystem E2E (five fixed seeds)
@@ -46,35 +49,38 @@ Five official AXI E2E seeds merged only within this identical top/build/test def
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 901/1068 | 167 |
-| branch | 509/632 | 123 |
-| toggle | 15623/32332 | 16709 |
-| fsm_state | 30/54 | 24 |
-| fsm_arc | 4/48 | 44 |
+| line | 930/1100 | 170 |
+| branch | 588/760 | 172 |
+| toggle | 18350/38604 | 20254 |
+| fsm_state | 42/80 | 38 |
+| fsm_arc | 6/70 | 64 |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/bus/apb/CachePerformanceCsr.sv` | 13/17 | 7/8 | 117/558 | N/A | N/A |
+| `rtl/bus/apb/CachePerformanceCsr.sv` | 13/17 | 7/8 | 119/558 | N/A | N/A |
 | `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | 50/51 | 57/68 | 793/1892 | N/A | N/A |
-| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 32/34 | 260/738 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 44/54 | 66/82 | 3856/6796 | N/A | N/A |
+| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 32/34 | 263/738 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 70/83 | 138/182 | 5378/10456 | N/A | N/A |
 | `rtl/coherence/SharedLineEngine.sv` | 66/104 | 34/52 | 309/648 | N/A | N/A |
 | `rtl/directory/DirectoryController.sv` | 113/182 | 27/42 | 282/612 | 18/40 | 2/36 |
 | `rtl/directory/DirectoryMshrBank.sv` | 91/104 | 70/86 | 516/2292 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | N/A | 155/414 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 4/4 | 104/260 | N/A | N/A |
-| `rtl/interconnect/CpuMmioRouter.sv` | 29/34 | 9/20 | 871/1872 | N/A | N/A |
+| `rtl/interconnect/CpuMmioRouter.sv` | 29/34 | 9/20 | 867/1872 | N/A | N/A |
 | `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 4/4 | 998/1374 | N/A | N/A |
-| `rtl/l1/MesiL1Array.sv` | 67/67 | 53/62 | 799/2054 | N/A | N/A |
-| `rtl/l1/MesiL1Controller.sv` | 103/126 | 29/46 | 921/1532 | 12/14 | 2/12 |
+| `rtl/l1/MesiL1Array.sv` | 67/67 | 52/62 | 807/2054 | N/A | N/A |
+| `rtl/l1/MesiL1Controller.sv` | N/A | N/A | 821/1326 | N/A | N/A |
+| `rtl/l1/MesiL1MissContext.sv` | 71/83 | 23/48 | 797/1800 | 14/28 | 2/24 |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | N/A | 63/272 | N/A | N/A |
+| `rtl/l1/MesiL1SnoopEngine.sv` | 35/46 | 14/26 | 424/706 | 10/12 | 2/10 |
 | `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 67/74 | 591/1324 | N/A | N/A |
-| `rtl/top/CoherentCacheAxiSubsystem.sv` | 8/8 | N/A | 1251/2408 | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 50/50 | 3737/7286 | N/A | N/A |
+| `rtl/top/CoherentCacheAxiSubsystem.sv` | 8/8 | N/A | 1249/2408 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 50/50 | 3814/7598 | N/A | N/A |
 
 No Product RTL points emitted in this run:
 
 - `rtl/common/CoherenceProtocol.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 
 ## DirectoryController block
 
@@ -107,7 +113,10 @@ No Product RTL points emitted in this run:
 - `rtl/interconnect/L2LineWriteArbiter.sv`
 - `rtl/l1/MesiL1Array.sv`
 - `rtl/l1/MesiL1Controller.sv`
+- `rtl/l1/MesiL1MissContext.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 - `rtl/l1/MesiL1SnoopArbiter.sv`
+- `rtl/l1/MesiL1SnoopEngine.sv`
 - `rtl/l2/SharedL2DirectoryArray.sv`
 - `rtl/top/CoherentCacheAxiSubsystem.sv`
 - `rtl/top/CoherentCacheSubsystem.sv`
@@ -143,7 +152,10 @@ No Product RTL points emitted in this run:
 - `rtl/interconnect/L2LineWriteArbiter.sv`
 - `rtl/l1/MesiL1Array.sv`
 - `rtl/l1/MesiL1Controller.sv`
+- `rtl/l1/MesiL1MissContext.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 - `rtl/l1/MesiL1SnoopArbiter.sv`
+- `rtl/l1/MesiL1SnoopEngine.sv`
 - `rtl/l2/SharedL2DirectoryArray.sv`
 - `rtl/top/CoherentCacheAxiSubsystem.sv`
 - `rtl/top/CoherentCacheSubsystem.sv`
@@ -179,7 +191,10 @@ No Product RTL points emitted in this run:
 - `rtl/interconnect/L2LineWriteArbiter.sv`
 - `rtl/l1/MesiL1Array.sv`
 - `rtl/l1/MesiL1Controller.sv`
+- `rtl/l1/MesiL1MissContext.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 - `rtl/l1/MesiL1SnoopArbiter.sv`
+- `rtl/l1/MesiL1SnoopEngine.sv`
 - `rtl/l2/SharedL2DirectoryArray.sv`
 - `rtl/top/CoherentCacheAxiSubsystem.sv`
 - `rtl/top/CoherentCacheSubsystem.sv`
@@ -190,16 +205,18 @@ Standalone controller refill, snoop, reset and malformed-beat tests.
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 124/132 | 8 |
-| branch | 43/46 | 3 |
-| toggle | 741/1804 | 1063 |
-| fsm_state | 7/7 | 0 |
-| fsm_arc | 3/6 | 3 |
+| line | 127/135 | 8 |
+| branch | 46/50 | 4 |
+| toggle | 1257/3204 | 1947 |
+| fsm_state | 13/13 | 0 |
+| fsm_arc | 5/11 | 6 |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/l1/MesiL1Controller.sv` | 118/126 | 43/46 | 628/1532 | 7/7 | 3/6 |
+| `rtl/l1/MesiL1Controller.sv` | N/A | N/A | 496/1326 | N/A | N/A |
+| `rtl/l1/MesiL1MissContext.sv` | 80/83 | 23/24 | 405/900 | 7/7 | 3/6 |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | N/A | 113/272 | N/A | N/A |
+| `rtl/l1/MesiL1SnoopEngine.sv` | 41/46 | 23/26 | 243/706 | 6/6 | 2/5 |
 
 No Product RTL points emitted in this run:
 
@@ -216,6 +233,7 @@ No Product RTL points emitted in this run:
 - `rtl/interconnect/CpuMmioRouter.sv`
 - `rtl/interconnect/L2LineWriteArbiter.sv`
 - `rtl/l1/MesiL1Array.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 - `rtl/l2/SharedL2DirectoryArray.sv`
 - `rtl/top/CoherentCacheAxiSubsystem.sv`
 - `rtl/top/CoherentCacheSubsystem.sv`
@@ -252,7 +270,10 @@ No Product RTL points emitted in this run:
 - `rtl/interconnect/L2LineWriteArbiter.sv`
 - `rtl/l1/MesiL1Array.sv`
 - `rtl/l1/MesiL1Controller.sv`
+- `rtl/l1/MesiL1MissContext.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 - `rtl/l1/MesiL1SnoopArbiter.sv`
+- `rtl/l1/MesiL1SnoopEngine.sv`
 - `rtl/top/CoherentCacheAxiSubsystem.sv`
 - `rtl/top/CoherentCacheSubsystem.sv`
 
@@ -262,7 +283,7 @@ Standalone AXI line adapter and APB CSR tests, including malformed response and 
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 67/68 | 1 |
+| line | 68/68 | 0 |
 | branch | 70/76 | 6 |
 | toggle | 1100/2450 | 1350 |
 | fsm_state | N/A | N/A |
@@ -270,7 +291,7 @@ Standalone AXI line adapter and APB CSR tests, including malformed response and 
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/bus/apb/CachePerformanceCsr.sv` | 16/17 | 8/8 | 433/558 | N/A | N/A |
+| `rtl/bus/apb/CachePerformanceCsr.sv` | 17/17 | 8/8 | 433/558 | N/A | N/A |
 | `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | 51/51 | 62/68 | 667/1892 | N/A | N/A |
 
 No Product RTL points emitted in this run:
@@ -287,7 +308,10 @@ No Product RTL points emitted in this run:
 - `rtl/interconnect/L2LineWriteArbiter.sv`
 - `rtl/l1/MesiL1Array.sv`
 - `rtl/l1/MesiL1Controller.sv`
+- `rtl/l1/MesiL1MissContext.sv`
+- `rtl/l1/MesiL1MissResponseOrder.sv`
 - `rtl/l1/MesiL1SnoopArbiter.sv`
+- `rtl/l1/MesiL1SnoopEngine.sv`
 - `rtl/l2/SharedL2DirectoryArray.sv`
 - `rtl/top/CoherentCacheAxiSubsystem.sv`
 - `rtl/top/CoherentCacheSubsystem.sv`

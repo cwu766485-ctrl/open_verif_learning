@@ -1,13 +1,13 @@
 # Phase 1 Coverage Infrastructure Audit and Baseline Freeze
 
-Generated from the full regression artifacts on 2026-11-13 16:12 +08.
+Generated from the full regression artifacts on 2026-11-24 00:00 +08.
 
 ## Scope and source accounting
 
 No RTL behavior, interface, testcase sequence, Functional Coverage Bin ID, or waiver was changed. Product RTL classification uses exact normalized path membership in rtl/Coherence.files.f.
 
-- RTL Source Manifest: **18 files**; Verilator __verFiles.dat RTL source set: **18 files**; exact match: **PASS**.
-- LCOV source records: **35**; product RTL manifest files with executable line points: **14**; files with no line points in this selected top/run: **4**.
+- RTL Source Manifest: **21 files**; Verilator __verFiles.dat RTL source set: **21 files**; exact match: **PASS**.
+- LCOV source records: **37**; product RTL manifest files with executable line points: **15**; files with no line points in this selected top/run: **6**.
 - A manifest source with no executable LCOV line points is reported as N/A, not as 0% coverage. Such files can still be parsed/compiled but may be packages, unelaborated top wrappers, or blocks outside this simulation top.
 
 ### LCOV line reconciliation
@@ -16,10 +16,10 @@ Each normalized (source, line) record is counted once. Hit + missed must equal t
 
 | Category | Hit | Total | Missed | Reconciliation |
 | --- | ---: | ---: | ---: | --- |
-| Product RTL | 864 | 992 | 128 | 864 + 128 = 992 |
-| Testbench | 833 | 845 | 12 | 833 + 12 = 845 |
+| Product RTL | 896 | 1024 | 128 | 896 + 128 = 1024 |
+| Testbench | 863 | 875 | 12 | 863 + 12 = 875 |
 | Generated/Other | 0 | 0 | 0 | 0 + 0 = 0 |
-| **All source records** | **1697** | **1837** | **140** | **1697 + 140 = 1837** |
+| **All source records** | **1759** | **1899** | **140** | **1759 + 140 = 1899** |
 
 ## Native Verilator coverage by source category
 
@@ -27,8 +27,8 @@ Native point totals are parsed from merged coverage.dat by point type; point hit
 
 | Category | Branch hit/total | Toggle hit/total | FSM state hit/total | FSM arc hit/total |
 | --- | ---: | ---: | ---: | ---: |
-| Product RTL | 473/556 | 21931/27474 | 30/54 | 13/48 |
-| Testbench | 258/298 | 4532/6632 | N/A (0 points) | N/A (0 points) |
+| Product RTL | 587/684 | 26131/33746 | 47/80 | 18/70 |
+| Testbench | 272/320 | 4532/6632 | N/A (0 points) | N/A (0 points) |
 | Generated/Other | N/A (0 points) | N/A (0 points) | N/A (0 points) | N/A (0 points) |
 
 ## Product RTL module raw coverage
@@ -40,21 +40,24 @@ Line columns use unique LCOV source-line records. Native columns use point recor
 | `rtl/bus/apb/CachePerformanceCsr.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 0 | 32/34 | 445/738 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 51/54 | 3 | 73/82 | 5846/6796 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 80/83 | 3 | 166/182 | 8089/10456 | N/A | N/A |
 | `rtl/coherence/SharedLineEngine.sv` | 73/104 | 31 | 36/52 | 509/648 | N/A | N/A |
 | `rtl/common/CoherenceProtocol.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/directory/DirectoryController.sv` | 125/182 | 57 | 30/42 | 521/612 | 18/40 | 9/36 |
-| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 10 | 73/86 | 929/2292 | N/A | N/A |
+| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 10 | 73/86 | 953/2292 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | 0 | N/A | 350/414 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 0 | 4/4 | 222/260 | N/A | N/A |
 | `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 3 | 18/20 | 1608/1872 | N/A | N/A |
 | `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 0 | 4/4 | 1274/1374 | N/A | N/A |
 | `rtl/l1/MesiL1Array.sv` | 67/67 | 0 | 54/62 | 1449/2054 | N/A | N/A |
-| `rtl/l1/MesiL1Controller.sv` | 106/126 | 20 | 32/46 | 1400/1532 | 12/14 | 4/12 |
+| `rtl/l1/MesiL1Controller.sv` | N/A | N/A | N/A | 1208/1326 | N/A | N/A |
+| `rtl/l1/MesiL1MissContext.sv` | 71/83 | 12 | 38/48 | 1239/1800 | 19/28 | 5/24 |
+| `rtl/l1/MesiL1MissResponseOrder.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | 0 | N/A | 230/272 | N/A | N/A |
+| `rtl/l1/MesiL1SnoopEngine.sv` | 38/46 | 8 | 15/26 | 616/706 | 10/12 | 4/10 |
 | `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 4 | 67/74 | 1096/1324 | N/A | N/A |
 | `rtl/top/CoherentCacheAxiSubsystem.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 0 | 50/50 | 6052/7286 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 0 | 50/50 | 6322/7598 | N/A | N/A |
 
 ## Every uncovered Product RTL line (128 lines)
 
@@ -66,18 +69,16 @@ Each missed executable source line is linked to its original RTL path and line. 
 | Directory 状态编码 default：防御性 fail-stop，未证明不可达 | 4 |
 | FSM/default 防御分支（不可达候选，未证明） | 8 |
 | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | 3 |
-| Refill beat/last 异常：CPU fail-stop 错误路径 | 2 |
-| Snoop beat/last 异常：Snoop fail-stop 错误路径 | 2 |
 | 合法 Grant Read / L2 Hit 等待路径（独立 Block 有命中） | 1 |
 | 合法 ready/valid Offer Lock（独立 Block 有命中） | 10 |
-| 合法路径未命中 | 6 |
-| 非法协议检测 / 错误处理 | 88 |
+| 合法路径未命中 | 8 |
+| 非法协议检测 / 错误处理 | 90 |
 
 | Source line | Review category | Source text |
 | --- | --- | --- |
-| [`rtl/cluster/DualL1MesiCluster.sv:472`](../rtl/cluster/DualL1MesiCluster.sv#L472) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/cluster/DualL1MesiCluster.sv:473`](../rtl/cluster/DualL1MesiCluster.sv#L473) | 非法协议检测 / 错误处理 | `replace_protocol_error_q <= 1'b1;` |
-| [`rtl/cluster/DualL1MesiCluster.sv:474`](../rtl/cluster/DualL1MesiCluster.sv#L474) | 非法协议检测 / 错误处理 | `replace_state_q <= REPLACE_ERROR;` |
+| [`rtl/cluster/DualL1MesiCluster.sv:859`](../rtl/cluster/DualL1MesiCluster.sv#L859) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/cluster/DualL1MesiCluster.sv:860`](../rtl/cluster/DualL1MesiCluster.sv#L860) | 非法协议检测 / 错误处理 | `replace_protocol_error_q <= 1'b1;` |
+| [`rtl/cluster/DualL1MesiCluster.sv:861`](../rtl/cluster/DualL1MesiCluster.sv#L861) | 非法协议检测 / 错误处理 | `replace_state_q <= REPLACE_ERROR;` |
 | [`rtl/coherence/SharedLineEngine.sv:133`](../rtl/coherence/SharedLineEngine.sv#L133) | 非法协议检测 / 错误处理 | `if (mem_r_protocol_bad) begin` |
 | [`rtl/coherence/SharedLineEngine.sv:134`](../rtl/coherence/SharedLineEngine.sv#L134) | 非法协议检测 / 错误处理 | `memory_adapter_protocol_error <= 1'b1;` |
 | [`rtl/coherence/SharedLineEngine.sv:135`](../rtl/coherence/SharedLineEngine.sv#L135) | 非法协议检测 / 错误处理 | `engine_state_q <= ENGINE_ERROR;` |
@@ -179,26 +180,26 @@ Each missed executable source line is linked to its original RTL path and line. 
 | [`rtl/interconnect/CpuMmioRouter.sv:162`](../rtl/interconnect/CpuMmioRouter.sv#L162) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `default: begin` |
 | [`rtl/interconnect/CpuMmioRouter.sv:163`](../rtl/interconnect/CpuMmioRouter.sv#L163) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `protocol_error <= 1'b1;` |
 | [`rtl/interconnect/CpuMmioRouter.sv:164`](../rtl/interconnect/CpuMmioRouter.sv#L164) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `mmio_state_q <= MMIO_IDLE;` |
-| [`rtl/l1/MesiL1Controller.sv:254`](../rtl/l1/MesiL1Controller.sv#L254) | 非法协议检测 / 错误处理 | `if (cpu_req_hit && (cpu_req_line_state == MESI_I)) begin` |
-| [`rtl/l1/MesiL1Controller.sv:255`](../rtl/l1/MesiL1Controller.sv#L255) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:256`](../rtl/l1/MesiL1Controller.sv#L256) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:287`](../rtl/l1/MesiL1Controller.sv#L287) | 非法协议检测 / 错误处理 | `if (grant_opcode == GRANT_PUT_ACK) begin` |
-| [`rtl/l1/MesiL1Controller.sv:288`](../rtl/l1/MesiL1Controller.sv#L288) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:289`](../rtl/l1/MesiL1Controller.sv#L289) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:317`](../rtl/l1/MesiL1Controller.sv#L317) | Refill beat/last 异常：CPU fail-stop 错误路径 | `(grant_data_beat_idx == 3'd7)) begin` |
-| [`rtl/l1/MesiL1Controller.sv:318`](../rtl/l1/MesiL1Controller.sv#L318) | Refill beat/last 异常：CPU fail-stop 错误路径 | `cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:345`](../rtl/l1/MesiL1Controller.sv#L345) | 非法协议检测 / 错误处理 | `CPU_ERROR: cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:347`](../rtl/l1/MesiL1Controller.sv#L347) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/l1/MesiL1Controller.sv:348`](../rtl/l1/MesiL1Controller.sv#L348) | 合法路径未命中 | `cpu_state_q <= CPU_IDLE;` |
-| [`rtl/l1/MesiL1Controller.sv:349`](../rtl/l1/MesiL1Controller.sv#L349) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:394`](../rtl/l1/MesiL1Controller.sv#L394) | 非法协议检测 / 错误处理 | `end else begin` |
-| [`rtl/l1/MesiL1Controller.sv:395`](../rtl/l1/MesiL1Controller.sv#L395) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:439`](../rtl/l1/MesiL1Controller.sv#L439) | Snoop beat/last 异常：Snoop fail-stop 错误路径 | `(snoop_array_beat_idx == 3'd7)) begin` |
-| [`rtl/l1/MesiL1Controller.sv:440`](../rtl/l1/MesiL1Controller.sv#L440) | Snoop beat/last 异常：Snoop fail-stop 错误路径 | `snoop_state_q <= SNP_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:454`](../rtl/l1/MesiL1Controller.sv#L454) | 非法协议检测 / 错误处理 | `SNP_ERROR: snoop_state_q <= SNP_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:456`](../rtl/l1/MesiL1Controller.sv#L456) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/l1/MesiL1Controller.sv:457`](../rtl/l1/MesiL1Controller.sv#L457) | 合法路径未命中 | `snoop_state_q <= SNP_IDLE;` |
-| [`rtl/l1/MesiL1Controller.sv:458`](../rtl/l1/MesiL1Controller.sv#L458) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l1/MesiL1MissContext.sv:152`](../rtl/l1/MesiL1MissContext.sv#L152) | 非法协议检测 / 错误处理 | `if (cpu_req_hit && (cpu_req_line_state == MESI_I)) begin` |
+| [`rtl/l1/MesiL1MissContext.sv:153`](../rtl/l1/MesiL1MissContext.sv#L153) | 非法协议检测 / 错误处理 | `cpu_protocol_error_q <= 1'b1;` |
+| [`rtl/l1/MesiL1MissContext.sv:154`](../rtl/l1/MesiL1MissContext.sv#L154) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
+| [`rtl/l1/MesiL1MissContext.sv:185`](../rtl/l1/MesiL1MissContext.sv#L185) | 非法协议检测 / 错误处理 | `if (grant_opcode == GRANT_PUT_ACK) begin` |
+| [`rtl/l1/MesiL1MissContext.sv:186`](../rtl/l1/MesiL1MissContext.sv#L186) | 非法协议检测 / 错误处理 | `cpu_protocol_error_q <= 1'b1;` |
+| [`rtl/l1/MesiL1MissContext.sv:187`](../rtl/l1/MesiL1MissContext.sv#L187) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
+| [`rtl/l1/MesiL1MissContext.sv:215`](../rtl/l1/MesiL1MissContext.sv#L215) | 合法路径未命中 | `(grant_data_beat_idx == 3'd7)) begin` |
+| [`rtl/l1/MesiL1MissContext.sv:216`](../rtl/l1/MesiL1MissContext.sv#L216) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
+| [`rtl/l1/MesiL1MissContext.sv:243`](../rtl/l1/MesiL1MissContext.sv#L243) | 非法协议检测 / 错误处理 | `CPU_ERROR: cpu_state_q <= CPU_ERROR;` |
+| [`rtl/l1/MesiL1MissContext.sv:245`](../rtl/l1/MesiL1MissContext.sv#L245) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/l1/MesiL1MissContext.sv:246`](../rtl/l1/MesiL1MissContext.sv#L246) | 合法路径未命中 | `cpu_state_q <= CPU_IDLE;` |
+| [`rtl/l1/MesiL1MissContext.sv:247`](../rtl/l1/MesiL1MissContext.sv#L247) | 非法协议检测 / 错误处理 | `cpu_protocol_error_q <= 1'b1;` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:140`](../rtl/l1/MesiL1SnoopEngine.sv#L140) | 非法协议检测 / 错误处理 | `end else begin` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:141`](../rtl/l1/MesiL1SnoopEngine.sv#L141) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:183`](../rtl/l1/MesiL1SnoopEngine.sv#L183) | 合法路径未命中 | `(snoop_array_beat_idx == 3'd7)) begin` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:184`](../rtl/l1/MesiL1SnoopEngine.sv#L184) | 非法协议检测 / 错误处理 | `snoop_state_q <= SNP_ERROR;` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:198`](../rtl/l1/MesiL1SnoopEngine.sv#L198) | 非法协议检测 / 错误处理 | `SNP_ERROR: snoop_state_q <= SNP_ERROR;` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:200`](../rtl/l1/MesiL1SnoopEngine.sv#L200) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:201`](../rtl/l1/MesiL1SnoopEngine.sv#L201) | 合法路径未命中 | `snoop_state_q <= SNP_IDLE;` |
+| [`rtl/l1/MesiL1SnoopEngine.sv:202`](../rtl/l1/MesiL1SnoopEngine.sv#L202) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
 | [`rtl/l2/SharedL2DirectoryArray.sv:313`](../rtl/l2/SharedL2DirectoryArray.sv#L313) | 非法协议检测 / 错误处理 | `if (!line_wr_hit && !line_wr_free_found)` |
 | [`rtl/l2/SharedL2DirectoryArray.sv:314`](../rtl/l2/SharedL2DirectoryArray.sv#L314) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
 | [`rtl/l2/SharedL2DirectoryArray.sv:326`](../rtl/l2/SharedL2DirectoryArray.sv#L326) | 非法协议检测 / 错误处理 | `(line_wr_beat_idx != line_wr_expected_beat_q)) begin` |
@@ -208,12 +209,13 @@ Each missed executable source line is linked to its original RTL path and line. 
 
 | RTL module | Raw gap | Suggested Testpoint / checker |
 | --- | ---: | --- |
-| `rtl/cluster/DualL1MesiCluster.sv` | 3 (472–474) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/cluster/DualL1MesiCluster.sv` | 3 (859–861) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/coherence/SharedLineEngine.sv` | 31 (133–135, 141–143, 182–184, 191–193, 232–235, 246–248, 276, 278–280, 331–334, 348, 366–368) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/directory/DirectoryController.sv` | 57 (238–241, 299–302, 353, 358–360, 362–365, 384–385, 388–397, 409–414, 434–437, 484–489, 491–494, 497–500, 525, 527–530) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/directory/DirectoryMshrBank.sv` | 10 (339–341, 362–365, 372–374) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/interconnect/CpuMmioRouter.sv` | 3 (162–164) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
-| `rtl/l1/MesiL1Controller.sv` | 20 (254–256, 287–289, 317–318, 345, 347–349, 394–395, 439–440, 454, 456–458) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/l1/MesiL1MissContext.sv` | 12 (152–154, 185–187, 215–216, 243, 245–247) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/l1/MesiL1SnoopEngine.sv` | 8 (140–141, 183–184, 198, 200–202) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/l2/SharedL2DirectoryArray.sv` | 4 (313–314, 326–327) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 
 ## Functional Coverage map and checker closure

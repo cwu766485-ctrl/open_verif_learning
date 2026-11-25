@@ -22,8 +22,33 @@
     cpu_access(1, l2_test_addr[7] + 32'd24, 1'b1, 8'hFF,
                l2_dirty_value, ignored);
 
-    expect_word(0, l2_test_addr[8] + 32'd24,
-                memory_word(l2_test_addr[8], 3'd3));
+    // Keep the legal backing-memory write response pending while the shared
+    // line engine retires the dirty L2 victim. This exercises the real
+    // Ready/Valid wait state without forcing any internal DUT handshake.
+    stall_mem_wr_rsp = 1'b1;
+    cpu_issue_only(0, l2_test_addr[8] + 32'd24, 1'b0, 8'h00, 64'b0);
+    for (cycles = 0; cycles < 3000; cycles = cycles + 1) begin
+      if ((dut.engine_state_q == 5'd4) &&
+          memory_write_response_pending_q)
+        break;
+      @(posedge clock);
+    end
+    if (cycles == 3000 || mem_wr_rsp_valid || !mem_wr_rsp_ready)
+      $fatal(1, "R5-MSHR-10 did not hold a legal L2 victim write response");
+    repeat (3) begin
+      @(posedge clock);
+      #1;
+      if ((dut.engine_state_q != 5'd4) ||
+          !memory_write_response_pending_q || mem_wr_rsp_valid ||
+          !mem_wr_rsp_ready || cpu_resp_valid[0])
+        $fatal(1, "R5-MSHR-10 victim wait state changed before response release");
+    end
+    stall_mem_wr_rsp = 1'b0;
+    cpu_response_only(0, l2_test_addr[8] + 32'd24, 1'b0, 8'h00,
+                      64'b0, ignored);
+    if (ignored !== memory_word(l2_test_addr[8], 3'd3))
+      $fatal(1, "R5-MSHR-10 delayed victim response changed refill data");
+    $display("PASS: R5-MSHR-10 legal L2 dirty-victim write response stalled three cycles with engine state and refill data stable");
     @(negedge clock);
     if (!saw_l2_live_victim_q ||
         ((observed_l2_live_victim_q[31:13]) != (l2_test_addr[0][31:13]) &&

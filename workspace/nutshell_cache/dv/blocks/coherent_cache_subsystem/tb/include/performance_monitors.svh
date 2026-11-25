@@ -56,8 +56,10 @@
   logic [63:0] mmio_response_data_q;
   integer mmio_response_delay_q;
   logic stall_mem_rd_req;
+  logic stall_mem_rd_data;
   logic stall_mem_wr_req;
   logic stall_mem_wr_data;
+  logic stall_mem_wr_rsp;
   logic stall_mmio_req;
   logic inject_periodic_stalls;
   integer cycle_count;

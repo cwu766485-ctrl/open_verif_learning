@@ -1,9 +1,9 @@
 {
   "code_coverage": {
     "lcov": "reports/coherence/coverage.info",
-    "line_hit": 1715,
-    "line_total": 1855,
-    "percent": 92.45283018867924
+    "line_hit": 1759,
+    "line_total": 1899,
+    "percent": 92.62769878883623
   },
   "coverage_event_errors": [],
   "functional_coverage": {
@@ -747,22 +747,22 @@
   "missing_stall_bins": [],
   "performance_proxy": {
     "cpu_req_ready_stall_cycles": 0,
-    "l1_cold_miss_avg_cycles": 29,
-    "l1_cold_miss_count": 1658,
-    "l1_hit_avg_cycles": 2,
-    "l1_hit_count": 67,
-    "l1_miss_avg_cycles": 20,
-    "l1_miss_count": 3012,
+    "l1_cold_miss_avg_cycles": 30,
+    "l1_cold_miss_count": 1655,
+    "l1_hit_avg_cycles": 3,
+    "l1_hit_count": 69,
+    "l1_miss_avg_cycles": 21,
+    "l1_miss_count": 3009,
     "l1_miss_penalty_cycles": 18,
-    "read_hit_avg_cycles": 2,
-    "read_hit_count": 50,
-    "snoop_avg_cycles": 14,
+    "read_hit_avg_cycles": 3,
+    "read_hit_count": 52,
+    "snoop_avg_cycles": 15,
     "snoop_count": 2756,
     "storage_capacity_bytes": 327680,
     "storage_capacity_kib": 320,
-    "upgrade_avg_cycles": 9,
+    "upgrade_avg_cycles": 10,
     "upgrade_count": 1354,
-    "write_hit_avg_cycles": 3,
+    "write_hit_avg_cycles": 4,
     "write_hit_count": 17
   },
   "regression": "dual_l1_shared_l2_mesi",
@@ -778,17 +778,17 @@
     "reports/coherence/seed_2468ACE0.log"
   ],
   "stall_counts": {
-    "cpu_resp": 443,
-    "dir_req": 537,
+    "cpu_resp": 458,
+    "dir_req": 501,
     "l2_fill": 2,
-    "mem_rd_req": 45,
-    "mem_wr_data": 1061,
-    "mem_wr_req": 13,
+    "mem_rd_req": 31,
+    "mem_wr_data": 1064,
+    "mem_wr_req": 22,
     "mmio_req": 4,
     "mmio_resp": 5
   },
   "status": "PASS",
-  "test_pass_markers": 219,
+  "test_pass_markers": 225,
   "waivers": {
     "count": 0,
     "file": "dv/coverage/coherence_waivers.json"
