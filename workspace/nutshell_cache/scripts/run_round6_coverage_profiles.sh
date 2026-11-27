@@ -29,6 +29,7 @@ run_profile seed_DEADBEEF +seed=DEADBEEF
 run_profile seed_2468ACE0 +seed=2468ACE0
 run_profile legal_branch_closure +r6_legal_branch_closure
 run_profile legal_mshr_store_overlap +r6_write_mshr_overlap
+run_profile legal_same_line_miss_overlap +r6_same_line_miss_overlap
 
 # Keep protocol and reset fault datasets separate from normal legal traffic.
 run_profile fault_error_matrix +r6_error_matrix

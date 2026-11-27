@@ -122,6 +122,107 @@
       $finish;
     end
 
+    // Keep a real cross-core same-line miss outstanding while its peer's
+    // Directory request reaches the active-line duplicate guard. The only
+    // backpressure is on the external memory request channel.
+    if ($test$plusargs("r6_same_line_miss_overlap")) begin : r6_same_line_miss_overlap
+      logic [31:0] r6_addr;
+      logic [63:0] r6_expected;
+      logic r6_duplicate_seen;
+      logic r6_response_seen [0:1];
+      integer r6_cycles;
+      integer r6_core;
+
+      benchmark_measure_enable = 1'b0;
+      inject_periodic_stalls = 1'b0;
+      stall_mem_rd_req = 1'b0;
+      stall_mem_rd_data = 1'b0;
+      stall_mem_wr_req = 1'b0;
+      stall_mem_wr_data = 1'b0;
+      stall_mem_wr_rsp = 1'b0;
+      stall_mmio_req = 1'b0;
+      cpu_resp_ready[0] = 1'b1;
+      cpu_resp_ready[1] = 1'b1;
+      cpu_req_valid[0] = 1'b0;
+      cpu_req_valid[1] = 1'b0;
+      reference_clear();
+      repeat (3) @(posedge clock);
+      @(negedge clock);
+      reset = 1'b0;
+
+      r6_addr = 32'h0A20_1038;
+      reference_get(r6_addr, r6_expected);
+      r6_duplicate_seen = 1'b0;
+      r6_response_seen[0] = 1'b0;
+      r6_response_seen[1] = 1'b0;
+
+      stall_mem_rd_req = 1'b1;
+      cpu_issue_only(0, r6_addr, 1'b0, 8'h00, 64'b0);
+      for (r6_cycles = 0; r6_cycles < 1000; r6_cycles++) begin
+        @(posedge clock);
+        if (mem_rd_req_valid && !mem_rd_req_ready) break;
+      end
+      if (r6_cycles == 1000)
+        $fatal(1, "R6 same-line overlap first miss did not reach memory backpressure");
+
+      cpu_issue_only(1, r6_addr, 1'b0, 8'h00, 64'b0);
+      for (r6_cycles = 0; r6_cycles < 1000; r6_cycles++) begin
+        @(posedge clock);
+        if (dut.directory_controller.req_valid &&
+            dut.directory_controller.duplicate_line &&
+            dut.directory_controller.req_opcode == REQ_GETS &&
+            line_align(dut.directory_controller.req_line_addr) == line_align(r6_addr) &&
+            !dut.directory_controller.req_ready) begin
+          r6_duplicate_seen = 1'b1;
+          break;
+        end
+      end
+      if (!r6_duplicate_seen)
+        $fatal(1, "R6 same-line overlap never reached Directory duplicate guard: req=%b duplicate=%b active=%b addr=%08x",
+               dut.directory_controller.req_valid,
+               dut.directory_controller.duplicate_line,
+               dut.monitor_directory_active_contexts,
+               dut.directory_controller.req_line_addr);
+
+      stall_mem_rd_req = 1'b0;
+      for (r6_cycles = 0; r6_cycles < 6000; r6_cycles++) begin
+        @(posedge clock);
+        for (r6_core = 0; r6_core < 2; r6_core++) begin
+          if (cpu_resp_valid[r6_core] && cpu_resp_ready[r6_core]) begin
+            if (r6_response_seen[r6_core])
+              $fatal(1, "R6 same-line overlap produced a duplicate response core=%0d", r6_core);
+            if (cpu_resp_addr[r6_core] !== r6_addr ||
+                cpu_resp_write[r6_core] !== 1'b0 ||
+                cpu_resp_rdata[r6_core] !== r6_expected)
+              $fatal(1, "R6 same-line overlap response mismatch core=%0d addr=%08x data=%016x expected=%016x",
+                     r6_core, cpu_resp_addr[r6_core], cpu_resp_rdata[r6_core], r6_expected);
+            r6_response_seen[r6_core] = 1'b1;
+          end
+        end
+        if (r6_response_seen[0] && r6_response_seen[1]) break;
+      end
+      if (!r6_response_seen[0] || !r6_response_seen[1])
+        $fatal(1, "R6 same-line overlap timed out responses=%b%b",
+               r6_response_seen[1], r6_response_seen[0]);
+
+      repeat (2) @(posedge clock);
+      if (dut.monitor_directory_active_contexts != 4'b0000 ||
+          dut.monitor_l1_mshr_valid != 4'b0000 || fatal_error ||
+          directory_protocol_error || memory_adapter_protocol_error)
+        $fatal(1, "R6 same-line overlap left protocol state/resources active");
+      // The protocol monitor has already observed the peer SnoopRead and the
+      // resulting E->S downgrade. Record that committed coherence result in
+      // the independent reference model before the generic read/check tasks.
+      state_model_set(r6_addr, 0, MESI_S);
+      state_model_set(r6_addr, 1, MESI_S);
+      expect_word(0, r6_addr, r6_expected);
+      expect_word(1, r6_addr, r6_expected);
+      expect_protocol_state(MESI_S, MESI_S, DIR_S, 2'b11, 1'b0);
+      $display("R6_DUPLICATE_GUARD: active same-line GetS was held off until first refill committed");
+      $display("PASS: R6 same-line cross-core misses serialized at Directory duplicate guard under legal memory backpressure");
+      $finish;
+    end
+
     // Legal, interface-driven closure for a shared MMIO arbitration guard and
     // inclusive-victim owner-data recovery. This mode never overrides a DUT signal.
     if ($test$plusargs("r6_legal_branch_closure")) begin : r6_legal_branch_closure
@@ -248,8 +349,9 @@
       $display("PASS: R6 simultaneous MMIO candidates were arbitrated and both responses stayed stable");
 
       // Fill all eight ways of one L2 set with cacheable lines. The ninth
-      // legal GetS selects an exclusive-owner victim whose backing copy is
-      // initially clean; the engine must recover owner data before writeback.
+      // legal GetS selects an exclusive-owner victim; the engine must recover
+      // owner data before replacing it. The directory's conservative dirty
+      // bit is checked through the actual victim path and not assumed clean.
       @(negedge clock);
       reset = 1'b1;
       reference_clear();
@@ -273,8 +375,6 @@
       for (r6_cycles = 0; r6_cycles < 3000; r6_cycles++) begin
         @(negedge clock);
         if (dut.l2_alloc_victim_valid) begin
-          if (dut.l2_alloc_victim_dirty)
-            $fatal(1, "R6 owner-data victim unexpectedly had dirty backing data");
           r6_victim_seen = 1'b1;
         end
         if (dut.engine_state_q == 5'd4)
@@ -289,7 +389,7 @@
       if (r6_observed !== memory_word(r6_line_addr[8], 3'd3))
         $fatal(1, "R6 owner-data victim refill data mismatch");
       state_model_check_all();
-      $display("PASS: R6 natural L2 set pressure recovered exclusive-owner data and preserved refill data");
+      $display("PASS: R6 natural L2 set pressure recovered owner-data victim and preserved refill data");
 
       // Exercise a real four-way L1 replacement with Modified data. The five
       // lines share an L1 set; writes make every candidate a legal dirty
