@@ -1,0 +1,52 @@
+{
+  "point_identity_count_round5": 35609,
+  "point_identity_count_round6": 35609,
+  "point_identity_set_equal": true,
+  "metrics": {
+    "line": {
+      "round5_hit": 904,
+      "round6_hit": 978,
+      "total": 1025,
+      "round5_percent": 88.1951,
+      "round6_percent": 95.4146,
+      "zero_to_hit": 74,
+      "hit_to_zero": 0
+    },
+    "branch": {
+      "round5_hit": 610,
+      "round6_hit": 648,
+      "total": 688,
+      "round5_percent": 88.6628,
+      "round6_percent": 94.186,
+      "zero_to_hit": 38,
+      "hit_to_zero": 0
+    },
+    "toggle": {
+      "round5_hit": 30434,
+      "round6_hit": 30645,
+      "total": 33746,
+      "round5_percent": 90.1855,
+      "round6_percent": 90.8108,
+      "zero_to_hit": 211,
+      "hit_to_zero": 0
+    },
+    "fsm_state": {
+      "round5_hit": 70,
+      "round6_hit": 80,
+      "total": 80,
+      "round5_percent": 87.5,
+      "round6_percent": 100.0,
+      "zero_to_hit": 10,
+      "hit_to_zero": 0
+    },
+    "fsm_arc": {
+      "round5_hit": 21,
+      "round6_hit": 70,
+      "total": 70,
+      "round5_percent": 30.0,
+      "round6_percent": 100.0,
+      "zero_to_hit": 49,
+      "hit_to_zero": 0
+    }
+  }
+}

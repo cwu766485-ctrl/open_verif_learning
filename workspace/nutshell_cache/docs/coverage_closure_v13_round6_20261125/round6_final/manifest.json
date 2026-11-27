@@ -1,0 +1,50 @@
+{
+  "build_command": "make COHERENCE_JOBS=2 coherence_build",
+  "completed_scope": "10 legal Main Top profiles, 10 fault Main Top profiles, and the separate Directory MSHR bank functional test",
+  "coverage_jobs_note": "The evidence builder has a hard-coded jobs=1 field. The actual C++ build used -j 2. The coverage flags and elaborated parameters are as recorded.",
+  "functional_bins": {
+    "hit": 38,
+    "total": 38
+  },
+  "instrumentation": [
+    "coverage-line",
+    "coverage-branch",
+    "coverage-toggle",
+    "coverage-fsm"
+  ],
+  "open_checks": [
+    "Branch 648/688 (requires 654/688)",
+    "Round 6 full regression and Release Gate",
+    "simultaneous shared PutS iteration"
+  ],
+  "raw_sha256_before_compression": {
+    "raw_coverage/fault_profiles/fault_array_boundary.dat.gz": "5e518a467af4e87a47033aa481173384a97ce2e64c2b4ecdca3e3009a16d800a",
+    "raw_coverage/fault_profiles/fault_directory_protocol.dat.gz": "fdc9e95cc17a0e7a715929a40a676ee1530aa5fb5823e25be0112e7f924edeb9",
+    "raw_coverage/fault_profiles/fault_engine_guard.dat.gz": "270d278daf6f1dddd52e9863fa3b2305028a8407eaf2db83e6188510d6680334",
+    "raw_coverage/fault_profiles/fault_engine_protocol.dat.gz": "f46dc82d4f1c5a5d07272af64bc3adcf0256e8bdcf8ba18cf899223c83b166a0",
+    "raw_coverage/fault_profiles/fault_error_matrix.dat.gz": "bc413fe2f3e514da0921067301f174a0bbb4407afb69ca6ffe6ce872ba91ce19",
+    "raw_coverage/fault_profiles/fault_invalid_snoop.dat.gz": "45b0ae047aa49f0abe9061ffd3c13e1556c1ca7671148f3c324aa2b34aeb8e50",
+    "raw_coverage/fault_profiles/fault_reset_directory.dat.gz": "8f020738814000d347f94d2990a5c64e85b26a3e1e079fef55f53cb536f6373b",
+    "raw_coverage/fault_profiles/fault_reset_miss.dat.gz": "2049518e3764c96bb79f4c4a815a6501acd435ec54ff4b9a3671a856b1f9d020",
+    "raw_coverage/fault_profiles/fault_reset_snoop.dat.gz": "c15366dd11cf9ba9e26f0bc5fc9b70c01a2b97ec24f01561be609b162e6e64ff",
+    "raw_coverage/fault_profiles/fault_snoop_boundary.dat.gz": "e1754852afeb62b6803d93d3da12bbaaaee53bfd99c3f168e4d69c781747a055",
+    "raw_coverage/legal_profiles/legal_branch_closure.dat.gz": "848e3f82d5a5925be51cdf5d31a51fff71b59ff0bd36fac6e6aac26a502269dc",
+    "raw_coverage/legal_profiles/legal_mshr_store_overlap.dat.gz": "ef4e5bbc96576dcc9cbfc0b14b7d12f1b41f204fb49f9b65c983c5a95bcee660",
+    "raw_coverage/legal_profiles/legal_same_line_miss_overlap.dat.gz": "e6d64020c870c59a75797c2f65bed0bd8418371ffd086d9bc1651dfc51c99380",
+    "raw_coverage/legal_profiles/multisnoop.dat.gz": "fe49c6fcce7aaf431e16cdd30f977693cec107c9d3d00a1a0485287ea578e9c1",
+    "raw_coverage/legal_profiles/seed_00000001.dat.gz": "5f05f6c029c9f63a1d3c31cf0832f89eafb5232b77f44546d1feed8a5c41c3be",
+    "raw_coverage/legal_profiles/seed_00001234.dat.gz": "8876e8c3898c265f5e6678ad248cd07ced42f9c2c3ad78737657b9825d40611f",
+    "raw_coverage/legal_profiles/seed_2468ACE0.dat.gz": "42a0c4e2ca967bfaffe2d05bff602808ab9a35bb9bb013253951d6baeb9028b9",
+    "raw_coverage/legal_profiles/seed_5EEDC0DE.dat.gz": "c3564bfd43c905069370080f952b0924c802f6150905bb483a8c1ef39c873f36",
+    "raw_coverage/legal_profiles/seed_DEADBEEF.dat.gz": "9ba6c8d78e72415ee232549e6905829dd31a37c8e50ae859b99cd8bbcbf6ffa1",
+    "raw_coverage/legal_profiles/smoke.dat.gz": "e6c18ee2ef9f6eb9412881fd943d84243966281927df6bc6cecddd9ce2d55d2f",
+    "raw_coverage/main_comprehensive_merged.dat.gz": "20742c13085028f95e4ab25af7acf360af3c39271fbf294faf260f7cb426a573",
+    "raw_coverage/main_fault_merged.dat.gz": "4bf769ac03db51719a4c242534be239d66866573c797da4eca88e20021f80ebe",
+    "raw_coverage/main_legal_merged.dat.gz": "01f605462ed80cdde7f4fe7540418036e8b2f9d6d07eff4c1b709900177dbde2"
+  },
+  "release_status": "OPEN",
+  "simulation_status": "last completed profile set",
+  "testbench_source_fingerprint": "c87c133ff9353f2def59da87f9bfd92dce37c900ba8858bf5e5720223f7b68d5",
+  "top": "CoherentCacheSubsystem_tb",
+  "verilator_version": "Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)"
+}

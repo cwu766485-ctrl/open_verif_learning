@@ -1,0 +1,254 @@
+{
+  "run_label": "Round 6 final legal and fault profile merge, final TB build",
+  "top": "CoherentCacheSubsystem_tb",
+  "metrics": {
+    "legal": {
+      "line": {
+        "hit": 904,
+        "total": 1025,
+        "miss": 121
+      },
+      "branch": {
+        "hit": 611,
+        "total": 688,
+        "miss": 77
+      },
+      "toggle": {
+        "hit": 30466,
+        "total": 33746,
+        "miss": 3280
+      },
+      "fsm_state": {
+        "hit": 70,
+        "total": 80,
+        "miss": 10
+      },
+      "fsm_arc": {
+        "hit": 21,
+        "total": 70,
+        "miss": 49
+      }
+    },
+    "fault": {
+      "line": {
+        "hit": 897,
+        "total": 1025,
+        "miss": 128
+      },
+      "branch": {
+        "hit": 581,
+        "total": 688,
+        "miss": 107
+      },
+      "toggle": {
+        "hit": 20810,
+        "total": 33746,
+        "miss": 12936
+      },
+      "fsm_state": {
+        "hit": 80,
+        "total": 80,
+        "miss": 0
+      },
+      "fsm_arc": {
+        "hit": 70,
+        "total": 70,
+        "miss": 0
+      }
+    },
+    "comprehensive": {
+      "line": {
+        "hit": 978,
+        "total": 1025,
+        "miss": 47
+      },
+      "branch": {
+        "hit": 648,
+        "total": 688,
+        "miss": 40
+      },
+      "toggle": {
+        "hit": 30645,
+        "total": 33746,
+        "miss": 3101
+      },
+      "fsm_state": {
+        "hit": 80,
+        "total": 80,
+        "miss": 0
+      },
+      "fsm_arc": {
+        "hit": 70,
+        "total": 70,
+        "miss": 0
+      }
+    }
+  },
+  "legal_profiles": [
+    {
+      "name": "smoke",
+      "raw_sha256": "e6c18ee2ef9f6eb9412881fd943d84243966281927df6bc6cecddd9ce2d55d2f"
+    },
+    {
+      "name": "multisnoop",
+      "raw_sha256": "fe49c6fcce7aaf431e16cdd30f977693cec107c9d3d00a1a0485287ea578e9c1"
+    },
+    {
+      "name": "seed_00000001",
+      "raw_sha256": "5f05f6c029c9f63a1d3c31cf0832f89eafb5232b77f44546d1feed8a5c41c3be"
+    },
+    {
+      "name": "seed_00001234",
+      "raw_sha256": "8876e8c3898c265f5e6678ad248cd07ced42f9c2c3ad78737657b9825d40611f"
+    },
+    {
+      "name": "seed_5EEDC0DE",
+      "raw_sha256": "c3564bfd43c905069370080f952b0924c802f6150905bb483a8c1ef39c873f36"
+    },
+    {
+      "name": "seed_DEADBEEF",
+      "raw_sha256": "9ba6c8d78e72415ee232549e6905829dd31a37c8e50ae859b99cd8bbcbf6ffa1"
+    },
+    {
+      "name": "seed_2468ACE0",
+      "raw_sha256": "42a0c4e2ca967bfaffe2d05bff602808ab9a35bb9bb013253951d6baeb9028b9"
+    },
+    {
+      "name": "legal_branch_closure",
+      "raw_sha256": "848e3f82d5a5925be51cdf5d31a51fff71b59ff0bd36fac6e6aac26a502269dc"
+    },
+    {
+      "name": "legal_mshr_store_overlap",
+      "raw_sha256": "ef4e5bbc96576dcc9cbfc0b14b7d12f1b41f204fb49f9b65c983c5a95bcee660"
+    },
+    {
+      "name": "legal_same_line_miss_overlap",
+      "raw_sha256": "e6d64020c870c59a75797c2f65bed0bd8418371ffd086d9bc1651dfc51c99380"
+    }
+  ],
+  "fault_profiles": [
+    {
+      "name": "fault_error_matrix",
+      "raw_sha256": "bc413fe2f3e514da0921067301f174a0bbb4407afb69ca6ffe6ce872ba91ce19"
+    },
+    {
+      "name": "fault_invalid_snoop",
+      "raw_sha256": "45b0ae047aa49f0abe9061ffd3c13e1556c1ca7671148f3c324aa2b34aeb8e50"
+    },
+    {
+      "name": "fault_reset_directory",
+      "raw_sha256": "8f020738814000d347f94d2990a5c64e85b26a3e1e079fef55f53cb536f6373b"
+    },
+    {
+      "name": "fault_reset_miss",
+      "raw_sha256": "2049518e3764c96bb79f4c4a815a6501acd435ec54ff4b9a3671a856b1f9d020"
+    },
+    {
+      "name": "fault_reset_snoop",
+      "raw_sha256": "c15366dd11cf9ba9e26f0bc5fc9b70c01a2b97ec24f01561be609b162e6e64ff"
+    },
+    {
+      "name": "fault_engine_protocol",
+      "raw_sha256": "f46dc82d4f1c5a5d07272af64bc3adcf0256e8bdcf8ba18cf899223c83b166a0"
+    },
+    {
+      "name": "fault_directory_protocol",
+      "raw_sha256": "fdc9e95cc17a0e7a715929a40a676ee1530aa5fb5823e25be0112e7f924edeb9"
+    },
+    {
+      "name": "fault_engine_guard",
+      "raw_sha256": "270d278daf6f1dddd52e9863fa3b2305028a8407eaf2db83e6188510d6680334"
+    },
+    {
+      "name": "fault_array_boundary",
+      "raw_sha256": "5e518a467af4e87a47033aa481173384a97ce2e64c2b4ecdca3e3009a16d800a"
+    },
+    {
+      "name": "fault_snoop_boundary",
+      "raw_sha256": "e1754852afeb62b6803d93d3da12bbaaaee53bfd99c3f168e4d69c781747a055"
+    }
+  ],
+  "product_rtl_sources": 21,
+  "product_rtl_fingerprint": "b1ff15d44aa321f9e23e421647e26c418311c41a8fc88bf1ca4af9968f71b24d",
+  "filelist_sha256": "63f6a41a226ebc808c66cf5cdcd9f9707fa2fb2dc6f4b76eebee18b2fc673e3f",
+  "testbench_sha256": "a020c9c8f81cfe0b5b64ef317bfb42d5d6dbde5c3b284e94cc020299dcf56385",
+  "testbench_source_files": [
+    "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv",
+    "dv/blocks/coherent_cache_subsystem/tb/include/backpressure_cases.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/coherence_invariants.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/cpu_drivers.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/error_and_summary_cases.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/four_context_owner_snoop.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/four_cpu_miss_pressure.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/freeze_protocol_observer.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/hit_under_miss_coverage.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/l2_multisnoop_victim.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/memory_model.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/mesi_and_concurrency_cases.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/performance_monitors.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/phase4_replacement_race.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r5_data_address_sweep.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r5_four_context_address_toggle.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r5_hit_under_miss_toggle.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r5_mmio_data_toggle.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r5_mshr_write_payload.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r5_replacement_pointer_sweep.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r6_directed_modes.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r6_directed_tasks.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/r6_fsm_monitor.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/random_and_reset_cases.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/ready_valid_assertions.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/reference_data_model.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/reference_protocol_model.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/replacement_and_l2_victims.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/risk_closure_patterns.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/risk_reset_states.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/same_core_miss_under_miss_coverage.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/scenario_sequence.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/signals.svh",
+    "dv/blocks/coherent_cache_subsystem/tb/include/transaction_checkers.svh",
+    "dv/coverage/coherence_map.json"
+  ],
+  "testbench_source_fingerprint": "c87c133ff9353f2def59da87f9bfd92dce37c900ba8858bf5e5720223f7b68d5",
+  "functional_map_sha256": "e5976ad8953da20916f31216b5698223a81864f473fc41a0c709af74e0828b2f",
+  "elaboration": {
+    "top": "CoherentCacheSubsystem_tb",
+    "dut": "CoherentCacheSubsystem defaults: TXN_ID_WIDTH=4, NUM_MSHRS=4",
+    "instrumentation": [
+      "--binary",
+      "--timing",
+      "--assert",
+      "-j",
+      "1",
+      "-CFLAGS",
+      "-O0",
+      "-Wall",
+      "-Wno-fatal",
+      "-Wno-BLKSEQ",
+      "--unroll-count",
+      "10000"
+    ],
+    "coverage": [
+      "--coverage-line",
+      "--coverage-branch",
+      "--coverage-toggle",
+      "--coverage-fsm"
+    ],
+    "filelist": "dv/blocks/coherent_cache_subsystem/filelist.f",
+    "jobs": 1
+  },
+  "verilator_version": "Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)",
+  "instrumentation": [
+    "coverage-line",
+    "coverage-branch",
+    "coverage-toggle",
+    "coverage-fsm"
+  ],
+  "legal_merged_sha256": "01f605462ed80cdde7f4fe7540418036e8b2f9d6d07eff4c1b709900177dbde2",
+  "fault_merged_sha256": "4bf769ac03db51719a4c242534be239d66866573c797da4eca88e20021f80ebe",
+  "comprehensive_merged_sha256": "20742c13085028f95e4ab25af7acf360af3c39271fbf294faf260f7cb426a573",
+  "inventory_rows": 35609,
+  "remaining_gap_rows": 3537,
+  "comprehensive_inventory_rows": 35609,
+  "comprehensive_remaining_gap_rows": 3188
+}

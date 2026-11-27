@@ -1,0 +1,202 @@
+[
+  {
+    "test": "smoke",
+    "profile_kind": "legal",
+    "line": 897,
+    "branch": 610,
+    "toggle": 30434,
+    "fsm_state": 70,
+    "fsm_arc": 21,
+    "zero_to_hit_points": 32032
+  },
+  {
+    "test": "multisnoop",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_00000001",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_00001234",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_5EEDC0DE",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "seed_DEADBEEF",
+    "profile_kind": "legal",
+    "line": 7,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 7
+  },
+  {
+    "test": "seed_2468ACE0",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "legal_branch_closure",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 1,
+    "toggle": 32,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 33
+  },
+  {
+    "test": "legal_mshr_store_overlap",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "legal_same_line_miss_overlap",
+    "profile_kind": "legal",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "fault_error_matrix",
+    "profile_kind": "fault",
+    "line": 11,
+    "branch": 6,
+    "toggle": 71,
+    "fsm_state": 10,
+    "fsm_arc": 16,
+    "zero_to_hit_points": 114
+  },
+  {
+    "test": "fault_invalid_snoop",
+    "profile_kind": "fault",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 0
+  },
+  {
+    "test": "fault_reset_directory",
+    "profile_kind": "fault",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 25,
+    "zero_to_hit_points": 25
+  },
+  {
+    "test": "fault_reset_miss",
+    "profile_kind": "fault",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 5,
+    "zero_to_hit_points": 5
+  },
+  {
+    "test": "fault_reset_snoop",
+    "profile_kind": "fault",
+    "line": 0,
+    "branch": 0,
+    "toggle": 0,
+    "fsm_state": 0,
+    "fsm_arc": 3,
+    "zero_to_hit_points": 3
+  },
+  {
+    "test": "fault_engine_protocol",
+    "profile_kind": "fault",
+    "line": 12,
+    "branch": 1,
+    "toggle": 12,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 25
+  },
+  {
+    "test": "fault_directory_protocol",
+    "profile_kind": "fault",
+    "line": 47,
+    "branch": 9,
+    "toggle": 24,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 80
+  },
+  {
+    "test": "fault_engine_guard",
+    "profile_kind": "fault",
+    "line": 4,
+    "branch": 2,
+    "toggle": 32,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 38
+  },
+  {
+    "test": "fault_array_boundary",
+    "profile_kind": "fault",
+    "line": 0,
+    "branch": 13,
+    "toggle": 12,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 25
+  },
+  {
+    "test": "fault_snoop_boundary",
+    "profile_kind": "fault",
+    "line": 0,
+    "branch": 6,
+    "toggle": 28,
+    "fsm_state": 0,
+    "fsm_arc": 0,
+    "zero_to_hit_points": 34
+  }
+]

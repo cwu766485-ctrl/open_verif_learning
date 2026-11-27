@@ -1,0 +1,29 @@
+{
+  "scope": "Main Top local guard reasoning. No waiver. Other points remain open.",
+  "checks": [
+    {
+      "source": "directory/DirectoryMshrBank.sv",
+      "line": 234,
+      "method": "parameter_bound",
+      "evidence": "Main Top NUM_MSHRS=4 and the derived MSHR_ID_WIDTH=2. Exhaustive unsigned ID domain is 0..3."
+    },
+    {
+      "source": "l2/SharedL2DirectoryArray.sv",
+      "line": 309,
+      "method": "combinational_implication",
+      "evidence": "The fallback needs !line_wr_pending_q, the outer write handshake, !line_wr_hit and !line_wr_free_found. Ready in the first beat is line_wr_hit || line_wr_free_found. Exhaustive Boolean truth table excludes the fallback."
+    },
+    {
+      "source": "directory/DirectoryController.sv",
+      "line": 504,
+      "method": "local_invariant",
+      "evidence": "Every pending-target initialization is either an owner one-hot mask, a two-bit sharer mask with the requester bit removed, or zero. The target selection picks a set bit and targets_after_current removes it. Exhaustive nonzero masks are 01 and 10."
+    },
+    {
+      "source": "l1/MesiL1MissContext.sv",
+      "line": 145,
+      "method": "elaboration_constant",
+      "evidence": "Primary cpu_context uses EXTERNAL_TXN_ID=0 from MesiL1MissContext.sv:6 and MesiL1Controller.sv:105. Secondary sets EXTERNAL_TXN_ID=1 at DualL1MesiCluster.sv:988. Each listed branch outcome disagrees with its instance constant."
+    }
+  ]
+}
