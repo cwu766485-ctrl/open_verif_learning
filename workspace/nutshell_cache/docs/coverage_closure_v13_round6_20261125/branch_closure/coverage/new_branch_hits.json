@@ -1,0 +1,52 @@
+{
+  "legal_simultaneous_shared_puts": [
+    {
+      "point_id": "fcef7db1aa9f4e7c4e1dec1b52ab908a472822d9a6ef570566de49c02c57ef7f",
+      "source": "directory/DirectoryMshrBank.sv",
+      "line": 156,
+      "outcome": "else",
+      "count": 18
+    },
+    {
+      "point_id": "0119c2d23f367148b8f31dff63a7ae22b6ad56f1b4d23801445d5eaa7a31444a",
+      "source": "directory/DirectoryMshrBank.sv",
+      "line": 175,
+      "outcome": "if",
+      "count": 18
+    }
+  ],
+  "legal_dirty_putm_wait": [
+    {
+      "point_id": "13de7f99e82ce3c35ad1e0dfe8c543510ce87179e8a61710df8615bd3c1c9218",
+      "source": "cluster/DualL1MesiCluster.sv",
+      "line": 877,
+      "outcome": "else",
+      "count": 4
+    }
+  ],
+  "legal_directory_write_collision": [
+    {
+      "point_id": "1fba5757dae4155aac81139edbc690f5b21a0af86295d773df5188818df2bb05",
+      "source": "directory/DirectoryController.sv",
+      "line": 510,
+      "outcome": "else",
+      "count": 1
+    },
+    {
+      "point_id": "4009b3dabe2e220d90b73638db4b58819843c13269eb9034f89e363cbbbc075e",
+      "source": "directory/DirectoryMshrBank.sv",
+      "line": 201,
+      "outcome": "cond_then",
+      "count": 6
+    }
+  ],
+  "fault_invalid_same_line_opcode": [
+    {
+      "point_id": "32e6e47743c7eb337ca99e4b558b109c25fe1bc42688ec688efe46d74f8d0c4a",
+      "source": "directory/DirectoryMshrBank.sv",
+      "line": 146,
+      "outcome": "else",
+      "count": 6
+    }
+  ]
+}

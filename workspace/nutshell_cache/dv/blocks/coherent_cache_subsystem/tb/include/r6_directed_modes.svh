@@ -122,6 +122,8 @@
       $finish;
     end
 
+`include "include/r6_branch_probes.svh"
+
     // Keep a real cross-core same-line miss outstanding while its peer's
     // Directory request reaches the active-line duplicate guard. The only
     // backpressure is on the external memory request channel.

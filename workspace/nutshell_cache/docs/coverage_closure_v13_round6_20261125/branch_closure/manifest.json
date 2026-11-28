@@ -1,0 +1,34 @@
+{
+  "checkpoint_commit": "e003b68",
+  "checkpoint_artifact": "../round6_final/manifest.json",
+  "coverage_target_status": "PASS",
+  "release_signoff": "OPEN",
+  "functional_coverage": {
+    "hit": 38,
+    "total": 38,
+    "evidence": "../round6_final/coverage/functional_coverage.json"
+  },
+  "probe_build": {
+    "top": "CoherentCacheSubsystem_tb",
+    "filelist": "dv/blocks/coherent_cache_subsystem/filelist.f",
+    "filelist_sha256": "63f6a41a226ebc808c66cf5cdcd9f9707fa2fb2dc6f4b76eebee18b2fc673e3f",
+    "define": "R6_BRANCH_PROBES_ONLY",
+    "jobs": 4,
+    "verilator_version": "Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)",
+    "native_product_point_ids_including_line": 34887,
+    "all_four_probes_match_checkpoint_identity_set": true,
+    "testbench_source_fingerprint": "ba55cd4f09b5762d1fe415bd83446890be53183e8ba6eed9f929b6e5cbacf8f8"
+  },
+  "checkpoint_legal_profiles": 10,
+  "checkpoint_fault_profiles": 10,
+  "additional_legal_profiles": 3,
+  "additional_fault_profiles": 1,
+  "not_counted": {
+    "l1_metadata_collision": "No CPU metadata stall observed in the 24-offset sweep. No raw data merged."
+  },
+  "reproduction": [
+    "scripts/run_round6_branch_probes.sh",
+    "bash docs/coverage_closure_v13_round6_20261125/branch_closure/rebuild_evidence.sh"
+  ],
+  "note": "The evidence builder uses historical fixed job metadata. New focused profiles use the build command in scripts/run_round6_branch_probes.sh. Checkpoint profiles retain their original build fingerprint."
+}

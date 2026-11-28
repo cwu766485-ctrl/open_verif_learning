@@ -1,3 +1,13 @@
+`ifdef R6_BRANCH_PROBES_ONLY
+  initial begin
+    if (!$test$plusargs("r6_simultaneous_shared_puts") &&
+        !$test$plusargs("r6_dirty_putm_wait") &&
+        !$test$plusargs("r6_directory_write_collision") &&
+        !$test$plusargs("r6_invalid_same_line_opcode"))
+      $fatal(1, "Select a Round 6 branch probe plusarg");
+`include "include/r6_branch_probes.svh"
+  end
+`else
   initial begin
     logic [63:0] ignored;
     logic [31:0] line_addr;
@@ -227,3 +237,4 @@
 `include "include/random_and_reset_cases.svh"
 
 `include "include/error_and_summary_cases.svh"
+`endif
