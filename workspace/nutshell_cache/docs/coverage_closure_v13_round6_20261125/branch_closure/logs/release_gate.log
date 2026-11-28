@@ -1,0 +1,24 @@
+...................                                                      [100%]
+19 passed in 0.14s
+RTL release gate: OPEN; raw zero points=31742; findings=31754
+OPEN: required regression not recorded: coherence_verify
+OPEN: required regression not recorded: coherence_full_system_verify
+OPEN: required regression not recorded: coherence_hit_under_miss
+OPEN: required regression not recorded: coherence_full_system_cross_closure
+OPEN: required regression not recorded: coherence_full_system_stress
+OPEN: required regression not recorded: coherence_coverage_audit
+OPEN: required regression not recorded: coherence_full_system_evidence_gate
+OPEN: required regression not recorded: coherence_full_system_replay_closure
+OPEN: coverage dataset manifest is stale for the current verification source fingerprint
+OPEN: main_subsystem: manifest field compiled_manifest_sha256 is stale
+OPEN: main_subsystem: manifest field dataset_fingerprint is stale
+OPEN: main_subsystem: manifest field verification_contract_sha256 is stale
+OPEN: RCP-BRANCH-20FC8EE28A803ABB11C7: zero-count point has no review record; OPEN
+OPEN: RCP-BRANCH-C5E2C5A3763B1F9B8551: zero-count point has no review record; OPEN
+OPEN: RCP-BRANCH-C141735F66BF64864BA5: zero-count point has no review record; OPEN
+OPEN: RCP-BRANCH-980D1DD2C04B7D3A881E: zero-count point has no review record; OPEN
+OPEN: RCP-BRANCH-115080DC69D3A984A437: zero-count point has no review record; OPEN
+OPEN: RCP-BRANCH-875E6B79ADC91DAC424F: zero-count point has no review record; OPEN
+OPEN: RCP-BRANCH-810EFB8A4AC8F6774C5B: zero-count point has no review record; OPEN
+OPEN: RCP-BRANCH-E8DEE62BC8DAE9AED3CC: zero-count point has no review record; OPEN
+make: *** [Makefile:551: coherence_release_gate] Error 1
