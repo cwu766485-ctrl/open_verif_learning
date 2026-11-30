@@ -202,7 +202,14 @@
       coverage_mark("l1.puts", "S", "0", "PutS", "none", "I", "L2", 0);
     $display("PASS: shared S victim is removed with PutS while the peer retains its copy");
 
-    l2_test_addr[0] = 32'h0000_4000;
+    @(negedge clock);
+    reset = 1'b1;
+    reference_clear();
+    repeat (3) @(posedge clock);
+    @(negedge clock);
+    reset = 1'b0;
+
+    l2_test_addr[0] = 32'hFC00_4000;
     for (l2_line_number = 1; l2_line_number <= 8; l2_line_number = l2_line_number + 1)
       l2_test_addr[l2_line_number] = l2_test_addr[0] +
                                      (l2_line_number * 32'h0000_8000);

@@ -25,13 +25,6 @@
   logic [5:0] monitor_cpu_state, monitor_snoop_state;
   logic [63:0] monitor_cpu_active_addr;
   logic [7:0] monitor_replace_state;
-  // Added as passive pins for the v1.3 MSHR implementation. This legacy
-  // block test does not consume them, but .* must connect every DUT port.
-  logic [3:0] monitor_l1_mshr_valid;
-  logic [3:0] monitor_l1_mshr_active;
-  logic [3:0] monitor_l1_mshr_issued;
-  logic [127:0] monitor_l1_mshr_addr;
-  logic [(4*TXN_ID_WIDTH)-1:0] monitor_l1_mshr_txn_id;
 
   logic [1:0] dir_req_ready;
   logic dir_req_valid;
@@ -132,4 +125,7 @@
     grant_data_last[1] = grant_data_last_drive[1];
   end
 
+  logic [2:0] dir_req_critical_word [0:1];  // observed only by the subsystem
+  // Block tests stream owner data in beat order.
+  logic [2:0] snoop_start_beat [0:1] = '{3'd0, 3'd0};
   DualL1MesiCluster dut (.*);

@@ -5,6 +5,7 @@ from toffee import ClockCycles, Executor, start_clock
 from toffee_test import ToffeeRequest, case, fixture
 
 from dv.agents.axi4_memory_agent import Axi4MemoryAgent
+from dv.coverage.code_coverage_capture import attach as attach_code_coverage
 
 try:
     from line_axi_python import DUTLineMemoryAxi4PythonWrapper
@@ -13,12 +14,13 @@ except ImportError:
 
 
 @fixture
-async def axi_adapter_env(toffee_request: ToffeeRequest):
+async def axi_adapter_env(toffee_request: ToffeeRequest, request):
     if DUTLineMemoryAxi4PythonWrapper is None:
         pytest.skip("run make coherence_axi_python_build before the AXI4 Python test")
 
     async def start(*, memory_options=None):
         dut = toffee_request.create_dut(DUTLineMemoryAxi4PythonWrapper, "clock")
+        attach_code_coverage(dut, request.node.nodeid, "line_axi_python")
         for name in (
             "line_rd_req_valid", "line_rd_req_addr", "line_rd_req_id",
             "line_rd_data_ready", "line_wr_req_valid", "line_wr_req_addr",

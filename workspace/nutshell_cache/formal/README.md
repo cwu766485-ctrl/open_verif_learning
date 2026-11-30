@@ -101,33 +101,19 @@ counterexamples to the gated properties and not passing proofs. Do not include
 them in formal pass statistics. Other non-gating experiments are archived in
 the same directory without being treated as sign-off evidence.
 
-## Directory encoding reachability (risk closure)
+## v1.2 system-level targets (`make coherence_formal_system`)
 
-`coherence_directory_unconstrained.sby` proves only that the real controller's
-`state_q` and `snoop_resume_q` encodings remain in 0..9 after initial reset.
-Unlike the existing protocol harness, this harness has no `assume` statements:
-opcodes, metadata, IDs, readiness, response timing and later reset are arbitrary.
-It does not force internal state and does not prove subsystem liveness or rule
-out legal protocol error states. Run:
+| Target | Engine | Scope | Result (2026-11-26) |
+| --- | --- | --- | --- |
+| `coherence_subsystem_swmr.sby` `bmc` | abc bmc3 | Complete `CoherentCacheSubsystem` with `L1_SETS=2`, `L2_SETS=2`; both cores issue symbolic loads/stores to four lines (three in one set); deterministic memory responder with symbolic stall. Asserts SWMR, L2 inclusion, Directory tracks every L1 copy, E/M copy is Directory owner, and no protocol/fatal error flag. | PASS, depth 40 (~19 min) |
+| `coherence_subsystem_swmr.sby` `cover` | smtbmc bitwuzla | Reachability: both cores with a Directory transaction (step 8), hit-under-miss bypass (step 40). Shared-S and owner-data transfer need more than 40 cycles from reset. | partial (see text) |
+| `axi4_adapter.sby` `bmc` | abc bmc3 | `LineMemoryAxi4Adapter` under a legal cache-side producer and AXI slave: AR/AW/W VALID+payload stability, aligned 8x64 INCR bursts, full strobes, WLAST on beat 8, W only after AW and in AW order, at most 4+4 outstanding, no `protocol_error`, read beats routed to the right ID in order, write responses only for accepted writes, end-to-end write-data integrity for a symbolic (ID, beat). | PASS, depth 20 (~15 min) |
 
-```sh
-sby -f -d reports/formal/coherence_directory_unconstrained formal/coherence_directory_unconstrained.sby
-```
-
-The property is supporting proof evidence only. It grants no exclusion until
-individual coverage point mapping and independent review are complete.
-
-Phase 4 transaction safety: `coherence_directory_transactions.sby` reuses the
-unconstrained Directory harness with `DirectoryTransactionProperties`. It checks
-one metadata write/grant per accepted transaction, commit-after-grant, coherent
-written metadata, and cancellation after reset. No interface assumptions are
-introduced. `mode bmc`, depth 24 is BOUNDED SAFETY only. The initial attempt at
-k-induction passed the base case but failed induction (UNKNOWN); it must not be
-reported as an unbounded protocol proof. The separate unconstrained encoding
-configuration remains `mode prove` and excludes the transaction properties.
-The MSHR bounded harness additionally checks each slot changes allocation only
-on accept/retire and reset clears all contexts. Its existing legal-metadata
-assumptions remain, so it cannot discharge malformed-metadata fault obligations.
-Reproduce the unclosed induction attempt separately using
-`sby -f formal/coherence_directory_transactions_induction.sby`. This optional
-configuration is expected to return UNKNOWN; it is not a required PASS gate.
+Honest limits: both are bounded proofs. The subsystem proof uses reduced
+geometry and four lines, so it covers every interleaving that fits in 40
+cycles from reset (single-core misses, racing requests, hit-under-miss), but
+not deeper sharing chains; the same invariants run in every simulation via
+`dv/sva/coherence_invariants_sva.sv`. The AXI harness pins the symbolic watch
+(ID, beat) by latching inputs during reset because yosys-slang ignores
+`(* anyconst *)` (the first run produced a spurious counterexample for this
+reason).

@@ -107,9 +107,21 @@ async def test_python_replacement_replays_after_same_line_snoop(
 
         assert len(snoops) == 1, snoops
         assert len(puts) == 1, puts
-        assert any(sample[f"core{owner_core}"] == 9
-                   for sample in monitor.replacement_state_samples[state_cursor:]), \
-            "replacement controller did not enter REPLACE_REPLAY"
+        if owner_state == "M":
+            # Dirty victims still invalidate after PutAck and replay through
+            # the REPLACE_REPLAY state.
+            assert any(sample[f"core{owner_core}"] == 9
+                       for sample in monitor.replacement_state_samples[state_cursor:]), \
+                "replacement controller did not enter REPLACE_REPLAY"
+        else:
+            # Clean victims are invalidated locally and their CPU miss is
+            # released as soon as the Put is accepted (Put off the critical
+            # path). The miss must still reach the Directory after the Put.
+            misses = [item for item in monitor.directory_requests[request_cursor:]
+                      if item["core"] == owner_core and
+                      item["line"] == (replacement & ~0x3F)]
+            assert misses, "replacement CPU miss never reached the Directory"
+            assert misses[0]["cycle"] > puts[0]["cycle"], (puts, misses)
         if remote_write:
             await cpu.access(peer, victim)
             assert (await cpu.access(peer, victim)) == peer_store

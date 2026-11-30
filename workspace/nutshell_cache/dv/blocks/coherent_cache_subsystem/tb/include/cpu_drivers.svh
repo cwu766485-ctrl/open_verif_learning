@@ -1,3 +1,22 @@
+  // L1 early restart lets a read response complete before the controller's
+  // refill metadata commit. Check MESI state only once both L1 controllers
+  // are idle again.
+  // mask bit c = wait for core c (the core(s) whose response just completed;
+  // another core may legitimately still be busy in concurrency tests).
+  task automatic wait_l1_idle(input logic [1:0] mask = 2'b11);
+    integer idle_wait;
+    begin
+      for (idle_wait = 0; idle_wait < 64; idle_wait = idle_wait + 1) begin
+        if ((!mask[0] || (dut.l1_cluster.cores[0].controller_cpu_state == 3'd0)) &&
+            (!mask[1] || (dut.l1_cluster.cores[1].controller_cpu_state == 3'd0)))
+          break;
+        @(negedge clock);
+      end
+      if (idle_wait == 64)
+        $fatal(1, "L1 controller(s) %b did not return to idle after a response", mask);
+    end
+  endtask
+
   task automatic cpu_access(
     input integer core,
     input logic [31:0] addr,
@@ -83,8 +102,10 @@
         end
       end
       @(negedge clock);
-      if ((addr < 32'h3000_0000) || (addr >= 32'h8000_0000))
+      if ((addr < 32'h3000_0000) || (addr >= 32'h8000_0000)) begin
+        wait_l1_idle(core ? 2'b10 : 2'b01);
         state_model_check_all();
+      end
     end
   endtask
 
@@ -147,14 +168,29 @@
           break;
         end
       end
-      if (!response_received)
+      if (!response_received) begin
+        $display("DBG cpu0=%0d cpu1=%0d snp0=%0d snp1=%0d rpl0=%0d rpl1=%0d eng=%0d own_act=%0b own_beats=%b gbok1=%0b d2l2=%0b resp_v=%b resp_r=%b early1=%0b/%0b",
+          dut.l1_cluster.cores[0].controller_cpu_state, dut.l1_cluster.cores[1].controller_cpu_state,
+          dut.l1_cluster.cores[0].controller_snoop_state, dut.l1_cluster.cores[1].controller_snoop_state,
+          dut.l1_cluster.cores[0].replace_state_q, dut.l1_cluster.cores[1].replace_state_q,
+          dut.engine_state_q, dut.owner_stream_active_q, dut.owner_beats_q, dut.gnt_beat_ok[1],
+          dut.dir_snoop_data_to_l2, {cpu_resp_valid[1],cpu_resp_valid[0]}, {cpu_resp_ready[1],cpu_resp_ready[0]},
+          dut.l1_cluster.cores[1].early_resp_valid_q, dut.l1_cluster.cores[1].early_resp_done_q);
+        $display("DBG2 sdv0=%0b sdr0=%0b l2wv=%0b l2wr=%0b fillact=%0b arr_rd_act0=%0b arr_dv0=%0b arr_dr0=%0b beat0=%0d snp_tgt=%0b dir_snoop_valid=%0b dir_snoop_ready=%0b dir_snoop_rsp_v=%0b",
+          dut.snoop_data_valid_core[0], dut.snoop_data_ready_core[0], dut.l2_line_wr_valid, dut.l2_line_wr_ready,
+          dut.mem_fill_writer_active_q, dut.l1_cluster.cores[0].array_rd_active_q,
+          dut.l1_cluster.cores[0].array_line_data_valid_int, dut.l1_cluster.cores[0].array_line_data_ready,
+          dut.snoop_data_beat_idx_core[0], dut.dir_snoop_target, dut.dir_snoop_valid, dut.dir_snoop_ready, dut.dir_snoop_rsp_valid);
         $fatal(1, "Core%0d response timed out at %08x", core, addr);
+      end
       if (is_write)
         reference_write(addr, wmask, wdata);
       state_model_apply_cpu(core, addr, is_write);
       @(negedge clock);
-      if ((addr < 32'h3000_0000) || (addr >= 32'h8000_0000))
+      if ((addr < 32'h3000_0000) || (addr >= 32'h8000_0000)) begin
+        wait_l1_idle(core ? 2'b10 : 2'b01);
         state_model_check_all();
+      end
     end
   endtask
 
@@ -257,6 +293,7 @@
       if (!(completed[0] && completed[1]))
         $fatal(1, "dual-core response pair timed out");
       @(negedge clock);
+      wait_l1_idle();
       state_model_check_all();
     end
   endtask

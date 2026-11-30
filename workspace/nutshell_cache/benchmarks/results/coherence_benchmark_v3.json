@@ -19,10 +19,10 @@
       "seed": 0,
       "initial_cache_state": "Core0 line resident before the 64 measured reads",
       "ops": 64,
-      "window_cycles": 256,
-      "mean_req_to_resp_cycles": 3.0,
-      "p95_req_to_resp_cycles": 3,
-      "ops_per_cycle": 0.25,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 0,
@@ -87,15 +87,15 @@
       "seed": 6699,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -155,15 +155,15 @@
       "seed": 24301,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -223,15 +223,15 @@
       "seed": 12648430,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -291,15 +291,15 @@
       "seed": 195936478,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -359,15 +359,15 @@
       "seed": 219540062,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -427,15 +427,15 @@
       "seed": 6699,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -495,15 +495,15 @@
       "seed": 24301,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -563,15 +563,15 @@
       "seed": 12648430,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -631,15 +631,15 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
       "ops": 16,
-      "window_cycles": 592,
-      "mean_req_to_resp_cycles": 36.0,
-      "p95_req_to_resp_cycles": 36,
-      "ops_per_cycle": 0.02702702702702703,
+      "window_cycles": 448,
+      "mean_req_to_resp_cycles": 20.0,
+      "p95_req_to_resp_cycles": 20,
+      "ops_per_cycle": 0.03571428571428571,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 2.0,
-          "p95_cycles": 2
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
@@ -685,12 +685,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 1.7297297297297298,
+      "memory_read_bytes_per_cycle": 2.2857142857142856,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 1.7297297297297298,
-      "memory_read_mib_per_second": 164.95988175675677,
+      "memory_total_bytes_per_cycle": 2.2857142857142856,
+      "memory_read_mib_per_second": 217.98270089285714,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 164.95988175675677,
+      "memory_total_mib_per_second": 217.98270089285714,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -699,20 +699,20 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
       "ops": 16,
-      "window_cycles": 408,
-      "mean_req_to_resp_cycles": 45.5,
-      "p95_req_to_resp_cycles": 50,
-      "ops_per_cycle": 0.0392156862745098,
+      "window_cycles": 272,
+      "mean_req_to_resp_cycles": 23.0,
+      "p95_req_to_resp_cycles": 26,
+      "ops_per_cycle": 0.058823529411764705,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 3.0,
-          "p95_cycles": 4
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
-          "mean_cycles": 1.0,
-          "p95_cycles": 1
+          "mean_cycles": 4.0,
+          "p95_cycles": 7
         },
         "l2_hit_lookup_to_grant": {
           "transactions": 0,
@@ -726,8 +726,8 @@
         },
         "memory_read_request_to_last_beat": {
           "transactions": 16,
-          "mean_cycles": 14.5,
-          "p95_cycles": 15
+          "mean_cycles": 9.0,
+          "p95_cycles": 9
         },
         "memory_write_request_to_response": {
           "transactions": 0,
@@ -753,13 +753,13 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 2.5098039215686274,
+      "memory_read_bytes_per_cycle": 3.764705882352941,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 2.5098039215686274,
-      "memory_read_mib_per_second": 239.35355392156862,
+      "memory_total_bytes_per_cycle": 3.764705882352941,
+      "memory_read_mib_per_second": 359.0303308823529,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 239.35355392156862,
-      "paired_vs_serialized_speedup": 1.4509803921568627
+      "memory_total_mib_per_second": 359.0303308823529,
+      "paired_vs_serialized_speedup": 1.6470588235294117
     },
     {
       "workload": "ownership_write_ping_pong",
@@ -767,15 +767,15 @@
       "seed": 0,
       "initial_cache_state": "Core0 owns the line in M before alternating core stores",
       "ops": 16,
-      "window_cycles": 424,
-      "mean_req_to_resp_cycles": 25.5,
-      "p95_req_to_resp_cycles": 27,
-      "ops_per_cycle": 0.03773584905660377,
+      "window_cycles": 273,
+      "mean_req_to_resp_cycles": 16.0625,
+      "p95_req_to_resp_cycles": 17,
+      "ops_per_cycle": 0.05860805860805861,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 15,
-          "mean_cycles": 2.0,
-          "p95_cycles": 2
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 0,
@@ -835,10 +835,10 @@
       "seed": 0,
       "initial_cache_state": "Core0 line resident before the 64 measured reads",
       "ops": 64,
-      "window_cycles": 256,
-      "mean_req_to_resp_cycles": 3.0,
-      "p95_req_to_resp_cycles": 3,
-      "ops_per_cycle": 0.25,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 0,
@@ -903,15 +903,15 @@
       "seed": 195936478,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -971,15 +971,15 @@
       "seed": 219540062,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1039,15 +1039,15 @@
       "seed": 6699,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1107,15 +1107,15 @@
       "seed": 24301,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1175,15 +1175,15 @@
       "seed": 12648430,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1243,15 +1243,15 @@
       "seed": 195936478,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1311,15 +1311,15 @@
       "seed": 219540062,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1379,15 +1379,15 @@
       "seed": 6699,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1447,15 +1447,15 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
       "ops": 16,
-      "window_cycles": 886,
-      "mean_req_to_resp_cycles": 54.375,
-      "p95_req_to_resp_cycles": 60,
-      "ops_per_cycle": 0.01805869074492099,
+      "window_cycles": 739,
+      "mean_req_to_resp_cycles": 38.1875,
+      "p95_req_to_resp_cycles": 41,
+      "ops_per_cycle": 0.02165087956698241,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 2.375,
-          "p95_cycles": 8
+          "mean_cycles": 1.1875,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
@@ -1501,12 +1501,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 1.1557562076749435,
+      "memory_read_bytes_per_cycle": 1.3856562922868743,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 1.1557562076749435,
-      "memory_read_mib_per_second": 110.22150112866817,
+      "memory_total_bytes_per_cycle": 1.3856562922868743,
+      "memory_read_mib_per_second": 132.14648173207038,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 110.22150112866817,
+      "memory_total_mib_per_second": 132.14648173207038,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -1515,15 +1515,15 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
       "ops": 16,
-      "window_cycles": 547,
-      "mean_req_to_resp_cycles": 62.875,
-      "p95_req_to_resp_cycles": 68,
-      "ops_per_cycle": 0.029250457038391225,
+      "window_cycles": 385,
+      "mean_req_to_resp_cycles": 39.0625,
+      "p95_req_to_resp_cycles": 41,
+      "ops_per_cycle": 0.04155844155844156,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 3.375,
-          "p95_cycles": 10
+          "mean_cycles": 1.1875,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
@@ -1542,8 +1542,8 @@
         },
         "memory_read_request_to_last_beat": {
           "transactions": 16,
-          "mean_cycles": 31.8125,
-          "p95_cycles": 33
+          "mean_cycles": 27.4375,
+          "p95_cycles": 28
         },
         "memory_write_request_to_response": {
           "transactions": 0,
@@ -1569,13 +1569,13 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 1.8720292504570384,
+      "memory_read_bytes_per_cycle": 2.6597402597402597,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 1.8720292504570384,
-      "memory_read_mib_per_second": 178.53062157221206,
+      "memory_total_bytes_per_cycle": 2.6597402597402597,
+      "memory_read_mib_per_second": 253.6525974025974,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 178.53062157221206,
-      "paired_vs_serialized_speedup": 1.6197440585009142
+      "memory_total_mib_per_second": 253.6525974025974,
+      "paired_vs_serialized_speedup": 1.9194805194805196
     },
     {
       "workload": "ownership_write_ping_pong",
@@ -1583,15 +1583,15 @@
       "seed": 0,
       "initial_cache_state": "Core0 owns the line in M before alternating core stores",
       "ops": 16,
-      "window_cycles": 424,
-      "mean_req_to_resp_cycles": 25.5,
-      "p95_req_to_resp_cycles": 27,
-      "ops_per_cycle": 0.03773584905660377,
+      "window_cycles": 273,
+      "mean_req_to_resp_cycles": 16.0625,
+      "p95_req_to_resp_cycles": 17,
+      "ops_per_cycle": 0.05860805860805861,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 15,
-          "mean_cycles": 2.0,
-          "p95_cycles": 2
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 0,
@@ -1651,10 +1651,10 @@
       "seed": 0,
       "initial_cache_state": "Core0 line resident before the 64 measured reads",
       "ops": 64,
-      "window_cycles": 256,
-      "mean_req_to_resp_cycles": 3.0,
-      "p95_req_to_resp_cycles": 3,
-      "ops_per_cycle": 0.25,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 0,
@@ -1719,15 +1719,15 @@
       "seed": 24301,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1787,15 +1787,15 @@
       "seed": 12648430,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1855,15 +1855,15 @@
       "seed": 195936478,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1923,15 +1923,15 @@
       "seed": 219540062,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -1991,15 +1991,15 @@
       "seed": 6699,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2059,15 +2059,15 @@
       "seed": 24301,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2127,15 +2127,15 @@
       "seed": 12648430,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2195,15 +2195,15 @@
       "seed": 195936478,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2263,15 +2263,15 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
       "ops": 16,
-      "window_cycles": 1408,
-      "mean_req_to_resp_cycles": 87.0,
-      "p95_req_to_resp_cycles": 90,
-      "ops_per_cycle": 0.011363636363636364,
+      "window_cycles": 1240,
+      "mean_req_to_resp_cycles": 69.5,
+      "p95_req_to_resp_cycles": 71,
+      "ops_per_cycle": 0.012903225806451613,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 5.0,
-          "p95_cycles": 8
+          "mean_cycles": 2.5,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
@@ -2317,12 +2317,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 0.7272727272727273,
+      "memory_read_bytes_per_cycle": 0.8258064516129032,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 0.7272727272727273,
-      "memory_read_mib_per_second": 69.35813210227273,
+      "memory_total_bytes_per_cycle": 0.8258064516129032,
+      "memory_read_mib_per_second": 78.75504032258064,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 69.35813210227273,
+      "memory_total_mib_per_second": 78.75504032258064,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -2331,15 +2331,15 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
       "ops": 16,
-      "window_cycles": 752,
-      "mean_req_to_resp_cycles": 88.5,
-      "p95_req_to_resp_cycles": 93,
-      "ops_per_cycle": 0.02127659574468085,
+      "window_cycles": 632,
+      "mean_req_to_resp_cycles": 69.5,
+      "p95_req_to_resp_cycles": 71,
+      "ops_per_cycle": 0.02531645569620253,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 6.0,
-          "p95_cycles": 10
+          "mean_cycles": 2.5,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
@@ -2385,13 +2385,13 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 1.3617021276595744,
+      "memory_read_bytes_per_cycle": 1.620253164556962,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 1.3617021276595744,
-      "memory_read_mib_per_second": 129.86203457446808,
+      "memory_total_bytes_per_cycle": 1.620253164556962,
+      "memory_read_mib_per_second": 154.5193829113924,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 129.86203457446808,
-      "paired_vs_serialized_speedup": 1.872340425531915
+      "memory_total_mib_per_second": 154.5193829113924,
+      "paired_vs_serialized_speedup": 1.9620253164556962
     },
     {
       "workload": "ownership_write_ping_pong",
@@ -2399,15 +2399,15 @@
       "seed": 0,
       "initial_cache_state": "Core0 owns the line in M before alternating core stores",
       "ops": 16,
-      "window_cycles": 424,
-      "mean_req_to_resp_cycles": 25.5,
-      "p95_req_to_resp_cycles": 27,
-      "ops_per_cycle": 0.03773584905660377,
+      "window_cycles": 273,
+      "mean_req_to_resp_cycles": 16.0625,
+      "p95_req_to_resp_cycles": 17,
+      "ops_per_cycle": 0.05860805860805861,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 15,
-          "mean_cycles": 2.0,
-          "p95_cycles": 2
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 0,
@@ -2467,10 +2467,10 @@
       "seed": 0,
       "initial_cache_state": "Core0 line resident before the 64 measured reads",
       "ops": 64,
-      "window_cycles": 256,
-      "mean_req_to_resp_cycles": 3.0,
-      "p95_req_to_resp_cycles": 3,
-      "ops_per_cycle": 0.25,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 0,
@@ -2535,15 +2535,15 @@
       "seed": 219540062,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2603,15 +2603,15 @@
       "seed": 6699,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2671,15 +2671,15 @@
       "seed": 24301,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2739,15 +2739,15 @@
       "seed": 12648430,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2807,15 +2807,15 @@
       "seed": 195936478,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2875,15 +2875,15 @@
       "seed": 219540062,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -2943,15 +2943,15 @@
       "seed": 6699,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -3011,15 +3011,15 @@
       "seed": 24301,
       "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
       "ops": 1,
-      "window_cycles": 24,
-      "mean_req_to_resp_cycles": 23.0,
-      "p95_req_to_resp_cycles": 23,
-      "ops_per_cycle": 0.041666666666666664,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 8.0,
-          "p95_cycles": 8
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -3079,15 +3079,15 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
       "ops": 16,
-      "window_cycles": 2208,
-      "mean_req_to_resp_cycles": 137.0,
-      "p95_req_to_resp_cycles": 140,
-      "ops_per_cycle": 0.007246376811594203,
+      "window_cycles": 2040,
+      "mean_req_to_resp_cycles": 119.5,
+      "p95_req_to_resp_cycles": 121,
+      "ops_per_cycle": 0.00784313725490196,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 5.0,
-          "p95_cycles": 8
+          "mean_cycles": 2.5,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
@@ -3133,12 +3133,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 0.463768115942029,
+      "memory_read_bytes_per_cycle": 0.5019607843137255,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 0.463768115942029,
-      "memory_read_mib_per_second": 44.2283740942029,
+      "memory_total_bytes_per_cycle": 0.5019607843137255,
+      "memory_read_mib_per_second": 47.87071078431372,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 44.2283740942029,
+      "memory_total_mib_per_second": 47.87071078431372,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -3147,15 +3147,15 @@
       "seed": 0,
       "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
       "ops": 16,
-      "window_cycles": 1152,
-      "mean_req_to_resp_cycles": 138.5,
-      "p95_req_to_resp_cycles": 143,
-      "ops_per_cycle": 0.013888888888888888,
+      "window_cycles": 1032,
+      "mean_req_to_resp_cycles": 119.5,
+      "p95_req_to_resp_cycles": 121,
+      "ops_per_cycle": 0.015503875968992248,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 16,
-          "mean_cycles": 6.0,
-          "p95_cycles": 10
+          "mean_cycles": 2.5,
+          "p95_cycles": 4
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 16,
@@ -3201,13 +3201,13 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 1024,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 0.8888888888888888,
+      "memory_read_bytes_per_cycle": 0.9922480620155039,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 0.8888888888888888,
-      "memory_read_mib_per_second": 84.77105034722221,
+      "memory_total_bytes_per_cycle": 0.9922480620155039,
+      "memory_read_mib_per_second": 94.6281492248062,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 84.77105034722221,
-      "paired_vs_serialized_speedup": 1.9166666666666667
+      "memory_total_mib_per_second": 94.6281492248062,
+      "paired_vs_serialized_speedup": 1.9767441860465116
     },
     {
       "workload": "ownership_write_ping_pong",
@@ -3215,15 +3215,15 @@
       "seed": 0,
       "initial_cache_state": "Core0 owns the line in M before alternating core stores",
       "ops": 16,
-      "window_cycles": 424,
-      "mean_req_to_resp_cycles": 25.5,
-      "p95_req_to_resp_cycles": 27,
-      "ops_per_cycle": 0.03773584905660377,
+      "window_cycles": 273,
+      "mean_req_to_resp_cycles": 16.0625,
+      "p95_req_to_resp_cycles": 17,
+      "ops_per_cycle": 0.05860805860805861,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 15,
-          "mean_cycles": 2.0,
-          "p95_cycles": 2
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 0,
@@ -3283,15 +3283,15 @@
       "seed": 0,
       "initial_cache_state": "Eight same-set M lines live across both L1s; ninth line triggers L2 victim writeback",
       "ops": 1,
-      "window_cycles": 260,
-      "mean_req_to_resp_cycles": 259.0,
-      "p95_req_to_resp_cycles": 259,
-      "ops_per_cycle": 0.0038461538461538464,
+      "window_cycles": 252,
+      "mean_req_to_resp_cycles": 251.0,
+      "p95_req_to_resp_cycles": 251,
+      "ops_per_cycle": 0.003968253968253968,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 1,
-          "mean_cycles": 2.0,
-          "p95_cycles": 2
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 1,
@@ -3337,12 +3337,12 @@
       "memory_write_lines": 1,
       "memory_read_bytes": 64,
       "memory_write_bytes": 64,
-      "memory_read_bytes_per_cycle": 0.24615384615384617,
-      "memory_write_bytes_per_cycle": 0.24615384615384617,
-      "memory_total_bytes_per_cycle": 0.49230769230769234,
-      "memory_read_mib_per_second": 23.475060096153847,
-      "memory_write_mib_per_second": 23.475060096153847,
-      "memory_total_mib_per_second": 46.95012019230769,
+      "memory_read_bytes_per_cycle": 0.25396825396825395,
+      "memory_write_bytes_per_cycle": 0.25396825396825395,
+      "memory_total_bytes_per_cycle": 0.5079365079365079,
+      "memory_read_mib_per_second": 24.220300099206348,
+      "memory_write_mib_per_second": 24.220300099206348,
+      "memory_total_mib_per_second": 48.440600198412696,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -3351,15 +3351,15 @@
       "seed": 6699,
       "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
       "ops": 56,
-      "window_cycles": 1007,
-      "mean_req_to_resp_cycles": 16.544117647058822,
-      "p95_req_to_resp_cycles": 60,
-      "ops_per_cycle": 0.05561072492552135,
+      "window_cycles": 732,
+      "mean_req_to_resp_cycles": 10.632352941176471,
+      "p95_req_to_resp_cycles": 46,
+      "ops_per_cycle": 0.07650273224043716,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 27,
-          "mean_cycles": 5.296296296296297,
-          "p95_cycles": 10
+          "mean_cycles": 3.4444444444444446,
+          "p95_cycles": 8
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 8,
@@ -3405,12 +3405,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 512,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 0.5084409136047666,
+      "memory_read_bytes_per_cycle": 0.6994535519125683,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 0.5084409136047666,
-      "memory_read_mib_per_second": 48.488704071499505,
+      "memory_total_bytes_per_cycle": 0.6994535519125683,
+      "memory_read_mib_per_second": 66.70508879781421,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 48.488704071499505,
+      "memory_total_mib_per_second": 66.70508879781421,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -3419,15 +3419,15 @@
       "seed": 24301,
       "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
       "ops": 56,
-      "window_cycles": 1203,
-      "mean_req_to_resp_cycles": 18.529411764705884,
-      "p95_req_to_resp_cycles": 60,
-      "ops_per_cycle": 0.046550290939318374,
+      "window_cycles": 853,
+      "mean_req_to_resp_cycles": 11.441176470588236,
+      "p95_req_to_resp_cycles": 47,
+      "ops_per_cycle": 0.06565064478311841,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 36,
-          "mean_cycles": 4.694444444444445,
-          "p95_cycles": 19
+          "mean_cycles": 2.861111111111111,
+          "p95_cycles": 18
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 8,
@@ -3446,8 +3446,8 @@
         },
         "memory_read_request_to_last_beat": {
           "transactions": 8,
-          "mean_cycles": 27.0,
-          "p95_cycles": 27
+          "mean_cycles": 27.625,
+          "p95_cycles": 30
         },
         "memory_write_request_to_response": {
           "transactions": 0,
@@ -3473,12 +3473,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 512,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 0.4256026600166251,
+      "memory_read_bytes_per_cycle": 0.6002344665885111,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 0.4256026600166251,
-      "memory_read_mib_per_second": 40.588632585203655,
+      "memory_total_bytes_per_cycle": 0.6002344665885111,
+      "memory_read_mib_per_second": 57.24281946072684,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 40.588632585203655,
+      "memory_total_mib_per_second": 57.24281946072684,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -3487,20 +3487,20 @@
       "seed": 12648430,
       "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
       "ops": 56,
-      "window_cycles": 1162,
-      "mean_req_to_resp_cycles": 18.83823529411765,
-      "p95_req_to_resp_cycles": 66,
-      "ops_per_cycle": 0.04819277108433735,
+      "window_cycles": 794,
+      "mean_req_to_resp_cycles": 11.544117647058824,
+      "p95_req_to_resp_cycles": 41,
+      "ops_per_cycle": 0.07052896725440806,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 35,
-          "mean_cycles": 5.0,
-          "p95_cycles": 19
+          "mean_cycles": 3.0285714285714285,
+          "p95_cycles": 18
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 8,
-          "mean_cycles": 2.875,
-          "p95_cycles": 8
+          "mean_cycles": 2.75,
+          "p95_cycles": 9
         },
         "l2_hit_lookup_to_grant": {
           "transactions": 0,
@@ -3541,12 +3541,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 512,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 0.4406196213425129,
+      "memory_read_bytes_per_cycle": 0.6448362720403022,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 0.4406196213425129,
-      "memory_read_mib_per_second": 42.02076161790017,
+      "memory_total_bytes_per_cycle": 0.6448362720403022,
+      "memory_read_mib_per_second": 61.49637909319899,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 42.02076161790017,
+      "memory_total_mib_per_second": 61.49637909319899,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -3555,15 +3555,15 @@
       "seed": 195936478,
       "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
       "ops": 56,
-      "window_cycles": 1153,
-      "mean_req_to_resp_cycles": 17.88235294117647,
-      "p95_req_to_resp_cycles": 60,
-      "ops_per_cycle": 0.04856895056374675,
+      "window_cycles": 829,
+      "mean_req_to_resp_cycles": 11.441176470588236,
+      "p95_req_to_resp_cycles": 46,
+      "ops_per_cycle": 0.06755126658624849,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 32,
-          "mean_cycles": 5.0625,
-          "p95_cycles": 19
+          "mean_cycles": 3.0625,
+          "p95_cycles": 18
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 8,
@@ -3582,8 +3582,8 @@
         },
         "memory_read_request_to_last_beat": {
           "transactions": 8,
-          "mean_cycles": 27.0,
-          "p95_cycles": 27
+          "mean_cycles": 27.375,
+          "p95_cycles": 29
         },
         "memory_write_request_to_response": {
           "transactions": 0,
@@ -3609,12 +3609,12 @@
       "memory_write_lines": 0,
       "memory_read_bytes": 512,
       "memory_write_bytes": 0,
-      "memory_read_bytes_per_cycle": 0.4440589765828274,
+      "memory_read_bytes_per_cycle": 0.617611580217129,
       "memory_write_bytes_per_cycle": 0.0,
-      "memory_total_bytes_per_cycle": 0.4440589765828274,
-      "memory_read_mib_per_second": 42.34876409366869,
+      "memory_total_bytes_per_cycle": 0.617611580217129,
+      "memory_read_mib_per_second": 58.90003015681544,
       "memory_write_mib_per_second": 0.0,
-      "memory_total_mib_per_second": 42.34876409366869,
+      "memory_total_mib_per_second": 58.90003015681544,
       "paired_vs_serialized_speedup": null
     },
     {
@@ -3623,20 +3623,20 @@
       "seed": 219540062,
       "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
       "ops": 56,
-      "window_cycles": 1144,
-      "mean_req_to_resp_cycles": 19.205882352941178,
-      "p95_req_to_resp_cycles": 65,
-      "ops_per_cycle": 0.04895104895104895,
+      "window_cycles": 838,
+      "mean_req_to_resp_cycles": 12.411764705882353,
+      "p95_req_to_resp_cycles": 50,
+      "ops_per_cycle": 0.06682577565632458,
       "phase_cycles": {
         "l1_miss_to_directory_accept": {
           "transactions": 34,
-          "mean_cycles": 4.647058823529412,
-          "p95_cycles": 10
+          "mean_cycles": 3.088235294117647,
+          "p95_cycles": 9
         },
         "directory_accept_to_l2_lookup": {
           "transactions": 8,
-          "mean_cycles": 1.625,
-          "p95_cycles": 6
+          "mean_cycles": 1.75,
+          "p95_cycles": 7
         },
         "l2_hit_lookup_to_grant": {
           "transactions": 0,
@@ -3650,8 +3650,8 @@
         },
         "memory_read_request_to_last_beat": {
           "transactions": 8,
-          "mean_cycles": 28.375,
-          "p95_cycles": 33
+          "mean_cycles": 27.25,
+          "p95_cycles": 28
         },
         "memory_write_request_to_response": {
           "transactions": 1,
@@ -3677,12 +3677,12 @@
       "memory_write_lines": 1,
       "memory_read_bytes": 512,
       "memory_write_bytes": 64,
-      "memory_read_bytes_per_cycle": 0.44755244755244755,
-      "memory_write_bytes_per_cycle": 0.055944055944055944,
-      "memory_total_bytes_per_cycle": 0.5034965034965035,
-      "memory_read_mib_per_second": 42.68192744755245,
-      "memory_write_mib_per_second": 5.335240930944056,
-      "memory_total_mib_per_second": 48.01716837849651,
+      "memory_read_bytes_per_cycle": 0.6109785202863962,
+      "memory_write_bytes_per_cycle": 0.07637231503579953,
+      "memory_total_bytes_per_cycle": 0.6873508353221957,
+      "memory_read_mib_per_second": 58.267452267303106,
+      "memory_write_mib_per_second": 7.283431533412888,
+      "memory_total_mib_per_second": 65.55088380071598,
       "paired_vs_serialized_speedup": null
     }
   ]

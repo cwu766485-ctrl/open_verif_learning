@@ -2,26 +2,50 @@
 
 所有记录按时间倒序，简要说明变更、发现的问题和修复思路。
 
-## 2026-11-19
+## 2026-11-27（v1.2 候选，第五轮：去掉两处结构性短板）
 
-- **完成当前快照的 AXI 与两入口 MSHR 收尾回归。** 完整 AXI Wrapper 两个目标均构建到 100%，导入检查通过；`coherence_nonblocking_l1_mshr` 7/7、`coherence_hit_under_miss` 子系统 2/2 与 AXI Top 3/3、`tests/full_system` 77 passed/1 skipped。首个系统验收中，同核两条不同 Set 请求在 cycle 3/7 到达 Directory，Txn ID 为 0/1，首个 CPU response cycle 221 才有效。双核四 Miss 的分层峰值分别为 L1 context 4（每核 2）、Directory 4、Refill MSHR 4、AXI R outstanding 4，48/48 R/refill beat 关联检查通过。补充 Owner Snoop 与两笔活动 Miss 并行用例并通过。Replacement PutM 与活动 Miss 同时发生仍被 admission gate 串行化，留待为 replacement 建立事务上下文后处理。MSHR RTL/DV/文档范围已提交为 `25d2350`；回归是在提交前的同一代码快照、其余工作仍有未提交修改时本地运行，未有远端 CI 签核。详细范围见 `docs/dv/v1.3_nonblocking_l1_validation.md`。
+- **R5a 每核独立 grant 读口**（`SharedL2DirectoryArray`、`CoherentCacheSubsystem`）：两个核的 data grant 不再串行挤在 `SharedLineEngine` 的一条 64 bit 通道上。ptrchase IPC 0.0899 → 0.1047，平均延迟 25.36 → 20.66；双核 stream 1.459 → 1.511 B/cycle。开发中引入过一个 grant valid/ready 条件不一致导致 grant 丢失的 bug，已修复并加断言。
+- **R5b L1 secondary read miss**（`DualL1MesiCluster`、`MesiL1Controller` txn 编号）：primary 读 miss 在飞时，可以再接收一个不同 set 的读 miss。新增 `tests/coherence/test_mlp_ab.py`：32 个独立读 miss，流水发射 942 拍，阻塞发射 1465 拍，加速 1.56×；去掉 R5b 的参考构建为 1470 拍。新增 SVA `a_sec_*`。
+- **SVA**：`a_grant_data_order`、`a_snoop_data_order` 去掉 `$past`，改成显式的期望 beat 寄存器，消除了紧挨着的数据流上的误报。
+- **测试修复**：`test_dirty_l2_victim_snoops_live_modified_owner` 改为按 AXI ID 和 line 地址收集 victim beat（AXI ID 会被同 set 的另一次脏写回复用）；replay closure 在非 git 工作区记录 `source_sha="unknown"`。报告见 `docs/rtl_optimization_round5.md`。
 
-- **AXI wrapper 重建后复跑双上下文与系统回归。** 在分支 `codex/v1.3-nonblocking-l1`、基线 SHA `b75e94ed4ab42024518707d50a8716b128827e35` 的脏工作树上，`make COHERENCE_JOBS=2 coherence_nonblocking_l1_mshr` 完整重建 `CoherentCacheAxiPythonWrapper`，6/6 定向测试通过；随后 `tests/full_system` 为 76 passed、1 skipped（跳过项需要外部保存的 Replay Trace），`coherence_hit_under_miss` 为 2 个子系统测试和 3 个 AXI Top 测试通过。Core0 两笔不同 Set 请求在 cycle 3/7 完成 Directory 握手，事务 ID 为 0/1，第一笔 CPU 响应在 cycle 221。双核四 Miss 场景分别观测到 L1 已 issue context 4（每核 2）、Directory 4、Refill MSHR 4、AXI R outstanding 4、AXI W 0，并通过乱序 AXI R ID 关联及 48/48 AXI-to-L2 refill beat Checker。机器证据记录 dirty diff SHA-256 `4293d8983c657f274008060fb6fe5a06d88a36143782f4251466380be78134f9`，untracked RTL/DV SHA-256 `9c8ff9af3da42a168c1752bf25816721cbdeb133a36cb32abbfd9eaca4b01371`。`coherence_verify` 仍在 Benchmark v4 B03 working-set sweep 超过六分钟后中断，因此完整 gate 未完成，也没有新的 Benchmark v4/PPA 结论；本快照尚未提交或推送。回归产物及校验值见 `docs/dv/v1.3_nonblocking_l1_validation.md` 和 `reports/full_system/v13/*post_axi_rebuild*`。本日志下方较早的同日记录描述前序源码状态，由本条最新记录取代。
-- **更新 v1.3 当前源码快照的回归状态。** 在 `b75e94ed`、工作树仍有未提交 RTL/DV 修改的快照上，MissContext、响应顺序、L1 Controller 和 Cluster 四个 Block 回归通过。`coherence_nonblocking_l1_mshr` 与 Hit-under-Miss 的后续刷新都在 `coherence_full_system_build` 的 AXI wrapper C++ 编译阶段以 143 中断，本次没有运行对应系统级 pytest；它既不是 DUT 测试失败，也不能记为 PASS。此前 `75104a7e` 快照上记录的系统测试通过结果保留为历史证据，不转用于 `b75e94e`。当前两槽/每 L1 仍只有一个可 issue 的 MESI 事务上下文；下一步需实现双 tagged context、Grant/Refill 按 ID 分流、L1 单端口仲裁和按接受顺序响应，再以单核两笔 Directory 握手先行验收。Benchmark v4 未重跑，无新增性能结论。
-- **补齐双项 Miss 响应退休队列的负载保持。** 发现仅按事务 Tag 缓存完成顺序还不够：年轻 Miss 先完成后若等待 CPU 响应期间 L1 行被替换，返回数据可能已不存在。独立 `MesiL1MissResponseOrder` 现按预留顺序保存 Tag、地址、读写属性和 64-bit 响应数据，并检查反序完成、重复 live Tag、满队列反压、响应反压、Tag 复用和 reset 清空；`make COHERENCE_JOBS=2 coherence_l1_miss_response_order` PASS。该队列目前是独立验证基元，尚未接入 Cluster 或替代现有 Blocking Controller，不能据此声称同核 Miss-under-Miss 或四笔系统级并发已实现。首次主 Subsystem Smoke 编译在生成 C++ 阶段被 SIGTERM 中止；重新运行 `source scripts/env.sh && make COHERENCE_JOBS=2 coherence_smoke` 后完整编译和仿真 PASS。Smoke 报告 `FREEZE_OBSERVATIONS: peak=2 ctx2_cycles=0 ctx3_cycles=0`，当前仍只有两个 Directory Context 同时占用，四笔独立下游 Miss 保持未实现。
-- **修复 Legacy CI 的过时 RTL 源文件数量断言。** 远端 `96b6f831` 的 Coherence job PASS；Legacy job 在已有 Formal 和 DUT 生成均通过后，因单测仍固定要求 18 个 Product RTL，而当前 manifest 已有 19 个源文件而失败。测试改为检查 manifest 非空、覆盖 `coherence/` 与 `interconnect/`，并逐项确认均被分类为 Product RTL；定向单测 4/4 PASS。该修复只更新 DV 测试和状态记录，不改 RTL。推送修正后的提交并等待完整 Actions 复核前，不将 CI 总状态称为 PASS。
-- **为 v1.3 双事务上下文改造拆出单一 Snoop 控制器。** 将原 `MesiL1Controller` 内的 Snoop FSM 原样迁入每 L1 一个的 `MesiL1SnoopEngine`，外部接口和 MESI 事务行为保持不变；同步更新 RTL/Filelist、Block 文档、Formal 源列表和 Mutation 目标。拆分是为后续保留共享 Snoop owner、避免复制每个 miss context 的 snoop 状态与 ID 分配器；它本身没有增加同核并行 Directory 请求。代码检查还发现 `extract_release_resource_control.py` 的 retained manifest 缩进曾使函数返回结构错误，已修正并通过 `py_compile`。
-- **对结构拆分执行定向回归与 Formal。** `make COHERENCE_JOBS=2 coherence_l1_controller coherence_cluster coherence_rtl_mutation coherence_nonblocking_l1_mshr coherence_hit_under_miss` 退出码 0：Controller/Cluster Block PASS，RTL Mutation 4/4 被捕获，MSHR 定向测试 5/5、Hit-under-Miss Python 2/2、AXI Top 3/3 PASS。另有 14/14 个 `coherence_formal` SymbiYosys 子目标 PASS，包含 L1 Controller、Directory/MSHR 与仲裁性质。覆盖证据刷新后 `coherence_nonblocking_l1_mshr` 再次 5/5 PASS，数据集明确记录源码 dirty diff hash；四个本地 L1 entry 仍只对应最多每核一个 controller-owned / Directory-issued miss，Directory Context、Refill MSHR、AXI R outstanding 峰值各为 2，本轮没有达成四笔下游 outstanding。
-- **完成完整基线回归并固定当前 v1.3 结论。** `make COHERENCE_JOBS=2 coherence_verify` 在源码 SHA `75104a7e` 加记录的 dirty-tree diff `77a64bdc…` 上退出码为 0；Block、AXI、Formal、RTL/Python 回归、两组压力测试、Mutation 和 Benchmark v4 均通过。Python Coverage 为 Functional 49/49、Cross 19/19，9/9 Checker Fault Injection 被捕获。Benchmark v4 校验 24 个 workload 行，是重测基线，不是优化收益。集成 LCOV 1715/1855 包含 TB，不能当作产品 RTL 覆盖率。远端 CI 尚未核验。
-- **完成 v1.3 基线回归复核并审计 Miss-under-Miss RTL 边界。** 当前 `coherence_nonblocking_l1_mshr` 5/5 PASS；`coherence_hit_under_miss` 的 Python 子系统 2/2、AXI Top 3/3 PASS。最新资源证据仍是每核 2 个已分配槽、每核最多 1 个 controller-owned/Directory-issued miss；Directory Context、Refill MSHR、AXI R outstanding 峰值分别为 2/2/2。因此已验证的是 tracking 与跨核并行，不是同核 miss 并行。
-- **补充 v1.3 Phase 2 的 RTL 所有权审计和实现边界。** 源码确认每核只有一个 MESI CPU 事务上下文、一个替换 FSM；L1 阵列只有单 refill burst collector 和单 line-read stream。简单复制完整控制器会复制 Snoop FSM 并引入事务 ID 冲突风险；仅解除 queued-MSHR 派发限制则会争用 refill、metadata、line-read 和 victim-way 资源。契约现明确要求两笔独立 tagged miss context、单一共享 Snoop、refill/array 仲裁、活跃 ID 分配与按接受序号 FIFO 响应。保持 LSU 接口，不改产品 RTL 功能/接口，不声称 four-issued-miss 完成。
-- **修正文档证据状态。** 记录了 `coherence_hit_under_miss` 本轮完整重建后通过 5 项测试；先前 status 143 的中断构建不再是最终结果。Benchmark 数字仅描述既有 Hit-under-Miss bypass 的合成延迟工作负载，不作为 v1.3 MSHR 性能提升。
+## 2026-11-27（v1.2 候选，第四轮性能优化）
 
-## 2026-11-18
+- **R4a owner 回写 critical-word-first**（`MesiL1Array`、`MesiL1Controller`、`SharedL2DirectoryArray`、`DualL1MesiCluster`、`CoherentCacheSubsystem`）：Directory snoop 的 owner 数据从请求者（另一个核）的 critical word 开始回绕；L1 行读、snoop 数据流和 L2 行写都接受任意起始 beat。GetM word0 / word5：17 / 20 → 17 / 17。
+- **R4b 放宽同 L2 set 阻挡**（`DirectoryMshrBank`）：活跃上下文是干净的 Put、而且新请求 L2 命中时，不再串行化。B03 L2 hit 13 → 11，B04 15.4 → 13.8。
+- **更正第三轮的结论**：ptrchase 不受同 set 阻挡限制。实测 profiling 显示它受限于共享 grant engine 的 64 bit 数据通路（engine 有 48% 的时间在传数据）。
+- **验证契约同步**：Python snoop monitor、L1 控制器 TB、4 个 full-system 检查改成按 beat 编号比较、按时间判断 LAST；`test_owner_transfer_apb_cross` 的 APB 采样触发点从"看到 snoop 响应"改为"snoop 被接收"（计数器本来就在接收时计数），恢复了原有的严格生命周期断言。报告见 `docs/rtl_optimization_round4.md`。
 
-- **校准 L1 MSHR 并发监控口径。** 复查发现 `valid`（已分配）被重复当作 active，而 controller ownership 又被直接当作 Directory-issued。现已拆分 Allocated、Controller-owned、Directory-issued 的逐核直方图和峰值；issued 只统计 Directory 握手后 `WAIT_GRANT/REFILL/META_WRITE/RESP/ERROR` 阶段。四冷读证据分别为 L1 分配 4（每核 2）、controller-owned 每核 1、Directory-issued 每核 1、Directory Context 2、Refill MSHR 2、AXI R outstanding 2。结论是跨核两笔已 issue；每核第二笔仍排队，真正的同核 Miss-under-Miss 和四笔下游并发保持未实现。此次仅修正 monitor 与验证口径，不改变 RTL 功能和模块接口。
-- **复核 v1.3 两入口 MSHR 的真实并发边界。** 在 `codex/v1.3-nonblocking-l1`、源码基线 `06572c0f` 重跑 `coherence_nonblocking_l1_mshr`（5/5 PASS）和 `coherence_hit_under_miss`（Python 2/2、AXI Top 3/3 PASS）。四个 L1 tracking entry 可在首个 CPU 响应前同时有效 381 个采样周期，但 issued L1 controller、Directory Context、Refill MSHR、AXI R outstanding 峰值分别只有 2/2/2/2。根因是每核仍只有一个 `MesiL1Controller`，第二个 entry 要等第一个 miss 响应退休后再派发；所以槽位容量不能当成同核 Miss-under-Miss 或四笔下游并发的证据。
-- **冻结 v1.3 Phase 2 Miss-under-Miss 设计契约。** 新增 `docs/l1_miss_under_miss_v1_3_phase2_contract.md`，明确保持 CPU 接口、同核 miss 响应按接受顺序、将本地顺序号与 Directory/Grant/Refill 使用的事务 ID 分开、双槽满时反压、同地址暂不合并、同 Set 初始串行，并列出 L1 阵列端口仲裁、Snoop/Replacement/Reset 冲突和逐资源 Checker。主 Spec、Testplan、DV 记录已链接该契约；目标场景仍标 OPEN，没有增加/伪造 Coverage Bin，也没有改 RTL。
+## 2026-11-26（v1.2 候选，第三轮性能优化）
+
+- **R3a 干净 victim 的 Put 移出关键路径**（`DualL1MesiCluster`、`MesiL1Controller`）：接收时就决定替换动作；本地失效和发 Put 并行；Put 被接收后立即重放 CPU 请求；grant 按 opcode 分流；替换和控制器的 txn 编号分别用高、低半区。
+- **R3b critical-word-first**（`SharedL2DirectoryArray`、`CoherentCacheSubsystem`、`DualL1MesiCluster`、`MesiL1Controller`、`MesiL1Array`）：L2 行读从目标核的在途 word 开始回绕；L1 refill 接受任意起始 beat。
+- **R3c owner→requester 重叠**（`DirectoryController`、`DirectoryMshrBank`、`CoherentCacheSubsystem`）：owner 第一拍写进 L2 后 Directory 就提前 commit 并发 grant，晚到的响应由 `late_rsp_q` 接收；grant 流按 `owner_beats_q` 直通。开发中修复了一个 `pending_targets_q` 提前清零导致的死锁（由 SV 子系统 TB 发现）。
+- **结果**：benchmark v4 中 L2 hit 15 → 13，512 KiB 28 → 26，ownership 来回迁移 25.6 → 16.8，false sharing 14.8 → 10.3，读写混合 50/50 12.2 → 9.3；微基准中 L2 hit 各 word 都是 11 拍；histogram IPC 0.206 → 0.228。报告见 `docs/rtl_optimization_round3.md`。
+
+## 2026-11-26（v1.2 候选，第二轮性能优化）
+
+- **先测瓶颈。** 新增 `tests/coherence/test_perf_ab.py`（结果写入 `reports/perf/perf_ab.json`），并用 monitor 引脚做逐拍阶段追踪：L2 miss 中同一行串行搬运三次（内存 → MSHR、MSHR → L2、L2 → L1，各 8 拍），响应要等整行写完；替换型 L2 hit 中，干净 victim 的 Put 往返占 8 拍。
+- **O3 直通发射**（`DualL1MesiCluster`）：hit 和空闲 way 的 miss 在接收当拍直接送进控制器，不再经过 `REPLACE_REPLAY`。
+- **O1a L2 fill 直通**（`MemoryRefillMshrBank`、`L2LineWriteArbiter`、`CoherentCacheSubsystem`）：第 0 拍数据到达就开始写 L2，逐拍跟随。
+- **O1b L1 early restart**（`DualL1MesiCluster`）：读 miss 的目标 word 写进 array 时就回给 CPU，控制器之后的那次响应在内部吃掉。
+- **结果。** benchmark v4：L2 hit 22 → 15，512 KiB 42 → 28（1.455 → 1.778 B/cycle），热 L1 吞吐 0.25 → 0.33 ops/cycle，双核加速比（内存延迟 100）1.81× → 1.89×；真实负载 IPC +10～18%。报告见 `docs/rtl_optimization_round2.md`。
+- **验证契约同步。** 7 处测试、检查器或激励带有"响应即提交"或固定时序的旧假设，已修改并逐条记录在报告 §5；另外补注册了一个历史遗留未登记的覆盖率 bin（`mshr_bank.offer_lock_write_grant`）。
+
+## 2026-11-26（v1.2 候选）
+
+- **Litmus 框架。** 新增 `dv/sequences/litmus.py` 与 `tests/coherence/test_litmus_suite.py`：10 个两线程测试 × 阻塞/流水发射，随机 MESI 初态、偏移、指令间隔、内存延迟，失败时打印可重放 plan。原理见 `docs/litmus.md`。300 次 × 20 组 0 违例。
+- **修复 RTL bug 4（`DualL1MesiCluster`）。** hit-under-miss 旁路可越过在途 store：同 line 读到旧值（CoWR 违例）且消费旁路响应时误提交 store 数据，array 报错挂死。旁路限定为"在途为读 miss 且不同 line"；store 数据只在控制器自身握手时提交。
+- **修复 RTL bug 5（`DualL1MesiCluster`，v1.0.1 已存在）。** S 态 store 命中时 `allocation_way_q` 记录替换指针而非命中 way；stale Upgrade 转 DataM refill 时在满 set 中写向被占用的 way，`refill_ready` 永久为 0。改为命中时分配命中 way。两个定向回归 `tests/coherence/test_litmus_regressions.py` 在修复前 RTL 上失败、修复后通过（已用旧 RTL 单独构建验证）。
+- **SVA。** 新增 `dv/sva/`（全局 SWMR/inclusion/Directory 追踪/owner 不变量，Directory/L1/AXI/APB 协议断言与 cover），`make coherence_python_build_sva` 以 bind + Verilator `--assert` 构建；60 个回归全部通过。断言发现 Directory snoop 为"可撤回 offer"（有意的死锁规避），记为设计评审项。
+- **Formal。** `CoherentCacheSubsystem`/`DualL1MesiCluster` 新增 `L1_SETS`/`L2_SETS` 参数（默认值不变）；新增 `formal/coherence_subsystem_swmr.sby`（缩小几何的系统级不变量有界证明）与 `formal/axi4_adapter.sby`（AXI4 合规 + 写数据端到端完整性）。`SharedL2DirectoryArray` 复位循环由阻塞赋值改为非阻塞赋值（混用阻塞/非阻塞赋值无法被 yosys-slang 与综合工具接受，仿真行为不变）。
+- **真实负载。** `tools/rv64_iss.py`（RV64IM ISS）+ `workloads/`（stream/matmul/ptrchase/histogram）+ `dv/sequences/trace_replay.py`：每核按 trace 回放，load 值与 ISS 比对。结果写入 `reports/workloads/trace_replay.json`。
+- **文档与仓库整理。** 新增 `docs/PROJECT_SUMMARY.md`、`docs/interview_deep_dive.md`、`docs/upgrade_plan.md`；过程性文档移到 `docs/archive/verification_process/`，根目录的一次性脚本和 demo PDF 移到 `docs/archive/legacy/`；`.gitignore` 放行新源码目录。
+
+## 2026-11-25
+
+- **接通 Python/Toffee 链路的 RTL Code Coverage。** 问题：Picker 已用 `-c` 插桩，但 `ToffeeRequest.create_dut` 在未传 `--toffee-report` 时忽略 `coverage_filename`，所有 DUT 写同一个默认 `V<top>_coverage.dat`，后一个覆盖前一个，Makefile 也从未收集。修复：新增 `dv/coverage/code_coverage_capture.py`，在 `RTL_CODE_COV_DIR` 设置时为每个 DUT 实例调用 `SetCoverage()` 写独立 raw 文件并登记 `expected.txt`；实测同进程内各 DUT 实例计数独立、不累加。新增 `dv/coverage/python_code_coverage.py` 合并、过滤为产品 RTL、生成 LCOV/HTML/summary，并在缺失 raw 文件时失败。新增 `make coherence_python_code_coverage`、`coherence_axi_python_code_coverage`、`coherence_full_system_code_coverage`、`coherence_python_code_coverage_all`，功能覆盖/trace 副产物重定向到 `reports/python_code_coverage/<dataset>/side_outputs/`，不覆盖正式证据。三个 Wrapper Top 各为独立 Dataset，不与 SV Testbench Dataset 相加。
+- **首轮结果（初步）。** `coherent_python` 37/37 raw：line 908/1058、branch 466/556、FSM state 34/54、FSM arc 9/48；`line_axi_python` 3/3 raw：line 51/51、branch 62/68；`coherent_axi_python` 70/70 raw：line 987/1137、branch 540/632。与 SV main top 按相对层次匹配后，`coherent_python` 命中了 SV main 为 0 的 13 个 branch、4 个 FSM state、3 个 FSM arc。运行期间同目录有另一会话在修改 RTL/测试，且本目录不是 git 仓库，结果未绑定 SHA，需在静止且已提交的源码上重跑后才能作为证据。`test_replay_closure.py::test_controlled_failure_replay_and_legal_prelude_minimization` 因 `git rev-parse HEAD` 在非 git 目录失败，与本改动无关（未开启采集时同样失败）。
 
 ## 2026-11-04
 

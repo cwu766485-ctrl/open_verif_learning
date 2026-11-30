@@ -69,6 +69,10 @@ module DirectoryController #(
   // Owner SnoopData is copied into shared L2 before the directory changes U
   // to S or transfers ownership. This qualifier is held during that snoop.
   output logic snoop_data_to_l2,
+  // Pulse: the first beat of this context's owner-data snoop stream was
+  // written into L2. The owner's line read succeeded, so all eight beats will
+  // follow and the transaction may commit and grant before the response.
+  input  logic owner_data_first_beat,
 
   output logic protocol_error,
   output logic [3:0] protocol_error_code
@@ -98,6 +102,9 @@ module DirectoryController #(
   logic next_owner_q;
   logic [1:0] pending_targets_q;
   logic current_target_q;
+  // Early continue: the context left DIR_WAIT_SNOOP on the first owner-data
+  // beat and still owes the owner's (data-bearing) snoop response.
+  logic late_rsp_q;
   logic src_id_q;
   request_opcode_t req_opcode_q;
   logic [31:0] line_addr_q;
@@ -124,7 +131,8 @@ module DirectoryController #(
 
     snoop_rsp_matches = (snoop_rsp_txn_id == txn_id_q) &&
                         (snoop_rsp_src_id == current_target_q);
-    snoop_rsp_ready = (state_q == DIR_WAIT_SNOOP) && snoop_rsp_matches;
+    snoop_rsp_ready = ((state_q == DIR_WAIT_SNOOP) || late_rsp_q) &&
+                      snoop_rsp_matches;
     line_xfer_start_valid = (state_q == DIR_START_XFER);
     line_xfer_kind = line_xfer_kind_q;
     line_xfer_addr = line_addr_q;
@@ -139,11 +147,14 @@ module DirectoryController #(
     grant_has_data = grant_has_data_q;
     grant_line_addr = line_addr_q;
     grant_txn_id = txn_id_q;
-    grant_commit_ready = (state_q == DIR_WAIT_GRANT_COMMIT) &&
+    // A context retires only after the owner's late snoop response.
+    grant_commit_ready = (state_q == DIR_WAIT_GRANT_COMMIT) && !late_rsp_q &&
                          (grant_commit_txn_id == txn_id_q);
+    // The owner streams all data beats before its response, so the stream
+    // keeps the L2 write port through the late-response window as well.
     snoop_data_to_l2 = snoop_response_must_be_data_q &&
                        ((state_q == DIR_SEND_SNOOP) ||
-                        (state_q == DIR_WAIT_SNOOP));
+                        (state_q == DIR_WAIT_SNOOP) || late_rsp_q);
 
     targets_after_current = pending_targets_q &
                             (current_target_q ? 2'b01 : 2'b10);
@@ -163,6 +174,7 @@ module DirectoryController #(
       next_owner_q <= 1'b0;
       pending_targets_q <= 2'b00;
       current_target_q <= 1'b0;
+      late_rsp_q <= 1'b0;
       src_id_q <= 1'b0;
       req_opcode_q <= REQ_GETS;
       line_addr_q <= 32'b0;
@@ -172,6 +184,15 @@ module DirectoryController #(
       protocol_error <= 1'b0;
       protocol_error_code <= 4'd0;
     end else begin
+      if (late_rsp_q && snoop_rsp_valid && snoop_rsp_ready &&
+          (state_q != DIR_WAIT_SNOOP)) begin
+        late_rsp_q <= 1'b0;
+        pending_targets_q <= 2'b00;
+        if (snoop_rsp_opcode != SNOOP_RSP_DATA) begin
+          protocol_error <= 1'b1;
+          protocol_error_code <= 4'd12;
+        end
+      end
       case (state_q)
         DIR_IDLE: begin
           if (req_valid && req_ready) begin
@@ -459,7 +480,17 @@ module DirectoryController #(
         end
 
         DIR_WAIT_SNOOP: begin
-          if (snoop_rsp_valid && snoop_rsp_ready) begin
+          if (owner_data_first_beat && snoop_response_must_be_data_q &&
+              (snoop_resume_q == DIR_COMMIT) &&
+              (targets_after_current == 2'b00) &&
+              !(snoop_rsp_valid && snoop_rsp_ready)) begin
+            // Owner-to-requester overlap: commit and grant now; the grant
+            // stream reads each L2 beat only after the owner has written it.
+            // pending_targets_q is kept until the late response: it drives
+            // snoop_target_id, which routes the remaining owner-data beats.
+            late_rsp_q <= 1'b1;
+            state_q <= DIR_COMMIT;
+          end else if (snoop_rsp_valid && snoop_rsp_ready) begin
             if (((snoop_rsp_opcode == SNOOP_RSP_INV_ACK) ||
                  (snoop_rsp_opcode == SNOOP_RSP_ACK)) &&
                 ((snoop_opcode_q == SNOOP_READ) ||

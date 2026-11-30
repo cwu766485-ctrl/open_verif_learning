@@ -27,7 +27,7 @@
     "litmus_generation_counter_100": 1,
     "litmus_message_passing": 1,
     "memory_read_request_backpressure": 3,
-    "memory_read_response_gaps": 19,
+    "memory_read_response_gaps": 13,
     "memory_write_data_backpressure": 3,
     "memory_write_request_backpressure": 3,
     "parallel_cold_miss_pair": 1,

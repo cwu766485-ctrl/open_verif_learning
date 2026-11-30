@@ -227,6 +227,14 @@ class FullSystemEnv:
                         f"L2 victim {line:#x} owner data was not preserved in memory"
                     )
 
+    async def wait_core_idle(self, core, max_cycles=64):
+        for _ in range(max_cycles):
+            state = (int(self.dut.monitor_cpu_state.value) >> (3 * core)) & 0x7
+            if state == 0:
+                return
+            await ClockCycles(self.dut, 1)
+        raise TimeoutError(f"core{core} L1 controller did not return to idle")
+
     async def cpu_access(self, core, addr, *, write=False, data=0, mask=0xFF,
                          **driver_options):
         if addr >= 0x3000_0000:
@@ -238,6 +246,11 @@ class FullSystemEnv:
         event_start = len(self.monitor.events)
         result = await self.cpu.access(core, addr, write=write, data=data,
                                        mask=mask, **driver_options)
+        # With L1 early restart a read response can precede the controller's
+        # metadata commit for the same refill. Close the transaction window
+        # only once this core's controller is idle again, so its own commit
+        # is attributed to this access and not to the next one.
+        await self.wait_core_idle(core)
         self.reference.observe(core, addr, write=write, write_data=data,
                                write_mask=mask, response_data=result)
         self._check_l2_victim_predictions(victim_start, event_start)
@@ -304,6 +317,10 @@ class FullSystemEnv:
         event_start = len(self.monitor.events)
         victim_start = len(self.reference.l2_victim_selections)
         results = await self.cpu.access_pair(core0, core1, **driver_options)
+        # See cpu_access: wait for both controllers to commit (early restart).
+        for idle_core, request in enumerate((core0, core1)):
+            if request is not None:
+                await self.wait_core_idle(idle_core)
 
         # Advance the architectural model in the order the DUT actually
         # admitted each operation. A cache hit has no Directory request, so

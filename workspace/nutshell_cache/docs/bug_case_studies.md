@@ -83,6 +83,94 @@ passes 20/20 seeds.
 precise unaccepted-request window. Also test both sides of the handshake and
 keep an accepted owner-data transfer protected from a competing writer.
 
+## 4. Hit-under-miss bypass overtakes a pending store
+
+Found by the randomized litmus suite (`tests/coherence/test_litmus_suite.py`,
+CoWR / SB / R in pipelined issue mode), 2026-11-25.
+
+**Observed failure.** Core 0 issues `W x=1` to a line it holds in S, then
+immediately `R x`. The read returns `0` (the value from *before* its own
+store), then the L1 array raises `protocol_error` and the store response never
+returns. Minimal trace: store accepted at c0 (Upgrade pending), load accepted
+at c2 through the bypass, stale data returned at c3, array error at c5.
+
+**Root cause.** Two independent defects in `DualL1MesiCluster`:
+
+1. `hit_under_miss_ready` only checked that the controller was in
+   `SEND_REQ`/`WAIT_GRANT`. It did not require the in-flight request to be a
+   *read*, nor the bypassing read to target a *different line*. An S-state
+   store (Upgrade) is a "miss" for the controller but a tag hit for the array,
+   so a same-line read hit the stale S copy. This breaks read-own-write
+   (CoWR), which every memory model forbids.
+2. The array store strobe was `cpu_resp_valid && ctrl_resp_write &&
+   cpu_resp_ready`. `cpu_resp_valid` also carries the bypass response, and
+   `ctrl_resp_write` reflects the pending store, so consuming the bypass
+   response wrote the store data into a line still in S.
+
+**Fix.** Bypass only behind a pending read on another line
+(`!pending_cpu_write_q && cpu_req_addr[31:6] != pending_cpu_addr_q[31:6]`),
+and commit store data only on the controller's own handshake
+(`ctrl_resp_ready && ctrl_resp_write`).
+
+**Regression evidence.** `test_store_then_read_same_line_back_to_back` fails
+on the pre-fix RTL (array protocol error `0x100`) and passes after the fix.
+SVA `a_bypass_only_behind_read_miss` / `a_bypass_different_line` in
+`dv/sva/l1_cluster_sva.sv` guard both conditions. All 20 litmus
+configurations pass; pipelined MP may legally show the RR-relaxed outcome.
+
+**Verification lesson.** The original hit-under-miss benchmark only placed a
+*read* miss in front of the bypass. A performance optimization changes the
+memory-ordering contract; it needs ordering tests (litmus), not only
+throughput and data checks.
+
+## 5. Stale-Upgrade refill into a full set deadlocks
+
+Found by the S-shape litmus test in *blocking* mode after ~190 randomized
+iterations, 2026-11-25. Pre-existing in the v1.0.1 RTL.
+
+**Observed failure.** Both cores hold `x` in S and both store to it. Core 0's
+Upgrade wins and invalidates core 1. The Directory converts core 1's now-stale
+Upgrade into a `DataM` grant. Core 1 enters `CPU_REFILL`, but the shared line
+engine stays in `GRANT_STREAM` forever: no refill beat is ever accepted.
+
+**Root cause.** When a request hits, `DualL1MesiCluster` skips
+`REPLACE_CHECK` and latches `allocation_way_q <= replace_way_int` — the
+*replacement pointer*, not the hit way. For a pure hit that way is never
+used. For an S-state store it is used when the Upgrade goes stale and turns
+into a refill. In a full set the replacement pointer names another *live*
+line, so `MesiL1Array.refill_way_available` stays 0, `refill_ready` stays 0,
+and the grant stream deadlocks. Only reachable when (a) the set is full,
+(b) two Upgrades race and (c) the loser's replacement pointer differs from
+its hit way — hence ~190 iterations to fill sets.
+
+**Fix.** `allocation_way_q <= lookup_hit ? lookup_way : replace_way_int`.
+After the racing invalidation, the hit way is the one way guaranteed free.
+
+**Regression evidence.** `test_stale_upgrade_refill_into_full_set` fills a set
+in core 1, then races two stores with skews 0..7. It times out on the pre-fix
+RTL and passes after the fix. The full litmus suite (300 iterations per test
+and mode) passes.
+
+**Verification lesson.** Directed tests rarely start from a *full* set, and
+"stale Upgrade" coverage existed only with free ways. Long randomized runs
+that accumulate cache state find corner states that per-test reset hides.
+Debugging used the protocol monitors only: Directory request/commit/grant
+events plus the engine and controller state pins localized the hang in one
+pass.
+
+## Design note: retractable snoop offers (SVA finding, not a bug)
+
+The new channel assertions (`dv/sva/protocol_sva.sv`) showed that a Directory
+snoop offered to an L1 can be *withdrawn* before acceptance:
+`dir_snoop_issue_enable` drops while a same-line PutM owns the line engine.
+This is deliberate deadlock avoidance (the evicting L1 may need that PutM to
+finish before it can accept the snoop); the MSHR re-offers the snoop later and
+the L1 samples snoop `valid` only combinationally, so withdrawal is safe. The
+assertion was narrowed to "payload stable while valid stays high" and the
+withdrawal is tracked as cover `c_snoop_withdrawn`. It is still a non-standard
+ready/valid contract; a cleaner design would not offer the snoop until it is
+issuable.
+
 ## Scope
 
 These examples demonstrate bug discovery and regression closure; they do not

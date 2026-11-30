@@ -80,7 +80,8 @@
     .grant_commit_valid(grant_commit_valid),
     .grant_commit_src_id(grant_commit_src_id),
     .grant_commit_ready(grant_commit_ready), .grant_commit_txn_id(grant_commit_txn_id),
-    .snoop_data_to_l2(snoop_data_to_l2),
+    .snoop_data_to_l2(snoop_data_to_l2), .owner_data_first_beat(1'b0),
+    .lookup_hit(1'b0),
     .monitor_active_contexts(monitor_active_contexts),
     .protocol_error(protocol_error),
     .protocol_error_code(protocol_error_code)

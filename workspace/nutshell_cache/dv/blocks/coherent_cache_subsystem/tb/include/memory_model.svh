@@ -2,8 +2,14 @@
     input logic [31:0] line_addr,
     input logic [2:0] beat
   );
-    memory_word = 64'hA500_0000_0000_0000 ^
-                  {32'b0, line_addr} ^ {beat, 61'b0};
+    logic [63:0] mixed;
+    begin
+      mixed = {line_addr, line_addr ^ 32'hA5A5_5A5A};
+      mixed ^= 64'(beat) * 64'h9E37_79B9_7F4A_7C15;
+      mixed = (mixed ^ (mixed >> 30)) * 64'hBF58_476D_1CE4_E5B9;
+      mixed = (mixed ^ (mixed >> 27)) * 64'h94D0_49BB_1331_11EB;
+      memory_word = mixed ^ (mixed >> 31);
+    end
   endfunction
 
   function automatic logic [63:0] mmio_initial_word(
@@ -32,8 +38,7 @@
 
     mem_rd_req_ready = !stall_mem_rd_req && (memory_free_slot >= 0) &&
                        (!inject_periodic_stalls || (cycle_count % 4 != 0));
-    mem_rd_data_valid = !stall_mem_rd_data &&
-                        (memory_response_slot >= 0) &&
+    mem_rd_data_valid = (memory_response_slot >= 0) &&
                         (memory_read_valid_held_q ||
                          !inject_periodic_stalls || (cycle_count % 3 != 0));
     mem_rd_data_txn_id = '0;
@@ -60,7 +65,7 @@
                        (!inject_periodic_stalls || (cycle_count % 3 != 0));
     mem_wr_data_ready = !stall_mem_wr_data &&
                         (!inject_periodic_stalls || (cycle_count % 4 == 1));
-    mem_wr_rsp_valid = memory_write_response_pending_q && !stall_mem_wr_rsp;
+    mem_wr_rsp_valid = memory_write_response_pending_q;
     mem_wr_rsp_txn_id = memory_write_response_txn_q;
     mem_wr_rsp_error = memory_write_response_error_q;
     mmio_req_ready = !stall_mmio_req && !mmio_response_valid_q &&
@@ -210,7 +215,7 @@
   end
 
   CoherentCacheSubsystem dut (
-    .clock(clock), .reset(reset), .external_fatal_error(1'b0),
+    .clock(clock), .reset(reset), .external_fatal_error(external_fatal_error),
     .cpu_req_valid(cpu_req_valid), .cpu_req_ready(cpu_req_ready),
     .cpu_req_addr(cpu_req_addr), .cpu_req_write(cpu_req_write),
     .cpu_req_wmask(cpu_req_wmask), .cpu_req_wdata(cpu_req_wdata),

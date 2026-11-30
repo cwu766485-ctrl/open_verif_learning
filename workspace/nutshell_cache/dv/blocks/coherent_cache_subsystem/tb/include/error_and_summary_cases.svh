@@ -73,6 +73,28 @@
       coverage_mark("error.mem_write", "M", "0", "L2_Writeback+MemError", "none", "M", "backing_memory", 8);
     $display("PASS: failed write response preserves the valid dirty L2 victim");
 
+    @(negedge clock);
+    reset = 1'b1;
+    reference_clear();
+    inject_next_mem_wr_error = 1'b0;
+    repeat (3) @(posedge clock);
+    @(negedge clock);
+    reset = 1'b0;
+    #1;
+    if (fatal_error || memory_adapter_error || memory_adapter_protocol_error ||
+        mem_wr_rsp_valid || mem_wr_rsp_error)
+      $fatal(1, "system reset did not clear the failed-write fail-stop state");
+
+    external_fatal_error = 1'b1;
+    #1;
+    if (!fatal_error)
+      $fatal(1, "external fatal-error input did not assert fail-stop");
+    external_fatal_error = 1'b0;
+    #1;
+    if (fatal_error)
+      $fatal(1, "external fatal-error input did not release fail-stop");
+    $display("PASS: reset recovers memory fail-stop and external fatal input gates the DUT");
+
     if (performance_events_seen != 5'b11111)
       $fatal(1, "performance event coverage incomplete: %05b", performance_events_seen);
     if ((metadata_commit_count == 0) || (metadata_snoop_commit_count == 0))

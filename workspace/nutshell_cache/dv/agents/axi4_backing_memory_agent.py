@@ -61,35 +61,31 @@ class Axi4BackingMemoryAgent:
         self._read_order = 0
         self._forced_reorder_remaining = 0
         self._forced_reorder_group = []
+        self._forced_ar_stall = 0
+        self._forced_aw_stall = 0
         self._write_order = 0
         self._held_master_payload = {}
         self._held_slave_payload = {}
-        self._armed_stalls = {}
 
-    def arm_stall(self, channel, cycles=1):
-        """Force the next valid transfer on an AXI address/data channel to stall.
+    def force_ar_stall(self, cycles=4):
+        """Hold ARREADY low until the next AR has been stalled ``cycles`` times.
 
-        Periodic READY patterns are useful for broad random traffic, but a
-        short directed transaction can land entirely on READY cycles. This
-        hook makes block-level backpressure tests deterministic without
-        changing the DUT or weakening the AXI stability checks.
+        Stimulus control for scenarios that must observe an AR stall regardless
+        of how the periodic stall pattern aligns with DUT timing. It does not
+        weaken AXI protocol checking.
         """
-        channel = channel.upper()
-        if channel not in {"AR", "AW", "W"}:
-            raise ValueError(f"unsupported AXI master channel: {channel}")
         if cycles < 1:
-            raise ValueError("an armed AXI stall must contain at least one cycle")
-        self._armed_stalls[channel] = cycles
+            raise ValueError("a forced AR stall needs at least one cycle")
+        self._forced_ar_stall = cycles
 
-    def _ready(self, channel, valid):
-        remaining = self._armed_stalls.get(channel)
-        if remaining is not None and valid:
-            if remaining > 0:
-                self._armed_stalls[channel] = remaining - 1
-                return 0
-            del self._armed_stalls[channel]
-            return 1
-        return int(self.cycle % self.periods[channel] != 0)
+    def force_aw_stall(self, cycles=4):
+        """Hold AWREADY low until the next AW has been stalled ``cycles`` times.
+
+        AW counterpart of ``force_ar_stall``; a stimulus control only.
+        """
+        if cycles < 1:
+            raise ValueError("a forced AW stall needs at least one cycle")
+        self._forced_aw_stall = cycles
 
     def force_next_reads_out_of_order(self, count=2):
         """Schedule the next accepted read group to complete in reverse order.
@@ -124,6 +120,12 @@ class Axi4BackingMemoryAgent:
         return value & Axi4BackingMemoryAgent.DATA_MASK
 
     def _check_master_stability(self, d):
+        # AXI requires VALID low during reset. Reset can be driven by another
+        # coroutine after this cycle's top-of-loop reset check, so re-check it
+        # here instead of reporting the reset-induced VALID drop as a violation.
+        if int(d.reset.value):
+            self._held_master_payload.clear()
+            return
         current = {
             "AR": (int(d.axi_arvalid.value), int(d.axi_arready.value),
                    (int(d.axi_arid.value), int(d.axi_araddr.value),
@@ -209,9 +211,10 @@ class Axi4BackingMemoryAgent:
                 read_rr = -1
                 self._forced_reorder_remaining = 0
                 self._forced_reorder_group.clear()
+                self._forced_ar_stall = 0
+                self._forced_aw_stall = 0
                 self._held_master_payload.clear()
                 self._held_slave_payload.clear()
-                self._armed_stalls.clear()
                 d.axi_arready.value = 0
                 d.axi_awready.value = 0
                 d.axi_wready.value = 0
@@ -220,9 +223,17 @@ class Axi4BackingMemoryAgent:
                 await ClockCycles(d, 1)
                 continue
 
-            ar_ready = self._ready("AR", int(d.axi_arvalid.value))
-            aw_ready = self._ready("AW", int(d.axi_awvalid.value))
-            w_ready = self._ready("W", int(d.axi_wvalid.value))
+            ar_ready = int(self.cycle % self.periods["AR"] != 0)
+            if self._forced_ar_stall:
+                ar_ready = 0
+                if int(d.axi_arvalid.value):
+                    self._forced_ar_stall -= 1
+            aw_ready = int(self.cycle % self.periods["AW"] != 0)
+            if self._forced_aw_stall:
+                aw_ready = 0
+                if int(d.axi_awvalid.value):
+                    self._forced_aw_stall -= 1
+            w_ready = int(self.cycle % self.periods["W"] != 0)
             d.axi_arready.value = ar_ready
             d.axi_awready.value = aw_ready
             d.axi_wready.value = w_ready

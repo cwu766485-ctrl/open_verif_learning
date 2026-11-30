@@ -54,24 +54,28 @@ async def test_dirty_owner_transfer_during_refill_with_apb_snoop_count(
     refill_end = len(env.axi.read_completions)
 
     async def read_snoop_count_while_refill_is_active():
-        snoop_response_seen = False
+        # The Snoop counter increments on Snoop *acceptance*. Sample right
+        # after the owner Snoop is accepted: since the owner-to-requester
+        # overlap the whole transfer can finish before an APB read issued
+        # after the owner's (late) Snoop response would complete.
+        snoop_accept_seen = False
         for _ in range(500):
             await ClockCycles(env.dut, 1)
             events = env.monitor.events[event_start:]
-            snoop_response_seen |= any(
+            snoop_accept_seen |= any(
                 event["source"] == "snoop" and
-                event["event_type"] == "response"
+                event["event_type"] == "accept"
                 for event in events
             )
             refill_active = (
                 len(env.axi.read_addresses) > refill_start and
                 len(env.axi.read_completions) == refill_end
             )
-            if snoop_response_seen and refill_active:
+            if snoop_accept_seen and refill_active:
                 value = await env.apb.read(env.apb.CSR_SNOOP_COUNT)
                 return value
         raise TimeoutError(
-            "could not sample the Snoop counter after owner response and "
+            "could not sample the Snoop counter after owner Snoop acceptance and "
             "before the unrelated AXI refill completed"
         )
 
@@ -123,7 +127,7 @@ async def test_dirty_owner_transfer_during_refill_with_apb_snoop_count(
     )
     assert refill_ar["cycle"] < snoop_accept["cycle"]
     assert snoop_accept["cycle"] <= snoop_response["cycle"]
-    assert snoop_response["cycle"] < apb_event["cycle"] < refill_last["cycle"]
+    assert snoop_accept["cycle"] < apb_event["cycle"] < refill_last["cycle"]
     assert apb_event["payload"]["read_data"] == snoop_count
 
     owner_beats = [
@@ -134,9 +138,13 @@ async def test_dirty_owner_transfer_during_refill_with_apb_snoop_count(
     ]
     expected_owner_words = list(owner_words)
     expected_owner_words[(owner_addr - owner_line) // 8] = owner_value
-    assert [event["beat"] for event in owner_beats] == list(range(8))
-    assert [event["data"] for event in owner_beats] == expected_owner_words
+    # Owner data streams the requester's critical word first and wraps:
+    # compare by beat index; the list itself stays in arrival order.
+    by_beat = sorted(owner_beats, key=lambda event: event["beat"])
+    assert [event["beat"] for event in by_beat] == list(range(8))
+    assert [event["data"] for event in by_beat] == expected_owner_words
     assert owner_beats[-1]["last"]
+    assert sum(1 for event in owner_beats if event["last"]) == 1
 
     owner_commit = next(
         event for event in events

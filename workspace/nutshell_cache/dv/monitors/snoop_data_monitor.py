@@ -188,21 +188,24 @@ class SnoopDataMonitor:
                         "cycle": self.cycle, "core": core, "line": addr,
                         "beat": beat,
                     })
+                # Owner data may start at the requester's critical word and
+                # wrap (beat k+1 mod 8 follows beat k); LAST is the eighth beat.
                 key = (core, addr)
-                words = self.partial.setdefault(key, [])
-                expected_beat = len(words)
-                if beat != expected_beat:
-                    self.beat_errors.append({"core": core, "line": addr,
-                                             "got": beat, "expected": expected_beat})
-                    words.clear()
-                if beat == len(words):
-                    words.append(data)
-                if last != int(beat == self.BEATS_PER_LINE - 1):
+                beats = self.partial.setdefault(key, {})
+                if beats:
+                    expected_beat = (max(beats, key=lambda b: beats[b][0]) + 1) % 8
+                    if beat != expected_beat or beat in beats:
+                        self.beat_errors.append({"core": core, "line": addr,
+                                                 "got": beat, "expected": expected_beat})
+                beats[beat] = (len(beats), data)
+                if last != int(len(beats) == self.BEATS_PER_LINE):
                     self.beat_errors.append({"core": core, "line": addr,
                                              "beat": beat, "last": last})
                 if last:
+                    words = tuple(beats[b][1] if b in beats else None
+                                  for b in range(self.BEATS_PER_LINE))
                     self.transfers.append({"core": core, "line": addr,
-                                           "words": tuple(words)})
+                                           "words": words})
                     del self.partial[key]
             await ClockCycles(d, 1)
             self.cycle += 1

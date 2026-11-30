@@ -68,6 +68,9 @@ module MesiL1Array #(
   input  logic line_rd_miss_ok,
   /* verilator lint_off UNUSEDSIGNAL */
   input  logic [31:0] line_rd_addr,
+  // First beat of a line read: the requester's critical word for an
+  // owner-data snoop, 0 for PutM eviction streams.
+  input  logic [2:0] line_rd_start_beat,
   /* verilator lint_on UNUSEDSIGNAL */
   output logic line_rd_hit,
   output logic line_data_valid,
@@ -93,10 +96,14 @@ module MesiL1Array #(
   logic [31:0] refill_addr_q;
   logic [WAY_WIDTH-1:0] refill_way_q;
   logic [2:0] refill_expected_beat_q;
+  // Beats already accepted for the active refill. Refill streams may start at
+  // any beat (critical word first) and wrap; the eighth beat carries LAST.
+  logic [2:0] refill_count_q;
   logic line_rd_busy_q;
   logic [SET_WIDTH-1:0] line_rd_set_q;
   logic [WAY_WIDTH-1:0] line_rd_way_q;
   logic [2:0] line_rd_beat_q;
+  logic [2:0] line_rd_count_q;
 
   logic [SET_WIDTH-1:0] cpu_set;
   logic [SET_WIDTH-1:0] snoop_set;
@@ -210,8 +217,7 @@ module MesiL1Array #(
       (tag_array[refill_set][refill_way] ==
        refill_line_addr[6+SET_WIDTH +: TAG_WIDTH]);
     refill_ready = (int'(refill_way) < WAYS) && refill_way_available &&
-                   ((refill_beat_idx == 3'd0) ? !refill_alloc_valid_q :
-                                                refill_pending_q);
+                   (!refill_pending_q ? !refill_alloc_valid_q : 1'b1);
     cpu_store_ready = 1'b1;
     line_rd_ready = !line_rd_busy_q;
     line_rd_hit = 1'b0;
@@ -224,7 +230,7 @@ module MesiL1Array #(
     line_data_valid = line_rd_busy_q;
     line_data_beat_idx = line_rd_beat_q;
     line_data = data_array[line_rd_set_q][line_rd_way_q][line_rd_beat_q];
-    line_data_last = (line_rd_beat_q == 3'd7);
+    line_data_last = (line_rd_count_q == 3'd7);
   end
 
   always_ff @(posedge clock) begin
@@ -234,10 +240,12 @@ module MesiL1Array #(
       refill_addr_q <= 32'b0;
       refill_way_q <= '0;
       refill_expected_beat_q <= '0;
+      refill_count_q <= '0;
       line_rd_busy_q <= 1'b0;
       line_rd_set_q <= '0;
       line_rd_way_q <= '0;
       line_rd_beat_q <= '0;
+      line_rd_count_q <= '0;
       protocol_error <= 1'b0;
       for (i = 0; i < SETS; i = i + 1) begin
         replacement_ptr[i] <= '0;
@@ -249,34 +257,32 @@ module MesiL1Array #(
       end
     end else begin
       if (refill_valid && refill_ready) begin
-        if (refill_beat_idx == 3'd0) begin
-          refill_pending_q <= 1'b1;
+        if (!refill_pending_q) begin
+          // First beat of a line: any index (critical word first).
+          refill_pending_q <= !refill_last;
           refill_alloc_valid_q <= 1'b1;
           refill_addr_q <= {refill_line_addr[31:6], 6'b0};
           refill_way_q <= refill_way;
-          refill_expected_beat_q <= 3'd1;
-        end else if ((refill_line_addr[31:6] != refill_addr_q[31:6]) ||
-                     (refill_way != refill_way_q) ||
-                     (refill_beat_idx != refill_expected_beat_q)) begin
-          protocol_error <= 1'b1;
-          refill_pending_q <= 1'b0;
-        end
-        if ((refill_last != (refill_beat_idx == 3'd7)) ||
-            ((refill_beat_idx != 3'd0) &&
-             ((refill_line_addr[31:6] != refill_addr_q[31:6]) ||
-              (refill_way != refill_way_q) ||
-              (refill_beat_idx != refill_expected_beat_q))))
-          begin
+          refill_expected_beat_q <= refill_beat_idx + 3'd1;
+          refill_count_q <= 3'd1;
+          if (refill_last)
             protocol_error <= 1'b1;
+        end else begin
+          if ((refill_line_addr[31:6] != refill_addr_q[31:6]) ||
+              (refill_way != refill_way_q) ||
+              (refill_beat_idx != refill_expected_beat_q) ||
+              (refill_last != (refill_count_q == 3'd7))) begin
+            protocol_error <= 1'b1;
+            refill_pending_q <= 1'b0;
           end
-        data_array[refill_set][refill_way][refill_beat_idx] <= refill_data;
-        if ((refill_beat_idx != 3'd0) && refill_pending_q &&
-            (refill_beat_idx == refill_expected_beat_q))
-          refill_expected_beat_q <= refill_expected_beat_q + 1'b1;
-        if (refill_last && (refill_beat_idx == 3'd7)) begin
-          refill_pending_q <= 1'b0;
-          replacement_ptr[refill_set] <= refill_way + 1'b1;
+          refill_expected_beat_q <= refill_beat_idx + 3'd1;
+          refill_count_q <= refill_count_q + 3'd1;
+          if (refill_last) begin
+            refill_pending_q <= 1'b0;
+            replacement_ptr[refill_set] <= refill_way + 1'b1;
+          end
         end
+        data_array[refill_set][refill_way][refill_beat_idx] <= refill_data;
       end
 
       if (cpu_meta_write_valid && cpu_meta_write_ready) begin
@@ -330,7 +336,8 @@ module MesiL1Array #(
       if (line_rd_valid && line_rd_ready) begin
         line_rd_busy_q <= line_rd_hit;
         line_rd_set_q <= line_rd_addr[6 +: SET_WIDTH];
-        line_rd_beat_q <= 3'd0;
+        line_rd_beat_q <= line_rd_start_beat;
+        line_rd_count_q <= 3'd0;
         for (j = 0; j < WAYS; j = j + 1) begin
           if (valid_array[line_rd_addr[6 +: SET_WIDTH]][j] &&
               tag_array[line_rd_addr[6 +: SET_WIDTH]][j] ==
@@ -341,11 +348,13 @@ module MesiL1Array #(
           protocol_error <= 1'b1;
         end
       end else if (line_data_valid && line_data_ready) begin
-        if (line_rd_beat_q == 3'd7) begin
+        if (line_rd_count_q == 3'd7) begin
           line_rd_busy_q <= 1'b0;
           line_rd_beat_q <= 3'd0;
+          line_rd_count_q <= 3'd0;
         end else begin
           line_rd_beat_q <= line_rd_beat_q + 1'b1;
+          line_rd_count_q <= line_rd_count_q + 1'b1;
         end
       end
     end

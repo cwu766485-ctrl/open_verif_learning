@@ -226,6 +226,10 @@ async def test_python_stale_upgrade_recovers_after_peer_invalidation(coherent_en
     for core in (0, 1):
         model.observe(core, addr, response_data=reads[core])
     assert model.states[addr & ~0x3F] == ["S", "S"]
+    # With L1 early restart a read response can return before its controller
+    # finishes the refill/meta commit. Let both controllers go idle so the
+    # one-cycle skew below decides the Upgrade race, as intended.
+    await ClockCycles(dut, 16)
 
     req_cursor = len(memory.snoop_data.directory_requests)
     grant_cursor = len(memory.snoop_data.directory_grants)

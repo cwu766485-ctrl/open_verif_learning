@@ -61,6 +61,9 @@ module CoherenceDirectoryFormal(
   logic [TXN_ID_WIDTH-1:0] grant_txn_id;
   logic grant_commit_ready;
   logic snoop_data_to_l2, protocol_error;
+  // Owner-to-requester early continue is exercised at subsystem level.
+  logic owner_data_first_beat;
+  assign owner_data_first_beat = 1'b0;
   logic [3:0] protocol_error_code;
 
   logic past_valid = 1'b0;

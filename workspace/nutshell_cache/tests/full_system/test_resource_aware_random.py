@@ -134,9 +134,17 @@ async def test_seeded_same_and_distinct_l2_set_snoop_refill(full_system_env,
         event["event_type"] == "owner_data_beat" and
         event["address"] & ~0x3F == (owner_addr & ~0x3F)
     ]
-    assert [event["beat"] for event in owner_beats] == list(range(8))
-    assert owner_beats[0]["data"] == owner_value
-    assert owner_beats[-1]["last"]
+    # Owner data may start at the requester's critical word and wrap: check
+    # the set of beats and the owner's word by index, not by arrival order.
+    assert sorted(event["beat"] for event in owner_beats) == list(range(8))
+    owner_word = (owner_addr >> 3) & 7
+    assert next(event["data"] for event in owner_beats
+                if event["beat"] == owner_word) == owner_value
+    # Owner data streams the requester's critical word first and wraps,
+    # so LAST marks the chronologically final beat, not beat index 7.
+    by_time = sorted(owner_beats, key=lambda event: event["cycle"])
+    assert by_time[-1]["last"]
+    assert sum(1 for event in owner_beats if event["last"]) == 1
     assert any(address & ~0x3F == (refill_addr & ~0x3F)
                for _txn_id, address, _cycle
                in env.axi.read_addresses[read_start:])

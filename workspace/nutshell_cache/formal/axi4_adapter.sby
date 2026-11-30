@@ -1,0 +1,29 @@
+# AXI4 master compliance + write-data integrity for LineMemoryAxi4Adapter.
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 20
+cover: mode cover
+cover: depth 24
+
+# Depth 20 spans one complete write (request, 8 data beats, AW, 8 W beats,
+# B) overlapped with reads; deeper runs are SAT-bound by the 64-bit symbolic
+# data used for the end-to-end integrity check.
+[engines]
+bmc: abc bmc3
+cover: smtbmc bitwuzla
+
+[script]
+plugin -i slang
+read_slang -D FORMAL CoherenceProtocol.sv LineMemoryAxi4Adapter.sv axi4_adapter_harness.sv
+prep -top Axi4AdapterFormal
+memory_map
+opt_clean
+
+[files]
+rtl/common/CoherenceProtocol.sv
+rtl/bus/axi/LineMemoryAxi4Adapter.sv
+formal/axi4_adapter_harness.sv

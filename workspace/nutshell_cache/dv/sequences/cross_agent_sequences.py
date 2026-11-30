@@ -154,7 +154,11 @@ async def run_owner_transfer_refill_apb(env, *, seed, trace=None):
                            for beat in range(8)]
     assert [event["beat"] for event in owner_beats] == list(range(8))
     assert [event["data"] for event in owner_beats] == expected_owner_line
-    assert owner_beats[-1]["last"]
+    # Owner data streams the requester's critical word first and wraps,
+    # so LAST marks the chronologically final beat, not beat index 7.
+    by_time = sorted(owner_beats, key=lambda event: event["cycle"])
+    assert by_time[-1]["last"]
+    assert sum(1 for event in owner_beats if event["last"]) == 1
 
     owner_commit = next(event for event in events
                         if event["source"] == "l1" and

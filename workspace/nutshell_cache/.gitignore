@@ -105,25 +105,28 @@ reports/closure/*
 reports/closure/release_runs/*
 !reports/closure/release_runs/*.log.gz
 
-# Auditable, frozen Round 4 coverage evidence package.
-!docs/coverage_closure_v13_round4_20261123/
-!docs/coverage_closure_v13_round4_20261123/**/
-!docs/coverage_closure_v13_round4_20261123/*.md
-!docs/coverage_closure_v13_round4_20261123/*.csv
-!docs/coverage_closure_v13_round4_20261123/*.sh
-!docs/coverage_closure_v13_round4_20261123/source/
-!docs/coverage_closure_v13_round4_20261123/source/**
-!docs/coverage_closure_v13_round4_20261123/raw/
-!docs/coverage_closure_v13_round4_20261123/raw/**
-!docs/coverage_closure_v13_round4_20261123/logs/
-!docs/coverage_closure_v13_round4_20261123/logs/**
+# Bare-metal RISC-V workloads (sources only; build/ stays local).
+!workloads/
+!workloads/build.sh
+!workloads/common/
+!workloads/common/*
+!workloads/kernels/
+!workloads/kernels/*.c
+!tools/*.py
 
-# Frozen Round 6 coverage evidence and raw-profile archives.
-!docs/coverage_closure_v13_round6_20261125/
-!docs/coverage_closure_v13_round6_20261125/**/
-!docs/coverage_closure_v13_round6_20261125/**/*.md
-!docs/coverage_closure_v13_round6_20261125/**/*.csv
-!docs/coverage_closure_v13_round6_20261125/**/*.json
-!docs/coverage_closure_v13_round6_20261125/**/*.txt
-!docs/coverage_closure_v13_round6_20261125/**/*.gz
-!docs/coverage_closure_v13_round6_20261125/**/SHA256SUMS
+# Archived process documents.
+!docs/archive/
+!docs/archive/**/
+!docs/archive/**/*.md
+!docs/archive/**/*.pdf
+!docs/archive/**/*.py
+
+# Small, reviewable litmus / workload / formal summaries.
+!reports/litmus/
+reports/litmus/*
+!reports/litmus/litmus_summary.md
+!reports/litmus/litmus_results.json
+!reports/workloads/
+reports/workloads/*
+!reports/workloads/trace_replay.json
+!reports/workloads/trace_replay.md

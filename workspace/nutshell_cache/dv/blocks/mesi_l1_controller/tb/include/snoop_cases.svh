@@ -85,3 +85,13 @@
         snoop_rsp_has_data || snoop_rsp_txn_id != 6)
       $fatal(1, "S invalidation did not return InvAck");
     snoop_rsp_ready = 1; tick(); @(negedge clock); snoop_rsp_ready = 0;
+
+    // The controller boundary retains a reserved opcode for malformed-input
+    // detection, even though the cluster emits only the two legal encodings.
+    snoop_valid = 1; snoop_line_addr = 32'h2000_3000;
+    snoop_opcode = 2'b11; snoop_txn_id = 8;
+    snoop_tag_hit = 1; snoop_line_state = MESI_S; #1;
+    if (!snoop_ready) $fatal(1, "reserved snoop opcode was not accepted for validation");
+    tick(); @(negedge clock); snoop_valid = 0;
+    if (!protocol_error || monitor_snoop_state != 3'd0)
+      $fatal(1, "reserved snoop opcode did not latch protocol_error");

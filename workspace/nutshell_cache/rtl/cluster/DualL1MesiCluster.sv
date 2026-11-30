@@ -2,7 +2,10 @@
 // request arbiter. The Directory/L2 line engine connects through the exposed
 // request, snoop, grant, and eight-beat data channels.
 module DualL1MesiCluster #(
-  parameter int TXN_ID_WIDTH = coherence_protocol_pkg::TXN_ID_WIDTH
+  parameter int TXN_ID_WIDTH = coherence_protocol_pkg::TXN_ID_WIDTH,
+  // L1 sets per core (4 ways, 64-byte lines). 128 sets = 32 KiB. Smaller
+  // values exist only so formal harnesses can shrink the arrays.
+  parameter int L1_SETS = 128
 ) (
   input logic clock,
   input logic reset,
@@ -85,12 +88,14 @@ module DualL1MesiCluster #(
   output logic [5:0] monitor_cpu_state,
   output logic [5:0] monitor_snoop_state,
   output logic [63:0] monitor_cpu_active_addr,
-  output logic [7:0] monitor_replace_state,
-  output logic [3:0] monitor_l1_mshr_valid,
-  output logic [3:0] monitor_l1_mshr_active,
-  output logic [3:0] monitor_l1_mshr_issued,
-  output logic [127:0] monitor_l1_mshr_addr,
-  output logic [(4*TXN_ID_WIDTH)-1:0] monitor_l1_mshr_txn_id
+  // Word offset of each core's outstanding CPU miss. A blocking L1 has at
+  // most one data grant pending, so the line engine can stream that word
+  // first (critical word first).
+  output logic [2:0] dir_req_critical_word [0:1],
+  // First beat for an owner-data snoop stream (the requester's critical
+  // word); sampled when the snoop is accepted. 0 for L2 victim snoops.
+  input  logic [2:0] snoop_start_beat [0:1],
+  output logic [7:0] monitor_replace_state
 );
   import coherence_protocol_pkg::*;
 
@@ -116,7 +121,10 @@ module DualL1MesiCluster #(
     REPLACE_WAIT_COMMIT,
     REPLACE_INVALIDATE,
     REPLACE_REPLAY,
-    REPLACE_ERROR
+    REPLACE_ERROR,
+    // Unused since the clean-victim invalidation runs alongside SEND_PUT;
+    // kept so the existing state encodings (monitor pins) do not change.
+    REPLACE_EARLY_INV
   } replace_state_t;
 
   for (genvar core = 0; core < 2; core = core + 1) begin : cores
@@ -124,11 +132,7 @@ module DualL1MesiCluster #(
     // Hit-under-miss is intentionally limited to the pre-refill wait window.
     localparam logic [2:0] CPU_SEND_REQ_STATE = 3'd1;
     localparam logic [2:0] CPU_WAIT_GRANT_STATE = 3'd2;
-    localparam logic [2:0] CPU_IDLE_STATE = 3'd0;
     localparam logic [2:0] CPU_REFILL_STATE = 3'd3;
-    localparam logic [2:0] CPU_META_WRITE_STATE = 3'd4;
-    localparam logic [2:0] CPU_RESP_STATE = 3'd5;
-    localparam logic [2:0] CPU_ERROR_STATE = 3'd6;
     logic [31:0] lookup_addr;
     logic ctrl_cpu_req_valid;
     logic ctrl_cpu_req_ready;
@@ -147,109 +151,12 @@ module DualL1MesiCluster #(
     logic [2:0] controller_cpu_state;
     logic [2:0] controller_snoop_state;
     logic [31:0] controller_cpu_active_addr;
-    logic [1:0] l1_mshr_valid_q;
-    logic [1:0] l1_mshr_active_q;
-    logic [1:0] l1_mshr_issued_q;
-    logic [31:0] l1_mshr_addr_q [0:1];
-    logic [1:0] l1_mshr_way_q [0:1];
-    logic l1_mshr_hit_q [0:1];
-    mesi_state_t l1_mshr_state_q [0:1];
-    logic l1_mshr_write_q [0:1];
-    logic [7:0] l1_mshr_wmask_q [0:1];
-    logic [63:0] l1_mshr_wdata_q [0:1];
-    logic [TXN_ID_WIDTH-1:0] l1_mshr_txn_id_q [0:1];
-    logic [1:0] l1_mshr_store_committed_q;
-    logic ctrl_resp_data_valid_q;
-    logic [63:0] ctrl_resp_data_q;
-    logic secondary_resp_data_valid_q;
-    logic [63:0] secondary_resp_data_q;
-    logic [1:0] l1_mshr_occupancy;
-    logic l1_mshr_same_line;
-    logic l1_mshr_needs_coherence;
-    logic l1_mshr_free_found;
-    logic l1_mshr_free_idx;
-    logic l1_mshr_active_found;
-    logic l1_mshr_active_idx;
-    logic mshr_direct_ready;
-    logic mshr_queue_ready;
-    logic mshr_queue_accept;
-    logic core_dir_req_select_secondary;
-    logic secondary_dir_req_valid;
-    logic secondary_dir_req_ready;
-    request_opcode_t secondary_dir_req_opcode;
-    logic [31:0] secondary_dir_req_addr;
-    logic [TXN_ID_WIDTH-1:0] secondary_dir_req_txn_id;
-    logic secondary_grant_valid;
-    logic secondary_grant_ready;
-    logic secondary_grant_data_valid;
-    logic secondary_grant_data_ready;
-    logic secondary_refill_valid;
-    logic [2:0] secondary_refill_beat_idx;
-    logic [63:0] secondary_refill_data;
-    logic secondary_refill_last;
-    logic secondary_grant_commit_valid;
-    logic secondary_grant_commit_ready;
-    logic [TXN_ID_WIDTH-1:0] secondary_grant_commit_txn_id;
-    logic secondary_cpu_meta_write_valid;
-    logic secondary_cpu_meta_write_ready;
-    logic [31:0] secondary_cpu_meta_write_line_addr;
-    mesi_state_t secondary_cpu_meta_write_state;
-    logic [2:0] secondary_cpu_state;
-    logic [31:0] secondary_cpu_active_addr;
-    logic secondary_cpu_req_valid;
-    logic secondary_cpu_req_ready;
-    logic secondary_ctx_grant_ready;
-    logic secondary_ctx_grant_data_ready;
-    logic secondary_ctx_grant_commit_valid;
-    logic secondary_resp_valid;
-    logic secondary_resp_ready;
-    logic [31:0] secondary_resp_addr;
-    logic secondary_resp_write;
-    logic [TXN_ID_WIDTH-1:0] secondary_resp_txn_id;
-    logic ctrl_grant_data_valid;
-    logic ctrl_grant_data_ready;
-    logic ctrl_refill_ready;
-    logic ctrl_refill_valid;
-    logic [2:0] ctrl_refill_beat_idx;
-    logic [63:0] ctrl_refill_data;
-    logic ctrl_refill_last;
-    logic secondary_refill_ready;
-    logic array_refill_valid;
-    logic [31:0] array_refill_line_addr;
-    logic [1:0] array_refill_way;
-    logic [2:0] array_refill_beat_idx;
-    logic [63:0] array_refill_data;
-    logic array_refill_last;
-    logic refill_owner_valid_q;
-    logic refill_owner_secondary_q;
-    logic refill_select_secondary;
-    logic secondary_context_started_q;
-    logic array_cpu_store_valid;
-    logic [31:0] array_cpu_store_addr;
-    logic [1:0] array_cpu_store_way;
-    logic [7:0] array_cpu_store_wmask;
-    logic [63:0] array_cpu_store_wdata;
-    logic ctrl_resp_snapshot_needed;
-    logic secondary_resp_snapshot_needed;
-    logic ctrl_mshr_store_commit_pending;
-    logic secondary_mshr_store_commit_pending;
-    logic ctrl_resp_store_wait;
-    logic secondary_resp_store_wait;
 
     assign monitor_cpu_state[core*3 +: 3] = controller_cpu_state;
     assign monitor_snoop_state[core*3 +: 3] = controller_snoop_state;
     assign monitor_cpu_active_addr[core*32 +: 32] =
       controller_cpu_active_addr;
-    assign monitor_l1_mshr_valid[core*2 +: 2] = l1_mshr_valid_q;
-    // Keep allocation, context ownership, and accepted Directory issue distinct.
-    assign monitor_l1_mshr_active[core*2 +: 2] = l1_mshr_active_q;
-    assign monitor_l1_mshr_issued[core*2 +: 2] = l1_mshr_issued_q;
-    for (genvar entry = 0; entry < 2; entry = entry + 1) begin : gen_mshr_monitor
-      assign monitor_l1_mshr_addr[(core*2+entry)*32 +: 32] =
-        l1_mshr_addr_q[entry];
-      assign monitor_l1_mshr_txn_id[(core*2+entry)*TXN_ID_WIDTH +: TXN_ID_WIDTH] =
-        l1_mshr_txn_id_q[entry];
-    end
+    assign dir_req_critical_word[core] = controller_cpu_active_addr[5:3];
 
     logic ctrl_resp_valid;
     logic ctrl_resp_ready;
@@ -267,7 +174,50 @@ module DualL1MesiCluster #(
     logic [TXN_ID_WIDTH-1:0] hit_next_txn_id;
     logic [TXN_ID_WIDTH-1:0] hit_next_txn_id_safe;
     logic hit_under_miss_ready;
+    // Put-off-critical-path state: early_inv_q marks a clean-victim Put whose
+    // L1 copy is already invalid; replay_pending_q is the CPU request waiting
+    // to (re)enter the controller while that Put is still in flight.
+    logic early_inv_q;
+    logic inv_pending_q;
+    logic replay_pending_q;
+    logic putack_grant;
+    logic replace_commit_offer;
+    // ---- Secondary read miss (miss-under-miss, MSHR phase B) ----------
+    // One extra read miss may be outstanding while the controller waits for
+    // the grant of an earlier *read* miss: different line, different L1 set,
+    // free way in its set (no replacement). Stores, replacements and further
+    // requests wait until it retires; hit-under-miss is disabled meanwhile.
+    localparam int SETW = $clog2(L1_SETS);
+    localparam logic [2:0] SEC_IDLE = 3'd0, SEC_SEND = 3'd1, SEC_WAIT_GRANT = 3'd2,
+                           SEC_REFILL = 3'd3, SEC_META = 3'd4, SEC_COMMIT = 3'd5;
+    logic [2:0] sec_state_q;
+    logic [31:0] sec_addr_q;
+    logic [1:0] sec_way_q;
+    logic [TXN_ID_WIDTH-1:0] sec_txn_q;
+    logic sec_txn_toggle_q;
+    grant_opcode_t sec_grant_opcode_q;
+    logic sec_resp_valid_q;
+    logic [63:0] sec_resp_data_q;
+    logic sec_ready, sec_accept, sec_busy;
+    logic sec_grant_match, sec_req_fire, sec_refill_active;
+    logic sec_meta_offer, sec_commit_offer, sec_protocol_error_q;
+    logic grant_data_valid_ctrl;
+    logic [2:0] snoop_start_beat_q;
+    // O1b early restart: a read miss answers the CPU as soon as its own word
+    // is written by the refill stream; the controller's later response for
+    // the same transaction is then consumed internally.
+    logic early_resp_valid_q;
+    logic early_resp_done_q;
+    logic [31:0] early_resp_addr_q;
+    logic [63:0] early_resp_data_q;
+    logic [TXN_ID_WIDTH-1:0] early_resp_txn_id_q;
+    logic early_capture;
+    logic ctrl_resp_visible;
     logic hit_under_miss_accept;
+    logic refill_valid;
+    logic [2:0] refill_beat_idx;
+    logic [63:0] refill_data;
+    logic refill_last;
     logic snoop_meta_write_valid;
     logic snoop_meta_write_ready;
     logic [31:0] snoop_meta_write_line_addr;
@@ -334,58 +284,61 @@ module DualL1MesiCluster #(
 
     assign ctrl_cpu_req_addr =
       ((replace_state_q == REPLACE_CHECK) ||
-       (replace_state_q == REPLACE_REPLAY)) ? pending_cpu_addr_q :
-                                             cpu_req_addr[core];
+       (replace_state_q == REPLACE_REPLAY) || replay_pending_q) ?
+        pending_cpu_addr_q : cpu_req_addr[core];
     assign ctrl_cpu_req_write =
       ((replace_state_q == REPLACE_CHECK) ||
-       (replace_state_q == REPLACE_REPLAY)) ? pending_cpu_write_q :
-                                             cpu_req_write[core];
-    assign ctrl_resp_snapshot_needed = ctrl_resp_valid &&
-                                       !ctrl_resp_data_valid_q;
-    assign secondary_resp_snapshot_needed = secondary_resp_valid &&
-                                            !secondary_resp_data_valid_q;
-    assign ctrl_mshr_store_commit_pending = ctrl_grant_commit_valid &&
-      ctrl_resp_write && l1_mshr_valid_q[0] &&
-      !l1_mshr_store_committed_q[0];
-    assign secondary_mshr_store_commit_pending =
-      secondary_grant_commit_valid && secondary_resp_write &&
-      l1_mshr_valid_q[1] && !l1_mshr_store_committed_q[1];
-    // The single lookup port services response snapshots first, then a store
-    // permission commit. A secondary commit waits while the older response
-    // still needs its pre-write data captured.
-    assign lookup_addr = ctrl_resp_snapshot_needed ? ctrl_resp_addr :
-      (ctrl_mshr_store_commit_pending ? ctrl_resp_addr :
-      (secondary_resp_snapshot_needed ? secondary_resp_addr :
-      (secondary_mshr_store_commit_pending ? secondary_resp_addr :
-      (ctrl_resp_valid ? ctrl_resp_addr :
-      ((secondary_resp_valid && !l1_mshr_valid_q[0]) ? secondary_resp_addr :
-                                                        ctrl_cpu_req_addr)))));
+       (replace_state_q == REPLACE_REPLAY) || replay_pending_q) ?
+        pending_cpu_write_q : cpu_req_write[core];
+    assign lookup_addr = ctrl_resp_valid ? ctrl_resp_addr : ctrl_cpu_req_addr;
     assign request_needs_replace = !lookup_hit && replace_valid[core];
-    // Keep controller valid driven only by registered replacement state.
-    // A hit or cold miss with a free way skips CHECK but is replayed one cycle
-    // later, shortening the path without forming a ready/valid loop.
-    assign ctrl_cpu_req_valid = (replace_state_q == REPLACE_REPLAY);
-    // While a different miss waits for its Directory grant, permit a resident
-    // read hit to bypass the blocking miss FSM. One response slot preserves
-    // payload under backpressure; writes, misses, snoops and refill cycles
-    // remain on the existing serialized path.
+    // O3 direct issue: a hit or a miss with a free way enters the controller
+    // in the same cycle the cluster accepts it (previously it waited one
+    // cycle in REPLACE_REPLAY). Only a miss that needs a victim still goes
+    // through REPLACE_CHECK -> Put -> REPLAY. No ready/valid loop forms:
+    // snoop_ready does not depend on CPU valid, and the controller's ready
+    // may legally depend on its valid.
+    logic direct_issue;
+    assign direct_issue = (replace_state_q == REPLACE_IDLE) && !replay_pending_q &&
+                          !snoop_active_q && !sec_busy &&
+                          !(snoop_valid[core] && snoop_ready[core]) &&
+                          !request_needs_replace && !hit_under_miss_ready;
+    assign ctrl_cpu_req_valid = (replace_state_q == REPLACE_REPLAY) ||
+                                replay_pending_q ||
+                                (cpu_req_valid[core] && direct_issue);
+    // While a different *read* miss waits for its Directory grant, permit a
+    // resident read hit to bypass the blocking miss FSM. One response slot
+    // preserves payload under backpressure; writes, misses, snoops and refill
+    // cycles remain on the existing serialized path.
+    //
+    // The in-flight request must be a read (GetS) on a different line. A
+    // pending store (GetM/Upgrade) must not be overtaken: for the same line the
+    // bypass would return the pre-store value (CoWR / read-own-write
+    // violation), and for another line it would expose W->R reordering that
+    // the LSU contract does not allow. Found by the two-thread litmus suite.
     assign hit_under_miss_ready =
       ((controller_cpu_state == CPU_SEND_REQ_STATE) ||
        (controller_cpu_state == CPU_WAIT_GRANT_STATE)) &&
-      (l1_mshr_occupancy == 1) && l1_mshr_valid_q[0] &&
-      !l1_mshr_valid_q[1] &&
-      (replace_state_q == REPLACE_IDLE) && !snoop_active_q &&
+      !pending_cpu_write_q &&
+      (cpu_req_addr[core][31:6] != pending_cpu_addr_q[31:6]) &&
+      (replace_state_q == REPLACE_IDLE) && !replay_pending_q && !snoop_active_q &&
+      !sec_busy &&
       !snoop_valid[core] && lookup_hit && !cpu_req_write[core] &&
       (!hit_resp_valid_q || cpu_resp_ready[core]);
+    // Secondary miss admission (see declarations).
+    assign sec_busy = (sec_state_q != SEC_IDLE) || sec_resp_valid_q;
+    assign sec_ready =
+      ((controller_cpu_state == CPU_SEND_REQ_STATE) ||
+       (controller_cpu_state == CPU_WAIT_GRANT_STATE)) &&
+      !pending_cpu_write_q && !sec_busy &&
+      (replace_state_q == REPLACE_IDLE) && !replay_pending_q && !snoop_active_q &&
+      !snoop_valid[core] && !cpu_req_write[core] && !lookup_hit &&
+      !replace_valid[core] &&
+      (cpu_req_addr[core][6 +: SETW] != pending_cpu_addr_q[6 +: SETW]) &&
+      !hit_resp_valid_q && !early_resp_valid_q;
+    assign sec_accept = cpu_req_valid[core] && sec_ready;
     assign hit_under_miss_accept = cpu_req_valid[core] &&
                                    hit_under_miss_ready;
-    // The queued second miss is launched into its own protocol context once
-    // per allocation. It carries the transaction ID reserved at CPU accept.
-    assign secondary_cpu_req_valid = l1_mshr_valid_q[1] &&
-                                     !secondary_context_started_q;
-    // MesiL1MissContext's ready input is an acceptance qualifier; the
-    // cluster has already reserved this MSHR slot before presenting it.
-    assign secondary_cpu_req_ready = 1'b1;
     assign hit_alloc_txn_id = hit_bypass_started_q ? hit_next_txn_id_q :
       ctrl_resp_txn_id + TXN_ID_WIDTH'(1);
     // Keep every bypass ID distinct from the still-active miss ID. This
@@ -396,53 +349,11 @@ module DualL1MesiCluster #(
     assign hit_next_txn_id = hit_alloc_txn_id_safe + TXN_ID_WIDTH'(1);
     assign hit_next_txn_id_safe = (hit_next_txn_id == ctrl_resp_txn_id) ?
       hit_next_txn_id + TXN_ID_WIDTH'(1) : hit_next_txn_id;
-    always_comb begin
-      l1_mshr_occupancy = {1'b0, l1_mshr_valid_q[0]} +
-                          {1'b0, l1_mshr_valid_q[1]};
-      l1_mshr_same_line = 1'b0;
-      l1_mshr_free_found = 1'b0;
-      l1_mshr_free_idx = 1'b0;
-      l1_mshr_active_found = 1'b0;
-      l1_mshr_active_idx = 1'b0;
-      for (int entry = 0; entry < 2; entry = entry + 1) begin
-        if (l1_mshr_valid_q[entry]) begin
-          if (line_align(l1_mshr_addr_q[entry]) ==
-              line_align(cpu_req_addr[core]))
-            l1_mshr_same_line = 1'b1;
-          if (l1_mshr_active_q[entry] && !l1_mshr_active_found) begin
-            l1_mshr_active_found = 1'b1;
-            l1_mshr_active_idx = 1'(entry);
-          end
-        end else if (!l1_mshr_free_found) begin
-          l1_mshr_free_found = 1'b1;
-          l1_mshr_free_idx = 1'(entry);
-        end
-      end
-    end
-
-    // A read miss or Shared-state store needs a coherence transaction. A
-    // resident E/M write remains on the legacy serialized hit path.
-    assign l1_mshr_needs_coherence = !lookup_hit ||
-      (cpu_req_write[core] && (lookup_state == MESI_S));
-    assign mshr_direct_ready = (l1_mshr_occupancy == 0) &&
-      (replace_state_q == REPLACE_IDLE) && !snoop_active_q &&
-      !(snoop_valid[core] && snoop_ready[core]) && ctrl_cpu_req_ready;
-    // Queue allocation only captures the second distinct miss. It does not
-    // touch the L1 array or pause the active controller/replacement FSM.
-    assign mshr_queue_ready = (l1_mshr_occupancy == 1) &&
-      l1_mshr_active_found && (l1_mshr_active_idx == 1'b0) &&
-      l1_mshr_free_found && (l1_mshr_free_idx == 1'b1) &&
-      (secondary_cpu_state == CPU_IDLE_STATE) && !request_needs_replace &&
-      (cpu_req_addr[core][12:6] != l1_mshr_addr_q[0][12:6]) &&
-      ((controller_cpu_state == CPU_SEND_REQ_STATE) ||
-       (controller_cpu_state == CPU_WAIT_GRANT_STATE)) &&
-      (replace_state_q == REPLACE_IDLE) && !snoop_active_q &&
-      !snoop_valid[core] && l1_mshr_needs_coherence &&
-      !l1_mshr_same_line;
-    assign cpu_req_ready[core] = mshr_direct_ready ||
-                                 hit_under_miss_ready ||
-                                 mshr_queue_ready;
-    assign mshr_queue_accept = cpu_req_valid[core] && mshr_queue_ready;
+    assign cpu_req_ready[core] =
+      ((replace_state_q == REPLACE_IDLE) && !replay_pending_q && !snoop_active_q &&
+       !sec_busy &&
+       !(snoop_valid[core] && snoop_ready[core]) && ctrl_cpu_req_ready) ||
+      hit_under_miss_ready || sec_ready;
     // A read hit needs an existing MESI copy. A write hit is silent only in
     // E/M; an S-state store requires a Directory Upgrade and counts as a miss.
     assign cpu_hit_event[core] = !reset && cpu_req_valid[core] &&
@@ -451,132 +362,87 @@ module DualL1MesiCluster #(
        (lookup_state == MESI_M));
     assign cpu_miss_event[core] = !reset && cpu_req_valid[core] &&
       cpu_req_ready[core] && !cpu_hit_event[core];
-    assign ctrl_resp_store_wait = ctrl_resp_write && l1_mshr_valid_q[0] &&
-                                  !l1_mshr_store_committed_q[0];
-    assign secondary_resp_store_wait = secondary_resp_write &&
-      l1_mshr_valid_q[1] && !l1_mshr_store_committed_q[1];
-    assign cpu_resp_valid[core] = hit_resp_valid_q ||
-      (ctrl_resp_valid && ctrl_resp_data_valid_q && !ctrl_resp_store_wait) ||
-      (secondary_resp_valid && !l1_mshr_valid_q[0] &&
-       secondary_resp_data_valid_q && !secondary_resp_store_wait);
+    // Early restart capture: the refill beat that carries the requested word
+    // of a read miss. Stores never take this path (their data merges into the
+    // line after refill), so store commit timing is unchanged.
+    assign early_capture = (controller_cpu_state == CPU_REFILL_STATE) &&
+                           !pending_cpu_write_q && !early_resp_done_q &&
+                           refill_valid && array_refill_ready &&
+                           (refill_beat_idx == ctrl_resp_addr[5:3]);
+    assign ctrl_resp_visible = ctrl_resp_valid && !early_resp_done_q &&
+                               (!ctrl_resp_write || array_store_ready);
+    // Response priority: hit-under-miss bypass, early restart, secondary
+    // miss, then the controller's own response.
+    assign cpu_resp_valid[core] = hit_resp_valid_q || early_resp_valid_q ||
+                                  sec_resp_valid_q || ctrl_resp_visible;
     assign cpu_resp_addr[core] = hit_resp_valid_q ? hit_resp_addr_q :
-      (ctrl_resp_valid ? ctrl_resp_addr : secondary_resp_addr);
-    assign cpu_resp_write[core] = hit_resp_valid_q ? 1'b0 :
-      (ctrl_resp_valid ? ctrl_resp_write : secondary_resp_write);
+                                 early_resp_valid_q ? early_resp_addr_q :
+                                 sec_resp_valid_q ? sec_addr_q :
+                                                    ctrl_resp_addr;
+    assign cpu_resp_write[core] =
+      (hit_resp_valid_q || early_resp_valid_q || sec_resp_valid_q) ?
+        1'b0 : ctrl_resp_write;
     assign cpu_resp_txn_id[core] = hit_resp_valid_q ? hit_resp_txn_id_q :
-      (ctrl_resp_valid ? ctrl_resp_txn_id : secondary_resp_txn_id);
+                                   early_resp_valid_q ? early_resp_txn_id_q :
+                                   sec_resp_valid_q ? sec_txn_q :
+                                                      ctrl_resp_txn_id;
     assign cpu_resp_rdata[core] = hit_resp_valid_q ? hit_resp_data_q :
-      (ctrl_resp_valid ? ctrl_resp_data_q : secondary_resp_data_q);
-    assign ctrl_resp_ready = !hit_resp_valid_q && cpu_resp_ready[core] &&
-      ctrl_resp_valid && ctrl_resp_data_valid_q && !ctrl_resp_store_wait;
-    assign secondary_resp_ready = !hit_resp_valid_q && !ctrl_resp_valid &&
-      !l1_mshr_valid_q[0] && cpu_resp_ready[core] && secondary_resp_valid &&
-      secondary_resp_data_valid_q && !secondary_resp_store_wait;
-
-    assign core_dir_req_select_secondary = !controller_req_valid[core] &&
-                                           secondary_dir_req_valid;
+                                  early_resp_valid_q ? early_resp_data_q :
+                                  sec_resp_valid_q ? sec_resp_data_q :
+                                                     lookup_word;
+    // Once the early response was delivered, retire the controller's response
+    // internally (no CPU handshake) so it returns to idle.
+    assign ctrl_resp_ready = early_resp_done_q ?
+      (ctrl_resp_valid && !early_resp_valid_q) :
+      (!hit_resp_valid_q && !early_resp_valid_q && !sec_resp_valid_q &&
+       cpu_resp_ready[core] &&
+       ctrl_resp_valid && (!ctrl_resp_write || array_store_ready));
 
     assign arb_req_is_replace = (replace_state_q == REPLACE_SEND_PUT);
+    // Request channel priority: replacement Put, controller, secondary miss.
+    logic arb_req_is_sec;
+    assign arb_req_is_sec = !arb_req_is_replace && !controller_req_valid[core] &&
+                            (sec_state_q == SEC_SEND);
     assign arb_req_valid[core] = arb_req_is_replace ? 1'b1 :
-      (controller_req_valid[core] || secondary_dir_req_valid);
+                                 controller_req_valid[core] ? 1'b1 : arb_req_is_sec;
     assign arb_req_opcode[core] = arb_req_is_replace ? replace_opcode_q :
-      (core_dir_req_select_secondary ? secondary_dir_req_opcode :
-                                       controller_req_opcode[core]);
+                                  arb_req_is_sec ? REQ_GETS :
+                                                   controller_req_opcode[core];
     assign arb_req_addr[core] = arb_req_is_replace ? replace_line_addr_q :
-      (core_dir_req_select_secondary ? secondary_dir_req_addr :
-                                       controller_req_addr[core]);
+                                arb_req_is_sec ? line_align(sec_addr_q) :
+                                                 controller_req_addr[core];
     assign arb_req_txn_id[core] = arb_req_is_replace ? replace_txn_q :
-      (core_dir_req_select_secondary ? secondary_dir_req_txn_id :
-                                       controller_req_txn_id[core]);
-    assign controller_req_ready[core] = arb_req_ready[core] &&
-      !arb_req_is_replace && !core_dir_req_select_secondary;
-    assign secondary_dir_req_ready = arb_req_ready[core] &&
-      !arb_req_is_replace && core_dir_req_select_secondary;
+                                  arb_req_is_sec ? sec_txn_q :
+                                                   controller_req_txn_id[core];
+    assign controller_req_ready[core] = arb_req_ready[core] && !arb_req_is_replace;
+    assign sec_req_fire = arb_req_is_sec && arb_req_ready[core];
 
-    assign ctrl_grant_valid = grant_valid[core] && l1_mshr_valid_q[0] &&
-      (grant_txn_id[core] == controller_req_txn_id[core]) &&
-      (replace_state_q != REPLACE_WAIT_ACK);
+    // Route grants by opcode: a PutAck belongs to the replacement FSM, every
+    // other grant to the controller. With the Put off the critical path both
+    // can be outstanding at once, so state-based steering would let a data
+    // grant block the PutAck behind it on the shared channel.
+    assign putack_grant = (grant_opcode[core] == GRANT_PUT_ACK);
+    assign sec_grant_match = !putack_grant && (sec_state_q == SEC_WAIT_GRANT) &&
+                             (grant_txn_id[core] == sec_txn_q);
+    assign ctrl_grant_valid = grant_valid[core] && !putack_grant && !sec_grant_match;
     assign ctrl_grant_opcode = grant_opcode[core];
     assign ctrl_grant_txn_id = grant_txn_id[core];
-    assign secondary_grant_valid = grant_valid[core] && l1_mshr_valid_q[1] &&
-      (grant_txn_id[core] == l1_mshr_txn_id_q[1]) &&
-      (replace_state_q != REPLACE_WAIT_ACK);
     assign ctrl_grant_commit_ready = grant_commit_ready[core] &&
-      (replace_state_q != REPLACE_WAIT_COMMIT) &&
-      (replace_state_q != REPLACE_WAIT_ACK) &&
-      (!ctrl_mshr_store_commit_pending ||
-       (array_cpu_store_valid && array_store_ready));
-    assign secondary_grant_commit_ready = grant_commit_ready[core] &&
-      (replace_state_q != REPLACE_WAIT_COMMIT) &&
-      (replace_state_q != REPLACE_WAIT_ACK) && !ctrl_grant_commit_valid &&
-      (!ctrl_resp_snapshot_needed) &&
-      (!secondary_mshr_store_commit_pending ||
-       (array_cpu_store_valid && array_store_ready));
+                                     !replace_commit_offer;
+    assign sec_commit_offer = (sec_state_q == SEC_COMMIT) &&
+                              !replace_commit_offer && !ctrl_grant_commit_valid;
     assign evict_grant_ready = (grant_txn_id[core] == replace_txn_q) &&
                                (grant_opcode[core] == GRANT_PUT_ACK);
-    assign grant_ready[core] = (replace_state_q == REPLACE_WAIT_ACK) ?
-      evict_grant_ready :
-      (ctrl_grant_valid ? ctrl_grant_ready :
-       (secondary_grant_valid ? secondary_ctx_grant_ready : 1'b0));
+    assign grant_ready[core] = putack_grant ?
+      ((replace_state_q == REPLACE_WAIT_ACK) && evict_grant_ready) :
+      sec_grant_match ? 1'b1 : ctrl_grant_ready;
+    assign replace_commit_offer = (replace_state_q == REPLACE_WAIT_COMMIT) &&
+                                  !inv_pending_q;
     assign grant_commit_valid[core] =
-      (replace_state_q == REPLACE_WAIT_COMMIT) || ctrl_grant_commit_valid ||
-      secondary_grant_commit_valid;
+      replace_commit_offer || ctrl_grant_commit_valid || sec_commit_offer;
     assign grant_commit_txn_id[core] =
-      (replace_state_q == REPLACE_WAIT_COMMIT) ? replace_txn_q :
-      (ctrl_grant_commit_valid ? ctrl_grant_commit_txn_id :
-                                 secondary_grant_commit_txn_id);
-
-    assign ctrl_grant_data_valid = grant_data_valid[core] &&
-      l1_mshr_valid_q[0] &&
-      (grant_data_txn_id[core] == controller_req_txn_id[core]);
-    assign secondary_grant_data_valid = grant_data_valid[core] &&
-      l1_mshr_valid_q[1] &&
-      (grant_data_txn_id[core] == l1_mshr_txn_id_q[1]);
-    assign refill_select_secondary = refill_owner_valid_q ?
-      refill_owner_secondary_q :
-      (secondary_refill_valid && !ctrl_refill_valid);
-    assign grant_data_ready[core] = secondary_grant_data_valid ?
-      secondary_ctx_grant_data_ready :
-      (ctrl_grant_data_valid ? ctrl_grant_data_ready : 1'b0);
-    assign ctrl_refill_ready = array_refill_ready && !refill_select_secondary;
-    assign secondary_refill_ready = array_refill_ready &&
-                                    refill_select_secondary;
-    assign array_refill_valid = refill_select_secondary ?
-      secondary_refill_valid : ctrl_refill_valid;
-    assign array_refill_line_addr = refill_select_secondary ?
-      l1_mshr_addr_q[1] : ctrl_resp_addr;
-    assign array_refill_way = refill_select_secondary ? l1_mshr_way_q[1] :
-                                                        allocation_way_q;
-    assign array_refill_beat_idx = refill_select_secondary ?
-      secondary_refill_beat_idx : ctrl_refill_beat_idx;
-    assign array_refill_data = refill_select_secondary ? secondary_refill_data :
-                                                         ctrl_refill_data;
-    assign array_refill_last = refill_select_secondary ? secondary_refill_last :
-                                                         ctrl_refill_last;
-
-    // A miss-store changes the resident data when its M permission is
-    // committed, not when the ordered CPU response eventually retires. This
-    // prevents a later remote Snoop from forwarding stale data while the
-    // requester is holding an older response under backpressure.
-    assign array_cpu_store_valid = ctrl_mshr_store_commit_pending ||
-      (secondary_mshr_store_commit_pending && !ctrl_resp_snapshot_needed) ||
-      (cpu_resp_valid[core] && cpu_resp_write[core] &&
-       cpu_resp_ready[core] && !hit_resp_valid_q &&
-       !l1_mshr_valid_q[0] && !l1_mshr_valid_q[1]);
-    assign array_cpu_store_addr = ctrl_mshr_store_commit_pending ?
-      ctrl_resp_addr :
-      (secondary_mshr_store_commit_pending ? secondary_resp_addr :
-      (ctrl_resp_valid ? ctrl_resp_addr :
-      (hit_resp_valid_q ? hit_resp_addr_q : secondary_resp_addr)));
-    assign array_cpu_store_way = lookup_way;
-    assign array_cpu_store_wmask = ctrl_mshr_store_commit_pending ?
-      store_wmask_q :
-      (secondary_mshr_store_commit_pending ? l1_mshr_wmask_q[1] :
-                                             store_wmask_q);
-    assign array_cpu_store_wdata = ctrl_mshr_store_commit_pending ?
-      store_wdata_q :
-      (secondary_mshr_store_commit_pending ? l1_mshr_wdata_q[1] :
-                                             store_wdata_q);
+      replace_commit_offer ? replace_txn_q :
+      ctrl_grant_commit_valid ? ctrl_grant_commit_txn_id : sec_txn_q;
 
     // Replacement owns the L1 array only while it reads/streams the victim or
     // commits its invalidation. During the protocol wait states it has no array
@@ -603,22 +469,25 @@ module DualL1MesiCluster #(
     assign snoop_ready[core] = ctrl_snoop_ready &&
                                replacement_snoop_available;
 
+    logic replace_owns_meta;
+    // The clean-victim invalidation (inv_pending_q) runs in parallel with
+    // sending the Put; the dirty-victim invalidation still follows PutAck.
+    assign replace_owns_meta = (replace_state_q == REPLACE_INVALIDATE) ||
+                               inv_pending_q;
+    assign sec_meta_offer = (sec_state_q == SEC_META) && !replace_owns_meta &&
+                            !ctrl_cpu_meta_write_valid;
     assign array_cpu_meta_write_valid =
-      (replace_state_q == REPLACE_INVALIDATE) ? 1'b1 :
-      (ctrl_cpu_meta_write_valid || secondary_cpu_meta_write_valid);
+      replace_owns_meta ? 1'b1 : (ctrl_cpu_meta_write_valid || sec_meta_offer);
     assign array_cpu_meta_write_line_addr =
-      (replace_state_q == REPLACE_INVALIDATE) ? replace_line_addr_q :
-      (ctrl_cpu_meta_write_valid ? ctrl_cpu_meta_write_line_addr :
-                                   secondary_cpu_meta_write_line_addr);
+      replace_owns_meta ? replace_line_addr_q :
+      ctrl_cpu_meta_write_valid ? ctrl_cpu_meta_write_line_addr :
+                                  line_align(sec_addr_q);
     assign array_cpu_meta_write_state =
-      (replace_state_q == REPLACE_INVALIDATE) ? MESI_I :
-      (ctrl_cpu_meta_write_valid ? ctrl_cpu_meta_write_state :
-                                   secondary_cpu_meta_write_state);
+      replace_owns_meta ? MESI_I :
+      ctrl_cpu_meta_write_valid ? ctrl_cpu_meta_write_state :
+                                  grant_to_mesi(sec_grant_opcode_q);
     assign ctrl_cpu_meta_write_ready = array_cpu_meta_write_ready &&
-      (replace_state_q != REPLACE_INVALIDATE);
-    assign secondary_cpu_meta_write_ready = array_cpu_meta_write_ready &&
-      (replace_state_q != REPLACE_INVALIDATE) &&
-      !ctrl_cpu_meta_write_valid;
+                                       !replace_owns_meta;
     assign metadata_commit_is_snoop[core] =
       snoop_meta_write_valid && snoop_meta_write_ready;
     assign metadata_commit_valid[core] = metadata_commit_is_snoop[core] ||
@@ -671,26 +540,13 @@ module DualL1MesiCluster #(
         replace_line_addr_q <= '0;
         pending_cpu_addr_q <= '0;
         pending_cpu_write_q <= 1'b0;
-        l1_mshr_valid_q <= '0;
-        l1_mshr_active_q <= '0;
-        l1_mshr_issued_q <= '0;
-        l1_mshr_store_committed_q <= '0;
-        secondary_context_started_q <= 1'b0;
-        refill_owner_valid_q <= 1'b0;
-        refill_owner_secondary_q <= 1'b0;
-        for (int entry = 0; entry < 2; entry = entry + 1) begin
-          l1_mshr_addr_q[entry] <= '0;
-          l1_mshr_way_q[entry] <= '0;
-          l1_mshr_hit_q[entry] <= 1'b0;
-          l1_mshr_state_q[entry] <= MESI_I;
-          l1_mshr_write_q[entry] <= 1'b0;
-          l1_mshr_wmask_q[entry] <= '0;
-          l1_mshr_wdata_q[entry] <= '0;
-          l1_mshr_txn_id_q[entry] <= '0;
-        end
         replace_txn_q <= '0;
         replace_txn_counter_q <= '0;
         replace_protocol_error_q <= 1'b0;
+        early_inv_q <= 1'b0;
+        inv_pending_q <= 1'b0;
+        snoop_start_beat_q <= '0;
+        replay_pending_q <= 1'b0;
         array_rd_active_q <= 1'b0;
         array_rd_owner_evict_q <= 1'b0;
         snoop_active_q <= 1'b0;
@@ -698,94 +554,33 @@ module DualL1MesiCluster #(
         hit_resp_addr_q <= '0;
         hit_resp_data_q <= '0;
         hit_resp_txn_id_q <= '0;
-        ctrl_resp_data_valid_q <= 1'b0;
-        ctrl_resp_data_q <= '0;
-        secondary_resp_data_valid_q <= 1'b0;
-        secondary_resp_data_q <= '0;
         hit_bypass_started_q <= 1'b0;
         hit_next_txn_id_q <= '0;
+        early_resp_valid_q <= 1'b0;
+        early_resp_done_q <= 1'b0;
+        early_resp_addr_q <= '0;
+        early_resp_data_q <= '0;
+        early_resp_txn_id_q <= '0;
       end else begin
-        // Accept a second, different-line coherence miss into the inactive
-        // entry without disturbing the first miss's controller/replacement
-        // registers. The entry remains valid until its own CPU response.
-        if (mshr_queue_accept) begin
-          l1_mshr_valid_q[l1_mshr_free_idx] <= 1'b1;
-          l1_mshr_active_q[l1_mshr_free_idx] <= 1'b1;
-          l1_mshr_issued_q[l1_mshr_free_idx] <= 1'b0;
-          l1_mshr_store_committed_q[l1_mshr_free_idx] <= 1'b0;
-          l1_mshr_addr_q[l1_mshr_free_idx] <= cpu_req_addr[core];
-          l1_mshr_way_q[l1_mshr_free_idx] <= replace_way_int;
-          l1_mshr_hit_q[l1_mshr_free_idx] <= lookup_hit;
-          l1_mshr_state_q[l1_mshr_free_idx] <= lookup_state;
-          l1_mshr_write_q[l1_mshr_free_idx] <= cpu_req_write[core];
-          l1_mshr_wmask_q[l1_mshr_free_idx] <= cpu_req_wmask[core];
-          l1_mshr_wdata_q[l1_mshr_free_idx] <= cpu_req_wdata[core];
-          l1_mshr_txn_id_q[l1_mshr_free_idx] <=
-            controller_req_txn_id[core] + TXN_ID_WIDTH'(1);
+        if (replay_pending_q && ctrl_cpu_req_valid && ctrl_cpu_req_ready)
+          replay_pending_q <= 1'b0;
+        if (snoop_valid[core] && snoop_ready[core])
+          snoop_start_beat_q <= snoop_start_beat[core];
+        if (inv_pending_q && array_cpu_meta_write_valid &&
+            array_cpu_meta_write_ready)
+          inv_pending_q <= 1'b0;
+        if (early_capture) begin
+          early_resp_valid_q <= 1'b1;
+          early_resp_done_q <= 1'b1;
+          early_resp_addr_q <= ctrl_resp_addr;
+          early_resp_data_q <= refill_data;
+          early_resp_txn_id_q <= ctrl_resp_txn_id;
+        end else if (early_resp_valid_q && !hit_resp_valid_q &&
+                     cpu_resp_ready[core]) begin
+          early_resp_valid_q <= 1'b0;
         end
-
-        // Retire only the MSHR associated with the controller response. A
-        // resident hit or hit-under-miss bypass has no MSHR to release.
-        if (ctrl_resp_valid && ctrl_resp_ready && l1_mshr_active_found) begin
-          l1_mshr_valid_q[l1_mshr_active_idx] <= 1'b0;
-          l1_mshr_active_q[l1_mshr_active_idx] <= 1'b0;
-          l1_mshr_issued_q[l1_mshr_active_idx] <= 1'b0;
-          l1_mshr_store_committed_q[l1_mshr_active_idx] <= 1'b0;
-        end
-
-        if (secondary_resp_valid && secondary_resp_ready) begin
-          l1_mshr_valid_q[1] <= 1'b0;
-          l1_mshr_active_q[1] <= 1'b0;
-          l1_mshr_issued_q[1] <= 1'b0;
-          l1_mshr_store_committed_q[1] <= 1'b0;
-          secondary_context_started_q <= 1'b0;
-        end
-
-        // Snapshot each context's pre-operation word before the response can
-        // be exposed. The snapshot survives later Snoop/Replacement activity
-        // and therefore remains stable through CPU response backpressure.
-        if (ctrl_resp_valid && !ctrl_resp_data_valid_q) begin
-          ctrl_resp_data_q <= lookup_word;
-          ctrl_resp_data_valid_q <= 1'b1;
-        end else if (ctrl_resp_valid && ctrl_resp_ready) begin
-          ctrl_resp_data_valid_q <= 1'b0;
-        end
-        if (secondary_resp_valid && !secondary_resp_data_valid_q) begin
-          secondary_resp_data_q <= lookup_word;
-          secondary_resp_data_valid_q <= 1'b1;
-        end else if (secondary_resp_valid && secondary_resp_ready) begin
-          secondary_resp_data_valid_q <= 1'b0;
-        end
-
-        if (ctrl_mshr_store_commit_pending && array_cpu_store_valid &&
-            array_store_ready)
-          l1_mshr_store_committed_q[0] <= 1'b1;
-        if (secondary_mshr_store_commit_pending && array_cpu_store_valid &&
-            array_store_ready)
-          l1_mshr_store_committed_q[1] <= 1'b1;
-
-        if (secondary_cpu_req_valid && secondary_cpu_req_ready)
-          secondary_context_started_q <= 1'b1;
-
-        if (!refill_owner_valid_q && array_refill_valid && array_refill_ready &&
-            (array_refill_beat_idx == 3'd0)) begin
-          refill_owner_valid_q <= !array_refill_last;
-          refill_owner_secondary_q <= refill_select_secondary;
-        end else if (refill_owner_valid_q && array_refill_valid &&
-                     array_refill_ready && array_refill_last) begin
-          refill_owner_valid_q <= 1'b0;
-        end
-
-        // The internal transaction ID is assigned by the legacy MESI
-        // controller when the Directory request is actually accepted.
-        if (controller_req_valid[core] && controller_req_ready[core] &&
-            l1_mshr_valid_q[0]) begin
-          l1_mshr_txn_id_q[l1_mshr_active_idx] <=
-            controller_req_txn_id[core];
-          l1_mshr_issued_q[0] <= 1'b1;
-        end
-        if (secondary_dir_req_valid && secondary_dir_req_ready)
-          l1_mshr_issued_q[1] <= 1'b1;
+        if (early_resp_done_q && ctrl_resp_valid && ctrl_resp_ready)
+          early_resp_done_q <= 1'b0;
 
         if (hit_under_miss_accept) begin
           hit_resp_valid_q <= 1'b1;
@@ -800,37 +595,57 @@ module DualL1MesiCluster #(
           hit_resp_valid_q <= 1'b0;
         end
 
+        // Neither a hit-under-miss bypass nor a secondary miss touches the
+        // controller's pending-request registers.
         if (cpu_req_valid[core] && cpu_req_ready[core] &&
-            !hit_under_miss_accept && !mshr_queue_accept) begin
+            !hit_under_miss_accept && !sec_accept) begin
           hit_bypass_started_q <= 1'b0;
           pending_cpu_addr_q <= cpu_req_addr[core];
           pending_cpu_write_q <= cpu_req_write[core];
           store_wmask_q <= cpu_req_wmask[core];
           store_wdata_q <= cpu_req_wdata[core];
-          if (l1_mshr_needs_coherence) begin
-            l1_mshr_valid_q[l1_mshr_free_idx] <= 1'b1;
-            l1_mshr_active_q[l1_mshr_free_idx] <= 1'b1;
-            l1_mshr_issued_q[l1_mshr_free_idx] <= 1'b0;
-            l1_mshr_store_committed_q[l1_mshr_free_idx] <= 1'b0;
-            l1_mshr_addr_q[l1_mshr_free_idx] <= cpu_req_addr[core];
-            l1_mshr_way_q[l1_mshr_free_idx] <= replace_way_int;
-            l1_mshr_hit_q[l1_mshr_free_idx] <= lookup_hit;
-            l1_mshr_state_q[l1_mshr_free_idx] <= lookup_state;
-            l1_mshr_write_q[l1_mshr_free_idx] <= cpu_req_write[core];
-            l1_mshr_wmask_q[l1_mshr_free_idx] <= cpu_req_wmask[core];
-            l1_mshr_wdata_q[l1_mshr_free_idx] <= cpu_req_wdata[core];
-            l1_mshr_txn_id_q[l1_mshr_free_idx] <= '0;
-          end
           if (request_needs_replace) begin
-            replace_state_q <= REPLACE_CHECK;
-          end else begin
-            // A hit or a cold miss with a free way skips REPLACE_CHECK. Capture
-            // the allocation way now; the registered REPLAY state submits the
-            // request to the controller on the next cycle.
+            // Victim selection is known combinationally in the accepting
+            // cycle, so the former REPLACE_CHECK cycle is folded in here.
             allocation_way_q <= replace_way_int;
-            replace_state_q <= REPLACE_REPLAY;
+            replace_line_addr_q <= replace_line_addr_int;
+            replace_txn_q <= {1'b1, replace_txn_counter_q[TXN_ID_WIDTH-2:0]};
+            replace_txn_counter_q <= replace_txn_counter_q + 1'b1;
+            case (replace_state_int)
+              MESI_S, MESI_E: begin
+                // Clean victim: invalidate locally while the Put is sent.
+                replace_opcode_q <= (replace_state_int == MESI_S) ? REQ_PUTS : REQ_PUTE;
+                early_inv_q <= 1'b1;
+                inv_pending_q <= 1'b1;
+                replace_state_q <= REPLACE_SEND_PUT;
+              end
+              MESI_M: begin
+                replace_opcode_q <= REQ_PUTM;
+                replace_state_q <= REPLACE_SEND_PUT;
+              end
+              default: begin
+                replace_protocol_error_q <= 1'b1;
+                replace_state_q <= REPLACE_ERROR;
+              end
+            endcase
+          end else begin
+            // A hit or a cold miss with a free way skips REPLACE_CHECK and was
+            // issued to the controller in this same cycle (direct_issue).
+            // Capture the allocation way for a later refill.
+            //
+            // On a hit, allocate the hit way, not the replacement pointer. An
+            // S-state store becomes an Upgrade; if a racing Snoop invalidates
+            // the line before the Grant, the Directory answers with DataM and
+            // the L1 refills. The hit way is then the only way guaranteed to
+            // be free: the replacement pointer may name another live line in
+            // a full set, which made refill_ready stay low forever (deadlock
+            // found by the S-shape litmus test).
+            allocation_way_q <= lookup_hit ? lookup_way : replace_way_int;
+            // The controller accepted the request this same cycle (direct
+            // issue), so the replacement FSM stays idle.
+            replace_state_q <= REPLACE_IDLE;
           end
-        end else if (!hit_under_miss_accept && !mshr_queue_accept) begin
+        end else if (!hit_under_miss_accept) begin
           if (snoop_valid[core] && snoop_ready[core])
             snoop_active_q <= 1'b1;
           if (snoop_rsp_valid[core] && snoop_rsp_ready[core])
@@ -846,15 +661,16 @@ module DualL1MesiCluster #(
           case (replace_state_q)
           REPLACE_CHECK: begin
             allocation_way_q <= replace_way_int;
-            if (l1_mshr_valid_q[0] && l1_mshr_active_q[0])
-              l1_mshr_way_q[0] <= replace_way_int;
             if (request_needs_replace) begin
               replace_line_addr_q <= replace_line_addr_int;
-              replace_txn_q <= replace_txn_counter_q;
+              // Replacement Puts use the upper half of the txn space; the
+              // controller uses the lower half. They can be in the Directory
+              // at the same time, which matches commits by (src, txn).
+              replace_txn_q <= {1'b1, replace_txn_counter_q[TXN_ID_WIDTH-2:0]};
               replace_txn_counter_q <= replace_txn_counter_q + 1'b1;
               case (replace_state_int)
-                MESI_S: begin replace_opcode_q <= REQ_PUTS; replace_state_q <= REPLACE_SEND_PUT; end
-                MESI_E: begin replace_opcode_q <= REQ_PUTE; replace_state_q <= REPLACE_SEND_PUT; end
+                MESI_S: begin replace_opcode_q <= REQ_PUTS; replace_state_q <= REPLACE_EARLY_INV; end
+                MESI_E: begin replace_opcode_q <= REQ_PUTE; replace_state_q <= REPLACE_EARLY_INV; end
                 MESI_M: begin replace_opcode_q <= REQ_PUTM; replace_state_q <= REPLACE_SEND_PUT; end
                 default: begin
                   replace_protocol_error_q <= 1'b1;
@@ -871,6 +687,10 @@ module DualL1MesiCluster #(
                 replace_state_q <= REPLACE_WAIT_XFER;
               else
                 replace_state_q <= REPLACE_WAIT_ACK;
+              // The victim way is already free: release the CPU request now
+              // instead of after PutAck + commit + invalidate.
+              if (early_inv_q)
+                replay_pending_q <= 1'b1;
             end
           end
           REPLACE_WAIT_XFER: begin
@@ -889,18 +709,20 @@ module DualL1MesiCluster #(
               replace_state_q <= REPLACE_WAIT_ACK;
           end
           REPLACE_WAIT_ACK: begin
-            if (grant_valid[core] && grant_ready[core]) begin
-              if (grant_opcode[core] == GRANT_PUT_ACK)
-                replace_state_q <= REPLACE_WAIT_COMMIT;
-              else begin
-                replace_protocol_error_q <= 1'b1;
-                replace_state_q <= REPLACE_ERROR;
-              end
-            end
+            if (grant_valid[core] && grant_ready[core] && putack_grant)
+              replace_state_q <= REPLACE_WAIT_COMMIT;
           end
           REPLACE_WAIT_COMMIT: begin
-            if (grant_commit_valid[core] && grant_commit_ready[core])
-              replace_state_q <= REPLACE_INVALIDATE;
+            if (grant_commit_valid[core] && grant_commit_ready[core]) begin
+              if (early_inv_q) begin
+                // The commit is held until the local invalidation is done
+                // (see grant_commit_valid), so the Put is fully retired here.
+                early_inv_q <= 1'b0;
+                replace_state_q <= REPLACE_IDLE;
+              end else begin
+                replace_state_q <= REPLACE_INVALIDATE;
+              end
+            end
           end
           REPLACE_INVALIDATE: begin
             if (array_cpu_meta_write_valid && array_cpu_meta_write_ready)
@@ -913,7 +735,62 @@ module DualL1MesiCluster #(
           default: begin end
           endcase
         end
+      end
+    end
 
+    logic ctrl_grant_data_ready;
+    assign sec_refill_active = (sec_state_q == SEC_REFILL) &&
+                               (grant_data_txn_id[core] == sec_txn_q);
+    assign grant_data_valid_ctrl = grant_data_valid[core] && !sec_refill_active;
+    assign grant_data_ready[core] = sec_refill_active ? array_refill_ready :
+                                                        ctrl_grant_data_ready;
+
+    always_ff @(posedge clock) begin : secondary_miss
+      if (reset) begin
+        sec_state_q <= SEC_IDLE;
+        sec_addr_q <= '0;
+        sec_way_q <= '0;
+        sec_txn_q <= '0;
+        sec_txn_toggle_q <= 1'b0;
+        sec_grant_opcode_q <= GRANT_DATA_S;
+        sec_resp_valid_q <= 1'b0;
+        sec_resp_data_q <= '0;
+        sec_protocol_error_q <= 1'b0;
+      end else begin
+        if (sec_resp_valid_q && !hit_resp_valid_q && !early_resp_valid_q &&
+            cpu_resp_ready[core])
+          sec_resp_valid_q <= 1'b0;
+        case (sec_state_q)
+          SEC_IDLE: if (sec_accept) begin
+            sec_addr_q <= cpu_req_addr[core];
+            sec_way_q <= replace_way_int;
+            sec_txn_q <= {2'b01, {(TXN_ID_WIDTH-3){1'b0}}, sec_txn_toggle_q};
+            sec_txn_toggle_q <= !sec_txn_toggle_q;
+            sec_state_q <= SEC_SEND;
+          end
+          SEC_SEND: if (sec_req_fire) sec_state_q <= SEC_WAIT_GRANT;
+          SEC_WAIT_GRANT: if (grant_valid[core] && sec_grant_match) begin
+            sec_grant_opcode_q <= grant_opcode[core];
+            if (grant_contains_data(grant_opcode[core]))
+              sec_state_q <= SEC_REFILL;
+            else
+              sec_protocol_error_q <= 1'b1;
+          end
+          SEC_REFILL: if (grant_data_valid[core] && sec_refill_active &&
+                          array_refill_ready) begin
+            // Early restart for the secondary miss: answer on its own word.
+            if (grant_data_beat_idx[core] == sec_addr_q[5:3]) begin
+              sec_resp_valid_q <= 1'b1;
+              sec_resp_data_q <= grant_data[core];
+            end
+            if (grant_data_last[core]) sec_state_q <= SEC_META;
+          end
+          SEC_META: if (sec_meta_offer && array_cpu_meta_write_ready)
+            sec_state_q <= SEC_COMMIT;
+          SEC_COMMIT: if (sec_commit_offer && grant_commit_ready[core])
+            sec_state_q <= SEC_IDLE;
+          default: sec_state_q <= SEC_IDLE;
+        endcase
       end
     end
 
@@ -933,20 +810,20 @@ module DualL1MesiCluster #(
       .dir_req_txn_id(controller_req_txn_id[core]),
       .grant_valid(ctrl_grant_valid), .grant_ready(ctrl_grant_ready),
       .grant_opcode(ctrl_grant_opcode), .grant_txn_id(ctrl_grant_txn_id),
-      .grant_data_valid(ctrl_grant_data_valid),
+      .grant_data_valid(grant_data_valid_ctrl),
       .grant_data_ready(ctrl_grant_data_ready),
       .grant_data_txn_id(grant_data_txn_id[core]),
       .grant_data_beat_idx(grant_data_beat_idx[core]),
       .grant_data(grant_data[core]), .grant_data_last(grant_data_last[core]),
-      .refill_valid(ctrl_refill_valid), .refill_ready(ctrl_refill_ready),
-      .refill_txn_id(), .refill_beat_idx(ctrl_refill_beat_idx),
-      .refill_data(ctrl_refill_data), .refill_last(ctrl_refill_last),
+      .refill_valid(refill_valid), .refill_ready(array_refill_ready),
+      .refill_txn_id(), .refill_beat_idx(refill_beat_idx),
+      .refill_data(refill_data), .refill_last(refill_last),
       .grant_commit_valid(ctrl_grant_commit_valid),
       .grant_commit_ready(ctrl_grant_commit_ready),
       .grant_commit_txn_id(ctrl_grant_commit_txn_id),
       .snoop_valid(ctrl_snoop_valid), .snoop_ready(ctrl_snoop_ready),
       .snoop_line_addr(snoop_line_addr[core]),
-      .snoop_opcode(snoop_opcode[core]), .snoop_txn_id(snoop_txn_id[core]),
+      .snoop_opcode({1'b0, snoop_opcode[core]}), .snoop_txn_id(snoop_txn_id[core]),
       .snoop_tag_hit(snoop_lookup_hit), .snoop_line_state(snoop_lookup_state),
       .snoop_rsp_valid(snoop_rsp_valid[core]),
       .snoop_rsp_ready(snoop_rsp_ready[core]),
@@ -980,60 +857,9 @@ module DualL1MesiCluster #(
       .monitor_cpu_active_addr(controller_cpu_active_addr)
     );
 
-    // Second in-flight miss. It has an independent Directory/Grant/Refill/
-    // metadata lifecycle, while the primary controller retains the shared
-    // per-core Snoop engine. Grant and data channels are selected by txn ID.
-    MesiL1MissContext #(
-      .TXN_ID_WIDTH(TXN_ID_WIDTH),
-      .EXTERNAL_TXN_ID(1'b1)
-    ) secondary_miss_context (
-      .clock, .reset,
-      .cpu_req_valid(secondary_cpu_req_valid),
-      .cpu_req_ready(secondary_cpu_req_ready),
-      .cpu_req_addr(l1_mshr_addr_q[1]),
-      .cpu_req_write(l1_mshr_write_q[1]),
-      .cpu_req_hit(l1_mshr_hit_q[1]),
-      .cpu_req_line_state(l1_mshr_state_q[1]),
-      .cpu_req_txn_id(l1_mshr_txn_id_q[1]),
-      .cpu_resp_valid(secondary_resp_valid),
-      .cpu_resp_ready(secondary_resp_ready),
-      .cpu_resp_addr(secondary_resp_addr),
-      .cpu_resp_write(secondary_resp_write),
-      .cpu_resp_txn_id(secondary_resp_txn_id),
-      .dir_req_valid(secondary_dir_req_valid),
-      .dir_req_ready(secondary_dir_req_ready),
-      .dir_req_opcode(secondary_dir_req_opcode),
-      .dir_req_line_addr(secondary_dir_req_addr),
-      .dir_req_txn_id(secondary_dir_req_txn_id),
-      .grant_valid(secondary_grant_valid),
-      .grant_ready(secondary_ctx_grant_ready),
-      .grant_opcode(grant_opcode[core]),
-      .grant_txn_id(grant_txn_id[core]),
-      .grant_data_valid(secondary_grant_data_valid),
-      .grant_data_ready(secondary_ctx_grant_data_ready),
-      .grant_data_txn_id(grant_data_txn_id[core]),
-      .grant_data_beat_idx(grant_data_beat_idx[core]),
-      .grant_data(grant_data[core]),
-      .grant_data_last(grant_data_last[core]),
-      .refill_valid(secondary_refill_valid),
-      .refill_ready(secondary_refill_ready),
-      .refill_txn_id(),
-      .refill_beat_idx(secondary_refill_beat_idx),
-      .refill_data(secondary_refill_data),
-      .refill_last(secondary_refill_last),
-      .grant_commit_valid(secondary_grant_commit_valid),
-      .grant_commit_ready(secondary_grant_commit_ready),
-      .grant_commit_txn_id(secondary_grant_commit_txn_id),
-      .cpu_meta_write_valid(secondary_cpu_meta_write_valid),
-      .cpu_meta_write_ready(secondary_cpu_meta_write_ready),
-      .cpu_meta_write_line_addr(secondary_cpu_meta_write_line_addr),
-      .cpu_meta_write_state(secondary_cpu_meta_write_state),
-      .protocol_error(),
-      .monitor_cpu_state(secondary_cpu_state),
-      .monitor_cpu_active_addr(secondary_cpu_active_addr)
-    );
-
-    MesiL1Array #(.SETS(128), .WAYS(4), .TAG_WIDTH(19)) l1_array (
+    MesiL1Array #(
+      .SETS(L1_SETS), .WAYS(4), .TAG_WIDTH(26 - $clog2(L1_SETS))
+    ) l1_array (
       .clock(clock), .reset(reset),
       .cpu_lookup_addr(lookup_addr), .cpu_lookup_hit(lookup_hit),
       .cpu_lookup_way(lookup_way), .cpu_lookup_state(lookup_state),
@@ -1053,19 +879,26 @@ module DualL1MesiCluster #(
       .snoop_meta_write_ready(snoop_meta_write_ready),
       .snoop_meta_write_line_addr(snoop_meta_write_line_addr),
       .snoop_meta_write_state(snoop_meta_write_state),
-      .refill_valid(array_refill_valid), .refill_ready(array_refill_ready),
-      .refill_line_addr(array_refill_line_addr),
-      .refill_way(array_refill_way),
-      .refill_beat_idx(array_refill_beat_idx),
-      .refill_data(array_refill_data), .refill_last(array_refill_last),
-      .cpu_store_valid(array_cpu_store_valid),
-      .cpu_store_ready(array_store_ready),
-      .cpu_store_addr(array_cpu_store_addr),
-      .cpu_store_way(array_cpu_store_way),
-      .cpu_store_wmask(array_cpu_store_wmask),
-      .cpu_store_wdata(array_cpu_store_wdata),
+      // The secondary miss drives the refill port while its data streams
+      // (one grant stream per core at a time, so never concurrently).
+      .refill_valid(sec_refill_active ? grant_data_valid[core] : refill_valid),
+      .refill_ready(array_refill_ready),
+      .refill_line_addr(sec_refill_active ? line_align(sec_addr_q) : ctrl_resp_addr),
+      .refill_way(sec_refill_active ? sec_way_q : allocation_way_q),
+      .refill_beat_idx(sec_refill_active ? grant_data_beat_idx[core] : refill_beat_idx),
+      .refill_data(sec_refill_active ? grant_data[core] : refill_data),
+      .refill_last(sec_refill_active ? grant_data_last[core] : refill_last),
+      // Commit store data only on the controller's own response handshake.
+      // cpu_resp_valid also carries the hit-under-miss bypass response, so
+      // using it here would write a pending store while the bypass response
+      // is consumed, before the store owns the line in E/M.
+      .cpu_store_valid(ctrl_resp_ready && ctrl_resp_write),
+      .cpu_store_ready(array_store_ready), .cpu_store_addr(ctrl_resp_addr),
+      .cpu_store_way(lookup_way), .cpu_store_wmask(store_wmask_q),
+      .cpu_store_wdata(store_wdata_q),
       .line_rd_valid(array_line_rd_valid),
       .line_rd_ready(array_line_rd_ready), .line_rd_addr(array_line_rd_addr),
+      .line_rd_start_beat(array_rd_select_evict ? 3'd0 : snoop_start_beat_q),
       .line_rd_hit(array_line_rd_hit_int),
       .line_rd_miss_ok(!array_rd_select_evict),
       .line_data_valid(array_line_data_valid_int),
@@ -1088,7 +921,7 @@ module DualL1MesiCluster #(
       // accepted handshake. Do not mirror that event combinationally here:
       // it feeds the subsystem fatal gate while Snoop ready depends on the
       // lookup address, creating a ready/address loop across the Directory.
-      ctrl_protocol_error | replace_protocol_error_q;
+      ctrl_protocol_error | replace_protocol_error_q | sec_protocol_error_q;
   end
 
   CoherenceRequestArbiter #(.TXN_ID_WIDTH(TXN_ID_WIDTH)) request_arbiter (

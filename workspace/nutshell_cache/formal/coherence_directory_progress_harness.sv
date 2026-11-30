@@ -88,7 +88,7 @@ module CoherenceDirectoryProgressFormal;
     .grant_txn_id(grant_txn_id),
     .grant_commit_valid(grant_commit_valid),
     .grant_commit_ready(grant_commit_ready),
-    .grant_commit_txn_id(4'd3), .snoop_data_to_l2(snoop_data_to_l2),
+    .grant_commit_txn_id(4'd3), .snoop_data_to_l2(snoop_data_to_l2), .owner_data_first_beat(1'b0),
     .protocol_error(protocol_error),
     .protocol_error_code(protocol_error_code)
   );

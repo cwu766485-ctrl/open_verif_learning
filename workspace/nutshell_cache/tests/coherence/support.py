@@ -94,6 +94,21 @@ async def _model_access(cpu, model, snoop_data, core, addr, *, write=False,
         model.observe(core, addr, response_data=result)
     return result
 
+async def _wait_l1_quiescent(dut, max_cycles=128):
+    """Wait until both L1 CPU and snoop FSMs are idle.
+
+    With early restart, critical-word-first and the owner-to-requester overlap
+    a CPU response can precede the end of the owner's data stream and the
+    L1 metadata commits. Checkers that inspect completed transfers or commits
+    must wait for this point instead of the response handshake.
+    """
+    for _ in range(max_cycles):
+        if (int(dut.monitor_cpu_state.value) == 0 and
+                int(dut.monitor_l1_snoop_state.value) == 0):
+            return
+        await ClockCycles(dut, 1)
+    raise TimeoutError("L1 controllers did not become quiescent")
+
 def _p95(samples):
     if not samples:
         return None

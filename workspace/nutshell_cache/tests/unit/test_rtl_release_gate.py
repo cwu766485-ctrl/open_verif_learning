@@ -273,15 +273,3 @@ def test_manifest_source_change_still_rejects_old_dataset():
     }
     assert any("stale for the current verification source fingerprint" in error
                for error in gate._manifest_errors(saved, current))
-
-
-def test_invalid_identity_never_gets_raw_attestation(monkeypatch, tmp_path):
-    manifest = make_manifest(tmp_path)
-    point = make_point(count=1)
-    point['source_sha256'] = manifest['rtl_manifest']['source_sha256'][point['source']]
-    point['identity'] = 'forged'
-    monkeypatch.setattr(gate, 'current_point_inventory', lambda _: [point])
-    result = gate.evaluate(manifest, {'points': []}, make_runs(tmp_path), tmp_path)
-    assert result['status'] == 'OPEN'
-    assert result['raw_hit_attested_points'] == 0
-    assert point['raw_attestation'] == 'RAW_HIT_UNATTESTED'

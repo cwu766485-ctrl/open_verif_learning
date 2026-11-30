@@ -9,8 +9,6 @@ module CoherentCacheSubsystem_tb;
 
 `include "include/coherence_invariants.svh"
 
-`include "include/freeze_protocol_observer.svh"
-
 `include "include/memory_model.svh"
 
 `include "include/reference_data_model.svh"
@@ -19,11 +17,9 @@ module CoherentCacheSubsystem_tb;
 
 `include "include/cpu_drivers.svh"
 
-`include "include/r6_directed_tasks.svh"
-
 `include "include/transaction_checkers.svh"
 
-`include "include/scenario_sequence.svh"
+`include "include/coverage_gap_tasks.svh"
 
-`include "include/r6_fsm_monitor.svh"
+`include "include/scenario_sequence.svh"
 endmodule

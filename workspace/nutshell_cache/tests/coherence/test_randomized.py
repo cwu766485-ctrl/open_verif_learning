@@ -288,6 +288,9 @@ async def test_python_seeded_randomized_coherence(coherent_env, seed):
                         f"victim_snoops={memory.snoop_data.victim_snoops[victim_snoop_cursor:]}, "
                         f"requests={memory.snoop_data.directory_requests[put_cursor:]}"
                     )
+                # The read can complete before the owner finishes streaming
+                # its line into L2 (owner-to-requester overlap).
+                await _wait_l1_quiescent(dut)
                 owner_data = [item for item in memory.snoop_data.transfers[snoop_cursor:]
                               if item["line"] == line and item["core"] == 0]
                 if owner_data:

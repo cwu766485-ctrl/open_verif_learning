@@ -1,166 +1,102 @@
-# L1 Two-Entry MSHR — v1.3 Design and Implementation Contract
+# L1 Two-Entry MSHR — v2 Architecture Proposal
 
-**Status (2026-11-19):** the design described here has progressed beyond the
-original queued-entry proposal. The current working-tree snapshot implements
-two per-L1 miss contexts, same-core Directory issue, transaction-ID grant/refill
-routing, shared Snoop control, L1 refill/metadata arbitration, and ordered
-same-core miss responses. The focused acceptance suite and full-system pytest
-results are recorded in
-[`docs/dv/v1.3_nonblocking_l1_validation.md`](dv/v1.3_nonblocking_l1_validation.md).
+**Status:** design proposal only. No product RTL changes are part of the v1.1
+Hit-under-Miss closure work.
 
-This file preserves the earlier two-entry tracker proposal for design history;
-its single-issued-miss/queued-second-miss descriptions below are superseded by
-the implementation status and Phase 2 contract. `coherence_verify` did not
-finish its Benchmark v4 stage in the latest run, so this is not a release or
-PPA sign-off.
+## 1. Goal and boundary
 
-The sections below the original proposal are historical design notes. For the
-current interface contract, measured two-context behavior, test commands, and
-remaining gaps, use the 2026-11-19 implementation refresh in the linked DV
-report and [`l1_miss_under_miss_v1_3_phase2_contract.md`](l1_miss_under_miss_v1_3_phase2_contract.md).
+Add two miss-status entries per L1 so a core can retain two independent cache
+misses while the existing MESI directory, four Directory contexts, four refill
+MSHRs, and AXI interface continue to arbitrate downstream work. This enables
+Miss-under-Miss. It does not promise four simultaneous CPU misses or remove
+shared Directory/L2 serialization.
 
-## Goal and scope
+The two-entry L1 MSHR is a CPU-request tracker. The four existing refill MSHRs
+are memory-line burst trackers. They are separate resources and must be
+correlated explicitly.
 
-> The proposal text in this section was written before the v1.3 implementation.
-> Its statements that there is one issued miss per L1, that the second entry
-> waits in a queue, or that same-core Directory issue is not concurrent are
-> obsolete. Keep them as design history only. The current contract is in
-> `cache_v1.3_nonblocking_l1_spec.md` and the Phase 2 contract.
+## 2. Candidate interface contract
 
-Each of the two L1s may retain two different-line CPU misses concurrently, so
-the subsystem can accept and track four independent CPU miss requests before
-the first response completes. Each L1 still has one MESI controller. Its first
-miss owns that controller; the second miss occupies a queued MSHR and is
-dispatched after the first request retires. Consequently the design supports
-two accepted outstanding misses per core, but at most one controller-issued
-miss per core at a time. The existing four Directory contexts, four refill
-MSHRs, shared L2 data port and AXI adapter are unchanged. A four-entry L1
-occupancy does not imply four active Directory contexts, refills or AXI reads.
+- CPU request acceptance requires an available MSHR for a miss, or an existing
+  line hit path that can accept the request without violating same-set access
+  rules.
+- Each entry retains line address, original byte/word offset, operation,
+  write data/mask, request tag, replay state, and downstream Directory/refill
+  context ID.
+- Identical-line misses merge only when operation ordering and byte masks can
+  be preserved; otherwise the second request is queued behind the first.
+- Two different misses may progress concurrently when they do not conflict on
+  L1 array ports, replacement way, coherence ownership, Directory same-set
+  interlock, or shared L2 write path.
+- A hit to a resident, unrelated line can respond while an MSHR is pending,
+  preserving the already-verified Hit-under-Miss behavior.
+- Response ordering must follow a frozen LSU contract. Until the interface has
+  request IDs or an explicit in-order completion rule, arbitrary CPU response
+  reordering is prohibited.
 
-This is the smallest interface-compatible step toward a non-blocking L1. It
-does not implement two simultaneous same-core Directory transactions.
+## 3. Required ordering and conflict rules
 
-## CPU request and response contract
+1. **Same line:** serialize or merge requests; never issue duplicate coherence
+   ownership transitions for one line.
+2. **Same L1 set:** serialize tag/data writes that contend for the same array
+   port or replacement metadata. A refill cannot silently evict a line whose
+   snoop/update is still active.
+3. **Store to pending line:** retain the store and apply its mask after refill
+   data is installed, before the dependent CPU response.
+4. **Snoop to pending/resident line:** invalidate, downgrade, or forward data
+   according to MESI; mark/replay a colliding MSHR and ensure no stale refill
+   resurrects a line after a later invalidation.
+5. **Replacement:** reserve the victim and way before issuing Put; do not
+   overwrite metadata until PutAck and any competing Snoop are resolved.
+6. **Reset/error:** cancel all live entries and downstream context mappings;
+   discard stale responses by epoch or by guaranteed non-reused transaction
+   IDs until cancellation drains.
+7. **Response association:** map each completion to its original request tag;
+   if the LSU remains in-order, retire in acceptance order even when refills
+   return out of order.
 
-- The CPU request interface has `valid/ready`, address, operation, byte mask
-  and write data, but no request ID input. We therefore do not add a Request
-  ID in this change.
-- CPU responses retain the existing address, operation, data and internally
-  allocated transaction ID outputs. The transaction ID is generated by the
-  controller when a queued request is dispatched; it is not an upstream tag.
-- Misses from one core are dispatched and completed in acceptance order. A
-  second miss cannot pass an earlier miss from that core.
-- The existing Hit-under-Miss behavior remains: an eligible resident read hit
-  can complete while that core's miss is pending, and may therefore be
-  observed before the older miss response. The interface does not promise
-  global in-order completion across hits and misses. The two cores are
-  independent and may complete in either order.
-- An upstream LSU that needs arbitrary response reordering must provide a
-  request tag in a future interface revision. No such capability is inferred
-  from the cache-generated transaction ID.
+## 4. State and resource sketch
 
-## MSHR allocation and lifecycle
+Each MSHR entry uses explicit valid/state fields rather than a monolithic shared
+controller state:
 
-Each core has two entries. An entry records the byte address, read/write,
-write data, byte mask, valid state, active/queued role, and the downstream
-transaction ID once its Directory request is accepted.
+`FREE → LOOKUP/ALLOC → DIR_WAIT → REFILL_WAIT → INSTALL → RESPONSE_WAIT → FREE`
 
-1. The first accepted request that needs coherence service allocates an active
-   entry and follows the existing replacement/replay/controller path.
-2. A second different-line request needing coherence service may allocate the
-   other entry while the first controller is sending or awaiting its grant,
-   provided the replacement engine and snoop/array resources are idle.
-   This enqueue does not issue a second Directory request.
-3. The active entry retires only when its CPU response handshakes. The
-   controller also waits for the existing grant-commit handshake before
-   returning idle.
-4. The queued entry then becomes active and performs a fresh array lookup and
-   replacement check before controller dispatch.
-5. Reset clears both entries. A controller protocol-fatal error remains
-   fail-stop as in the existing design; reset is required to recover it.
+Side flags record store merge, replay-needed, snoop-seen, victim reserved, and
+error. A separate small allocator provides same-line merge lookup, free-entry
+selection, and oldest-completable ordering. Downstream Directory/AXI IDs are
+stored per entry and may be returned out of order; CPU responses obey the
+frozen LSU ordering contract.
 
-The ready signal deasserts for a third independent miss while both entries are
-valid. The requester must hold valid and payload until accepted. The current
-resident-read Hit-under-Miss bypass is enabled only while exactly one miss
-context is live. When both MSHRs are occupied, even a resident read hit is
-backpressured. Extending the bypass to two live misses needs separate proof of
-lookup/refill array-port arbitration, response-slot behavior, and transaction-ID
-uniqueness; it is not claimed by this implementation.
+## 5. Verification required before RTL implementation
 
-## Conflict and resource rules
+- Two distinct misses, reversed R response order, correct line and CPU response
+  association.
+- Same-line read/read merge, read/write serialization, and byte-mask store
+  merge behavior.
+- Same-set conflict against a resident hit and a selected replacement victim.
+- SnoopRead/SnoopInvalidate during each MSHR phase, including post-refill replay
+  and stale-refill suppression.
+- MSHR full backpressure, entry reuse, Directory backpressure, AXI backpressure,
+  and starvation/fairness bounds.
+- Reset at every lifecycle phase and late response after reset.
+- Error on any refill beat and correct cancellation/error response per request.
+- Independent request-tag scoreboard, MESI/directory invariants, assertions for
+  one-owner-per-line and no duplicate context allocation, and formal safety of
+  allocation/retire/reset invariants.
+- Benchmark paired against the blocking baseline with identical seeds,
+  memory-latency configurations, and workload streams. Report miss latency,
+  operations/cycle, overlap occupancy, and per-core fairness.
 
-- **Same line:** do not merge requests in v1.3. A request matching either
-  valid MSHR line is backpressured. After the earlier request retires, the
-  held request is looked up again and proceeds as a hit, upgrade or miss.
-- **Store:** a different-line store can occupy the queued entry with its full
-  data and byte mask. A same-line store is serialized and looked up again
-  after the earlier request. No store is applied before refill/ownership is
-  ready.
-- **L1 array:** only the active controller owns the replacement/refill path.
-  Queue allocation captures payload only and does not access array write
-  ports. Queued dispatch waits for controller idle, no replacement operation,
-  and no active/accepted snoop, then performs a fresh lookup. This preserves
-  the existing single-port arbitration rules.
-- **Replacement:** a second miss is not accepted while replacement owns the
-  array or is waiting for Put/PutAck/transfer. The queued miss independently
-  chooses its victim after dispatch. Existing PutS/PutE/PutM and owner-data
-  snoop progress rules are retained.
-- **Snoop:** queued requests are not yet Directory sharers and hold no L1
-  array way. A queued request re-looks up state when dispatched, after any
-  intervening snoop. The active transaction follows existing MESI snoop and
-  stale-upgrade handling. Same-victim replacement/snoop serialization is
-  unchanged.
-- **Reset:** accepted entries are canceled with the existing whole-subsystem
-  reset contract. No response is promised for canceled requests. Late-response
-  behavior after reset is constrained by the existing downstream reset and
-  transaction-ID contract and remains a verification point.
-- **Shared L2/Directory/AXI:** no capacity or arbitration parameters change.
-  Different cores may use separate downstream contexts concurrently. Within
-  one core, only the active entry can consume a Directory context/refill/AXI
-  request. All resource peaks must be reported separately.
-- **Backpressure:** entry allocation is a CPU request handshake. A queued
-  entry holds its payload stable until dispatch. Directory, refill, AXI,
-  response and snoop backpressure continue to use their existing handshakes.
+## 6. Open decisions before coding
 
-## Verification contract
+- Does the LSU expose request IDs, or must the cache return responses in
+  acceptance order?
+- Are same-line misses merged, or serialized in v2.0?
+- Which L1 array ports support concurrent lookup, refill write, and snoop?
+- Is the replacement victim reserved at miss acceptance or only after lookup?
+- How does a downstream Directory retry map back to a retained L1 entry?
+- What is the architectural CPU error response for refill failures?
 
-The required concurrency test sends two distinct cold misses to each core,
-with distinct cache lines/sets and delayed memory. Before releasing any CPU
-response, it must observe four valid L1 MSHR entries. It separately samples:
-
-- L1 MSHR valid/active occupancy (maximum accepted/active requests);
-- Directory context occupancy;
-- refill MSHR occupancy;
-- AXI read/write outstanding counts.
-
-The test checks all returned addresses/data and same-core miss order. A
-different-core AXI response may return out of order and must route by AXI ID.
-Additional directed tests cover full backpressure, same-line serialization,
-response association, snoop/replacement collision, reset cancellation, and
-PutM/owner-data progress. The existing blocking baseline benchmark remains
-immutable; v1.3 results are written as a separate run and must describe the
-actual resource level measured.
-
-## Explicit non-goals
-
-- Two simultaneous same-core misses issued into Directory.
-- Four simultaneous Directory contexts/refill streams/AXI reads.
-- Same-line MSHR merge or arbitrary same-core response reordering.
-- L2 banking, extra array ports, Directory context-count changes, or PPA.
-
-## RTL preparation checkpoint
-
-`MesiL1Controller`'s existing single-miss transaction FSM has been extracted
-into `rtl/l1/MesiL1MissContext.sv`. The controller still instantiates exactly
-one context and retains its existing external ports and request/response
-behavior. The optional external transaction-ID input on the context is
-disabled by the compatibility wrapper. This is a structural preparation for
-future context replication; it does not add Miss-under-Miss, a second
-controller-issued request, or additional L1 array bandwidth. The context must
-not be replicated until response routing, refill/metadata arbitration,
-replacement and snoop conflicts have a matching RTL design and directed
-system-level evidence.
-
-The next P2 step is to evaluate true per-core Miss-under-Miss only after the
-two-entry tracker passes the directed lifecycle suite and benchmark evidence
-shows the per-core issue serialization is the limiting factor.
+These decisions are interface/spec work. Do not infer them from the current
+Hit-under-Miss bypass test or from the existence of downstream MSHRs.

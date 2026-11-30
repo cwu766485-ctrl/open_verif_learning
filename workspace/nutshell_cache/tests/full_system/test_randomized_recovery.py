@@ -90,6 +90,11 @@ async def test_seeded_reset_during_randomized_stall(full_system_env, seed):
         assert not env.mmio.requests
     else:
         response_stall = 80 if phase == "cpu_response" else 0
+        if phase == "ar_stall":
+            # Do not rely on the periodic AR stall lining up with the AR cycle;
+            # after the v1.2 latency optimizations it no longer did for
+            # ar_stall_period=2 seeds.
+            env.axi.force_ar_stall(4 + seed % 4)
         pending = asyncio.create_task(
             env.cpu.access(0, address, response_stall_cycles=response_stall)
         )

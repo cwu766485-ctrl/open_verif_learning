@@ -3,7 +3,11 @@
 // victims are reclaimed only after their inclusive L1 copies are invalidated.
 module CoherentCacheSubsystem #(
   parameter int TXN_ID_WIDTH = coherence_protocol_pkg::TXN_ID_WIDTH,
-  parameter int NUM_MSHRS = 4
+  parameter int NUM_MSHRS = 4,
+  // Cache geometry. Defaults are the product configuration (32 KiB 4-way L1,
+  // 256 KiB 8-way L2); smaller values exist only for formal harnesses.
+  parameter int L1_SETS = 128,
+  parameter int L2_SETS = 512
 ) (
   input logic clock,
   input logic reset,
@@ -192,15 +196,7 @@ module CoherentCacheSubsystem #(
   output logic [5:0] monitor_cpu_state,
   output logic [5:0] monitor_l1_snoop_state,
   output logic [63:0] monitor_cpu_active_addr,
-  output logic [7:0] monitor_l1_replace_state,
-  // Per-core, two-entry L1 miss tracking. This is separate from Directory,
-  // refill, and AXI occupancy because each L1 still issues coherence misses
-  // through its existing single transaction controller.
-  output logic [3:0] monitor_l1_mshr_valid,
-  output logic [3:0] monitor_l1_mshr_active,
-  output logic [3:0] monitor_l1_mshr_issued,
-  output logic [127:0] monitor_l1_mshr_addr,
-  output logic [(4*TXN_ID_WIDTH)-1:0] monitor_l1_mshr_txn_id
+  output logic [7:0] monitor_l1_replace_state
 );
   import coherence_protocol_pkg::*;
 
@@ -334,6 +330,16 @@ module CoherentCacheSubsystem #(
   logic l2_line_wr_last;
   logic l2_line_rd_valid, l2_line_rd_ready, l2_line_rd_hit;
   logic [31:0] l2_line_rd_addr;
+  logic [2:0] l2_line_rd_start_beat;
+  logic [2:0] cluster_critical_word [0:1];
+  // Owner writeback critical word first: a Directory snoop always targets the
+  // owner, and the requester is the other core, whose outstanding miss word
+  // is stable. L2 victim snoops keep beat order (the engine checks it).
+  logic [2:0] snoop_start_beat_core [0:1];
+  always_comb begin
+    snoop_start_beat_core[0] = victim_snoop_active ? 3'd0 : cluster_critical_word[1];
+    snoop_start_beat_core[1] = victim_snoop_active ? 3'd0 : cluster_critical_word[0];
+  end
   logic l2_line_data_valid, l2_line_data_ready;
   logic [2:0] l2_line_data_beat_idx;
   logic [63:0] l2_line_data;
@@ -372,6 +378,26 @@ module CoherentCacheSubsystem #(
   logic [31:0] victim_addr_q;
   logic grant_dst_q;
   logic [31:0] grant_addr_q;
+  // Owner-to-requester overlap: track which beats of the current owner-data
+  // snoop stream have reached L2, so a grant stream for the same line reads
+  // each beat only after it was written.
+  logic dir_owner_beat_fire;
+  logic owner_data_first_beat;
+  logic owner_stream_active_q;
+  logic [31:0] owner_stream_line_q;
+  logic [7:0] owner_beats_q;
+  // Per-core grant streamers: data grants stream from per-core L2 read
+  // ports instead of the shared line engine (which keeps refills, victims
+  // and PutM), so the two cores' grant streams overlap.
+  logic gnt_rd_valid [0:1], gnt_rd_ready [0:1], gnt_rd_hit [0:1];
+  logic [31:0] gnt_rd_addr [0:1];
+  logic [2:0] gnt_rd_start_beat [0:1];
+  logic gnt_data_valid [0:1], gnt_data_ready [0:1], gnt_data_last [0:1];
+  logic [2:0] gnt_data_beat_idx [0:1];
+  logic [63:0] gnt_data [0:1];
+  logic [31:0] gnt_addr_q [0:1];
+  logic [TXN_ID_WIDTH-1:0] gnt_txn_q [0:1];
+  logic gnt_beat_ok [0:1];
   logic [TXN_ID_WIDTH-1:0] grant_txn_q;
   logic [1:0] perf_inflight_q;
 
@@ -392,6 +418,7 @@ module CoherentCacheSubsystem #(
   logic mem_fill_writer_active_q;
   logic [MSHR_ID_WIDTH-1:0] mem_fill_writer_sel_q;
   logic [2:0] mem_fill_writer_beat_q;
+  logic mem_fill_beat_valid;
   logic mshr_set_conflict, snoop_set_conflict, dir_snoop_issue_enable;
 
   for (genvar perf_core = 0; perf_core < 2; perf_core = perf_core + 1) begin : perf_events
@@ -472,30 +499,24 @@ module CoherentCacheSubsystem #(
   assign dir_write_ready = l2_dir_write_ready &&
                            (engine_state_q != ENGINE_VICTIM_CLEAR_DIR);
 
-  // The L2 metadata lookup is shared. While the line engine is busy, a
-  // backpressured transfer offer does not consume the lookup, so the port can
-  // serve another Directory request. Reserve it for the transfer whenever
-  // the engine is idle; that keeps the refill hit/victim decision paired with
-  // the transfer address without a combinational dependency on ready.
-  assign l2_lookup_addr = (dir_xfer_start_valid &&
-                           (engine_state_q == ENGINE_IDLE)) ? dir_xfer_addr :
+  // The active Directory transaction owns the metadata lookup port while a
+  // line transfer starts. A queued request from the other L1 must not redirect
+  // the lookup used to decide whether this refill hits or needs a victim.
+  assign l2_lookup_addr = dir_xfer_start_valid ? dir_xfer_addr :
                           dir_grant_valid ? dir_grant_addr :
                           cluster_dir_req_valid ? cluster_dir_req_addr :
-                          dir_xfer_start_valid ? dir_xfer_addr :
                           engine_addr_q;
-  // Do not accept a request while a grant owns the lookup or while an idle
-  // engine may accept a pending transfer. When the engine is busy, requests
-  // can fill remaining Directory contexts behind a held transfer offer.
-  assign dir_lookup_available = !reset && !dir_grant_valid &&
-                                !(dir_xfer_start_valid &&
-                                  (engine_state_q == ENGINE_IDLE));
+  // The L2 metadata lookup is shared. Do not allocate a new Directory
+  // context while a transfer-start or grant lookup owns that port, or the
+  // newly accepted request can capture another line's owner/sharer state.
+  assign dir_lookup_available = !reset && !dir_xfer_start_valid &&
+                                !dir_grant_valid;
   assign dir_req_ready = dir_bank_req_ready && dir_lookup_available;
   assign l2_alloc_addr = dir_xfer_start_valid ? dir_xfer_addr : engine_addr_q;
   assign monitor_dir_lookup_conflict_valid = !reset && cluster_dir_req_valid &&
     dir_bank_req_ready && (dir_xfer_start_valid || dir_grant_valid);
   assign monitor_dir_lookup_conflict_incoming_addr = cluster_dir_req_addr;
-  assign monitor_dir_lookup_conflict_active_addr = dir_xfer_start_valid ?
-    dir_xfer_addr : dir_grant_addr;
+  assign monitor_dir_lookup_conflict_active_addr = l2_lookup_addr;
   assign monitor_dir_lookup_conflict_is_transfer = dir_xfer_start_valid;
   assign monitor_dir_transfer_grant_conflict_valid = !reset &&
     dir_xfer_start_valid && dir_xfer_start_ready && dir_grant_valid &&
@@ -555,7 +576,7 @@ module CoherentCacheSubsystem #(
     if (!reset && victim_snoop_active)
       assert (!dir_snoop_inflight_q)
         else $error("L2 victim snoop took ownership while a Directory snoop was outstanding");
-    if (!reset && mem_fill_writer_active_q) begin
+    if (!reset && mem_fill_writer_active_q && mem_fill_beat_valid) begin
       assert (l2_line_wr_valid &&
               (l2_line_wr_addr == mem_mshr_addr_q[mem_fill_writer_sel_q]) &&
               (l2_line_wr_beat_idx == mem_fill_writer_beat_q))
@@ -571,21 +592,15 @@ module CoherentCacheSubsystem #(
       assert (l2_lookup_addr == cluster_dir_req_addr)
         else $error("Directory accepted a request with a mismatched L2 lookup");
     end
-    if (!reset && dir_xfer_start_valid && dir_xfer_start_ready) begin
-      assert (l2_lookup_addr == dir_xfer_addr)
-        else $error("Directory transfer started with a mismatched L2 lookup");
-    end
-    if (!reset && dir_xfer_start_valid && dir_xfer_start_ready &&
-        dir_grant_valid && dir_grant_has_data) begin
-      assert (!dir_grant_ready)
-        else $error("data grant accepted while a refill owned the shared engine");
-      assert (!grant_valid_core[dir_grant_dst])
-        else $error("data grant leaked to an L1 while refill owned the engine");
+    if (!reset && dir_grant_valid && dir_grant_ready) begin
+      assert (grant_valid_core[dir_grant_dst] && grant_ready_core[dir_grant_dst])
+        else $error("Directory grant handshake without the matching L1 grant handshake");
     end
     if (!reset && dir_grant_valid && dir_grant_ready && dir_grant_has_data) begin
-      assert (l2_line_rd_valid &&
-              (l2_line_rd_addr == line_align(dir_grant_addr)))
-        else $error("accepted data grant did not prefetch its L2 line");
+      assert (gnt_rd_valid[dir_grant_dst] && gnt_rd_ready[dir_grant_dst] &&
+              gnt_rd_hit[dir_grant_dst] &&
+              (gnt_rd_addr[dir_grant_dst] == line_align(dir_grant_addr)))
+        else $error("accepted data grant did not start its L2 line read");
     end
     if (!reset && mem_fill_writer_active_q && dir_snoop_valid &&
         dir_snoop_ready) begin
@@ -701,23 +716,22 @@ module CoherentCacheSubsystem #(
     grant_opcode_core[1] = dir_grant_opcode;
     grant_txn_id_core[0] = dir_grant_txn_id;
     grant_txn_id_core[1] = dir_grant_txn_id;
+    // Same admission condition as dir_grant_ready (route_grant_ready): a
+    // data grant needs only the destination core's grant read port. Using a
+    // different condition here lost grants (Directory saw a handshake the
+    // L1 never saw) when per-core grant streaming was introduced.
     if (dir_grant_dst)
       grant_valid_core[1] = dir_grant_valid &&
-                            (!dir_grant_has_data ||
-                             ((engine_state_q == ENGINE_IDLE) &&
-                              !dir_xfer_start_valid));
+                            (!dir_grant_has_data || gnt_rd_ready[1]);
     else
       grant_valid_core[0] = dir_grant_valid &&
-                            (!dir_grant_has_data ||
-                             ((engine_state_q == ENGINE_IDLE) &&
-                              !dir_xfer_start_valid));
+                            (!dir_grant_has_data || gnt_rd_ready[0]);
   end
 
   always_comb begin : route_grant_ready
+    // A data grant only needs the destination core's grant read port.
     dir_grant_ready = grant_ready_core[dir_grant_dst] &&
-                      (!dir_grant_has_data ||
-                       ((engine_state_q == ENGINE_IDLE) &&
-                        !dir_xfer_start_valid));
+                      (!dir_grant_has_data || gnt_rd_ready[dir_grant_dst]);
   end
 
   always_comb begin : route_grant_commit
@@ -736,45 +750,74 @@ module CoherentCacheSubsystem #(
   end
 
   always_comb begin : route_grant_data
-    grant_data_valid_core[0] = 1'b0;
-    grant_data_valid_core[1] = 1'b0;
-    grant_data_txn_id_core[0] = grant_txn_q;
-    grant_data_txn_id_core[1] = grant_txn_q;
-    grant_data_beat_idx_core[0] = l2_line_data_beat_idx;
-    grant_data_beat_idx_core[1] = l2_line_data_beat_idx;
-    grant_data_core[0] = l2_line_data;
-    grant_data_core[1] = l2_line_data;
-    grant_data_last_core[0] = l2_line_data_last;
-    grant_data_last_core[1] = l2_line_data_last;
-    if (engine_state_q == ENGINE_GRANT_STREAM) begin
-      grant_data_valid_core[grant_dst_q] = l2_line_data_valid;
+    for (int c = 0; c < 2; c++) begin
+      grant_data_valid_core[c] = gnt_data_valid[c] && gnt_beat_ok[c];
+      grant_data_txn_id_core[c] = gnt_txn_q[c];
+      grant_data_beat_idx_core[c] = gnt_data_beat_idx[c];
+      grant_data_core[c] = gnt_data[c];
+      grant_data_last_core[c] = gnt_data_last[c];
+      gnt_data_ready[c] = cluster_grant_data_ready_core[c] && gnt_beat_ok[c];
+    end
+  end
+
+  // The L2 write arbiter gives the Directory owner-data stream the port only
+  // when no PutM, victim snoop or memory fill owns it (see L2LineWriteArbiter).
+  assign dir_owner_beat_fire = dir_snoop_data_to_l2 &&
+    (engine_state_q != ENGINE_PUTM_STREAM) && !victim_snoop_data_to_l2 &&
+    !mem_fill_writer_active_q && snoop_data_valid_core[dir_snoop_target] &&
+    l2_line_wr_ready;
+  // First beat of the owner stream (any index: it starts at the requester's
+  // critical word).
+  assign owner_data_first_beat = dir_owner_beat_fire && !owner_stream_active_q;
+  // Each grant stream reads a beat only after the owner wrote it (when the
+  // granted line is the active owner-data stream).
+  for (genvar c = 0; c < 2; c++) begin : g_gnt_stream
+    assign gnt_beat_ok[c] = !(owner_stream_active_q &&
+                              (gnt_addr_q[c][31:6] == owner_stream_line_q[31:6])) ||
+                            owner_beats_q[gnt_data_beat_idx[c]];
+    assign gnt_rd_valid[c] = dir_grant_valid && dir_grant_ready &&
+                             dir_grant_has_data && (dir_grant_dst == 1'(c));
+    assign gnt_rd_addr[c] = line_align(dir_grant_addr);
+    assign gnt_rd_start_beat[c] = cluster_critical_word[c];
+    always_ff @(posedge clock) begin
+      if (reset) begin
+        gnt_addr_q[c] <= '0;
+        gnt_txn_q[c] <= '0;
+      end else if (gnt_rd_valid[c] && gnt_rd_ready[c]) begin
+        gnt_addr_q[c] <= line_align(dir_grant_addr);
+        gnt_txn_q[c] <= dir_grant_txn_id;
+      end
+    end
+  end
+
+  always_ff @(posedge clock) begin : owner_stream_tracker
+    if (reset) begin
+      owner_stream_active_q <= 1'b0;
+      owner_stream_line_q <= '0;
+      owner_beats_q <= '0;
+    end else if (dir_owner_beat_fire) begin
+      owner_stream_line_q <= line_align(dir_snoop_addr);
+      owner_beats_q <= (owner_data_first_beat ? 8'd0 : owner_beats_q) |
+                       (8'd1 << snoop_data_beat_idx_core[dir_snoop_target]);
+      owner_stream_active_q <= !snoop_data_last_core[dir_snoop_target];
     end
   end
 
   always_comb begin : route_l2_line_data_ready
     // The actual ready mux is written explicitly to avoid a combinational
     // dependency through an unselected core's channel.
-    if (engine_state_q == ENGINE_GRANT_STREAM)
-      l2_line_data_ready = cluster_grant_data_ready_core[grant_dst_q];
-    else if (engine_state_q == ENGINE_VICTIM_WRITE_STREAM)
+    if (engine_state_q == ENGINE_VICTIM_WRITE_STREAM)
       l2_line_data_ready = mem_wr_data_ready;
     else
       l2_line_data_ready = 1'b0;
   end
 
   always_comb begin : issue_l2_line_read
-    l2_line_rd_valid = (engine_state_q == ENGINE_GRANT_READ) ||
-                       (engine_state_q == ENGINE_VICTIM_READ) ||
-                       ((engine_state_q == ENGINE_IDLE) &&
-                        dir_grant_valid && dir_grant_ready &&
-                        dir_grant_has_data);
-    if (engine_state_q == ENGINE_VICTIM_READ)
-      l2_line_rd_addr = victim_addr_q;
-    else if ((engine_state_q == ENGINE_IDLE) && dir_grant_valid &&
-             dir_grant_ready && dir_grant_has_data)
-      l2_line_rd_addr = line_align(dir_grant_addr);
-    else
-      l2_line_rd_addr = grant_addr_q;
+    // The shared line read port now serves only L2 victim write-backs
+    // (in beat order for AXI); grants use the per-core grant ports.
+    l2_line_rd_valid = (engine_state_q == ENGINE_VICTIM_READ);
+    l2_line_rd_start_beat = 3'd0;
+    l2_line_rd_addr = victim_addr_q;
   end
 
   always_comb begin : route_xfer_completion
@@ -872,7 +915,7 @@ module CoherentCacheSubsystem #(
   );
 
   /* verilator lint_off PINCONNECTEMPTY */
-  DualL1MesiCluster #(.TXN_ID_WIDTH(TXN_ID_WIDTH)) l1_cluster (
+  DualL1MesiCluster #(.TXN_ID_WIDTH(TXN_ID_WIDTH), .L1_SETS(L1_SETS)) l1_cluster (
     .clock(clock), .reset(reset),
     .cpu_req_valid(cluster_cpu_req_valid), .cpu_req_ready(cluster_cpu_req_ready),
     .cpu_req_addr(cpu_req_addr), .cpu_req_write(cpu_req_write),
@@ -931,23 +974,21 @@ module CoherentCacheSubsystem #(
     .monitor_snoop_state(monitor_l1_snoop_state),
     .monitor_cpu_active_addr(monitor_cpu_active_addr),
     .monitor_replace_state(monitor_l1_replace_state),
-    .monitor_l1_mshr_valid(monitor_l1_mshr_valid),
-    .monitor_l1_mshr_active(monitor_l1_mshr_active),
-    .monitor_l1_mshr_issued(monitor_l1_mshr_issued),
-    .monitor_l1_mshr_addr(monitor_l1_mshr_addr),
-    .monitor_l1_mshr_txn_id(monitor_l1_mshr_txn_id)
+    .dir_req_critical_word(cluster_critical_word),
+    .snoop_start_beat(snoop_start_beat_core)
   );
   /* verilator lint_on PINCONNECTEMPTY */
 
   DirectoryMshrBank #(
     .TXN_ID_WIDTH(TXN_ID_WIDTH), .NUM_MSHRS(NUM_MSHRS),
-    .L2_SET_INDEX_WIDTH(9)
+    .L2_SET_INDEX_WIDTH($clog2(L2_SETS))
   ) directory_controller (
     .clock(clock), .reset(reset),
     .req_valid(cluster_dir_req_valid && dir_lookup_available),
     .req_ready(dir_bank_req_ready),
     .req_src_id(cluster_dir_req_src_id), .req_opcode(cluster_dir_req_opcode),
     .req_line_addr(cluster_dir_req_addr), .req_txn_id(cluster_dir_req_txn_id),
+    .lookup_hit(l2_lookup_hit),
     .lookup_dir_state(l2_lookup_state), .lookup_sharers(l2_lookup_sharers),
     .lookup_owner_id(l2_lookup_owner),
     .dir_write_valid(dir_write_valid), .dir_write_ready(dir_write_ready),
@@ -976,6 +1017,7 @@ module CoherentCacheSubsystem #(
     .grant_commit_src_id(dir_grant_commit_src_id),
     .grant_commit_txn_id(dir_grant_commit_txn_id),
     .snoop_data_to_l2(dir_snoop_data_to_l2),
+    .owner_data_first_beat(owner_data_first_beat),
     .protocol_error(directory_protocol_error),
     .protocol_error_code(directory_protocol_error_code),
     .monitor_active_contexts(monitor_directory_active_contexts)
@@ -995,6 +1037,7 @@ module CoherentCacheSubsystem #(
     .snoop_data_beat_idx_core(snoop_data_beat_idx_core),
     .snoop_data_core(snoop_data_core), .snoop_data_last_core(snoop_data_last_core),
     .refill_active(mem_fill_writer_active_q),
+    .refill_beat_valid(mem_fill_beat_valid),
     .refill_addr(mem_mshr_addr_q[mem_fill_writer_sel_q]),
     .refill_beat(mem_fill_writer_beat_q),
     .refill_data(mem_mshr_data_q[mem_fill_writer_sel_q][mem_fill_writer_beat_q]),
@@ -1012,7 +1055,9 @@ module CoherentCacheSubsystem #(
     .monitor_owner_data_last(monitor_owner_data_last)
   );
 
-  SharedL2DirectoryArray #(.SETS(512), .WAYS(8), .TAG_WIDTH(17)) l2_array (
+  SharedL2DirectoryArray #(
+    .SETS(L2_SETS), .WAYS(8), .TAG_WIDTH(26 - $clog2(L2_SETS))
+  ) l2_array (
     .clock(clock), .reset(reset), .lookup_addr(l2_lookup_addr),
     .lookup_hit(l2_lookup_hit), .lookup_way(l2_lookup_way),
     .lookup_dir_state(l2_lookup_state), .lookup_sharers(l2_lookup_sharers),
@@ -1037,7 +1082,13 @@ module CoherentCacheSubsystem #(
     .line_wr_beat_idx(l2_line_wr_beat_idx), .line_wr_data(l2_line_wr_data),
     .line_wr_last(l2_line_wr_last),
     .line_rd_valid(l2_line_rd_valid), .line_rd_ready(l2_line_rd_ready),
-    .line_rd_addr(l2_line_rd_addr), .line_rd_hit(l2_line_rd_hit),
+    .gnt_rd_valid(gnt_rd_valid), .gnt_rd_ready(gnt_rd_ready),
+    .gnt_rd_addr(gnt_rd_addr), .gnt_rd_start_beat(gnt_rd_start_beat),
+    .gnt_rd_hit(gnt_rd_hit), .gnt_data_valid(gnt_data_valid),
+    .gnt_data_ready(gnt_data_ready), .gnt_data_beat_idx(gnt_data_beat_idx),
+    .gnt_data(gnt_data), .gnt_data_last(gnt_data_last),
+    .line_rd_addr(l2_line_rd_addr), .line_rd_start_beat(l2_line_rd_start_beat),
+    .line_rd_hit(l2_line_rd_hit),
     .line_data_valid(l2_line_data_valid), .line_data_ready(l2_line_data_ready),
     .line_data_beat_idx(l2_line_data_beat_idx), .line_data(l2_line_data),
     .line_data_last(l2_line_data_last), .protocol_error(l2_protocol_error)
@@ -1080,6 +1131,7 @@ module CoherentCacheSubsystem #(
     .mem_fill_writer_active_q(mem_fill_writer_active_q),
     .mem_fill_writer_sel_q(mem_fill_writer_sel_q),
     .mem_fill_writer_beat_q(mem_fill_writer_beat_q),
+    .mem_fill_beat_valid(mem_fill_beat_valid),
     .mem_mshr_done_context(mem_mshr_done_context),
     .mshr_set_conflict(mshr_set_conflict), .snoop_set_conflict(snoop_set_conflict)
   );
@@ -1112,7 +1164,8 @@ module CoherentCacheSubsystem #(
     .dir_xfer_addr(dir_xfer_addr), .dir_xfer_src(dir_xfer_src),
     .dir_xfer_txn_id(dir_xfer_txn_id), .dir_xfer_context_id(dir_xfer_context_id),
     .dir_xfer_done_valid(dir_xfer_done_valid), .dir_xfer_done_ready(dir_xfer_done_ready),
-    .dir_grant_valid(dir_grant_valid), .dir_grant_ready(dir_grant_ready),
+    // Grants are streamed by the per-core grant ports, not the engine.
+    .dir_grant_valid(1'b0), .dir_grant_ready(dir_grant_ready),
     .dir_grant_dst(dir_grant_dst), .dir_grant_has_data(dir_grant_has_data),
     .dir_grant_addr(dir_grant_addr), .dir_grant_txn_id(dir_grant_txn_id),
     .l2_lookup_hit(l2_lookup_hit), .l2_alloc_victim_valid(l2_alloc_victim_valid),

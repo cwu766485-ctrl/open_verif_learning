@@ -3,6 +3,7 @@
 
   logic clock = 1'b0;
   logic reset;
+  logic external_fatal_error;
 
   logic cpu_req_valid [0:1];
   logic cpu_req_ready [0:1];

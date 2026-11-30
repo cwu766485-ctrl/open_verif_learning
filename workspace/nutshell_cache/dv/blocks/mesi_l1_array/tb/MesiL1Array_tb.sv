@@ -43,6 +43,9 @@ module MesiL1Array_tb;
   logic line_rd_ready;
   logic line_rd_miss_ok;
   logic [31:0] line_rd_addr;
+  // Block tests read lines in beat order; wrapped reads are exercised by the
+  // subsystem owner-writeback path.
+  logic [2:0] line_rd_start_beat = 3'd0;
   logic line_rd_hit;
   logic line_data_valid;
   logic line_data_ready;

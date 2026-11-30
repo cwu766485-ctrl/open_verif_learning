@@ -146,9 +146,9 @@ def test_controlled_failure_replay_and_legal_prelude_minimization():
         minimized_replay = attempts[-1]
 
         head = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=repo_root, check=True,
+            ["git", "rev-parse", "HEAD"], cwd=repo_root, check=False,
             capture_output=True, text=True,
-        ).stdout.strip()
+        ).stdout.strip() or "unknown"
         output = Path(os.environ.get(
             "FULL_SYSTEM_REPLAY_CLOSURE_OUTPUT",
             "reports/full_system/replay_closure/controlled_checker_failure.json",

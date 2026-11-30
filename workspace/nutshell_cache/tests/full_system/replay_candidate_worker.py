@@ -94,9 +94,9 @@ async def test_replay_candidate(full_system_env):
     assert failure_event_ref is not None, "owner snoop monitor event was not observed"
     repo_root = Path(__file__).resolve().parents[2]
     source_sha = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=repo_root, check=True,
+        ["git", "rev-parse", "HEAD"], cwd=repo_root, check=False,
         capture_output=True, text=True,
-    ).stdout.strip()
+    ).stdout.strip() or "unknown"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps({
         "source_sha": source_sha,

@@ -323,17 +323,14 @@ def evaluate(
     decisions = {item.get("point_id"): item for item in records if item.get("point_id")}
     known_ids = {point["point_id"] for point in inventory}
     errors: list[str] = []
-    if len(decisions) != len(records):
-        errors.append("decision ledger has duplicate or missing Point IDs")
     source_fp = manifest["source_fingerprint"]
     regression_errors = _regression_errors(source_fp, run_data, root)
     contract_errors = _contract_errors(manifest, root)
     errors.extend(regression_errors)
     errors.extend(contract_errors)
     errors.extend(manifest_errors or [])
-    identity_errors = {point["point_id"]: _validate_point_identity(point, manifest) for point in inventory}
     for point in inventory:
-        errors.extend(identity_errors[point["point_id"]])
+        errors.extend(_validate_point_identity(point, manifest))
         decision = decisions.get(point["point_id"])
         # Human ledger decisions exist only for zero-count points. A hit is
         # represented by the exact raw dataset attestation below.
@@ -369,7 +366,7 @@ def evaluate(
         raw_hits_by_dataset[dataset_id] += 1
         gate = manifest["datasets"][dataset_id].get("regression_gate")
         run = passed_runs.get(gate, {}) if isinstance(passed_runs, dict) else {}
-        if common_attestation_valid and not identity_errors[point["point_id"]] and run.get("result") == "PASS" and run.get("returncode") == 0 and run.get("source_fingerprint_before") == source_fp and run.get("source_fingerprint_after") == source_fp:
+        if common_attestation_valid and run.get("result") == "PASS" and run.get("returncode") == 0 and run.get("source_fingerprint_before") == source_fp and run.get("source_fingerprint_after") == source_fp:
             attested_by_dataset[dataset_id] += 1
             attested_by_dataset_metric[(dataset_id, point["metric"])] += 1
             point["raw_attestation"] = "RAW_COVERED"

@@ -1,6 +1,12 @@
 // Four-entry-class refill tracking bank. It matches interleaved memory
-// responses by transaction ID, collects eight beats, serializes L2 fills, and
+// responses by transaction ID, buffers beats, serializes L2 fills, and
 // retires completed Directory contexts in round-robin order.
+//
+// Cut-through fill (O1a): the L2 fill writer may start as soon as beat 0 of a
+// line has been buffered and writes beat k once it has arrived, instead of
+// waiting for all eight beats. Memory read data is always accepted
+// (mem_rd_data_ready is constant), so a fill waiting for a beat cannot
+// deadlock the shared L2 write port.
 module MemoryRefillMshrBank #(
   parameter int TXN_ID_WIDTH = coherence_protocol_pkg::TXN_ID_WIDTH,
   parameter int NUM_MSHRS = 4,
@@ -45,6 +51,7 @@ module MemoryRefillMshrBank #(
   output logic mem_fill_writer_active_q,
   output logic [MSHR_ID_WIDTH-1:0] mem_fill_writer_sel_q,
   output logic [2:0] mem_fill_writer_beat_q,
+  output logic mem_fill_beat_valid,
   output logic [MSHR_ID_WIDTH-1:0] mem_mshr_done_context,
   output logic mshr_set_conflict,
   output logic snoop_set_conflict
@@ -77,8 +84,9 @@ module MemoryRefillMshrBank #(
     selected = -1;
     for (i = 0; i < NUM_MSHRS; i = i + 1) begin
       idx = (int'(mem_mshr_fill_rr_q) + i) % NUM_MSHRS;
-      if ((selected < 0) && mem_mshr_valid_q[idx] &&
-          mem_mshr_full_q[idx] && !mem_mshr_written_q[idx]) selected = idx;
+      if ((selected < 0) && mem_mshr_valid_q[idx] && !mem_mshr_written_q[idx] &&
+          (mem_mshr_full_q[idx] || (mem_mshr_expected_q[idx] != 3'd0)))
+        selected = idx;
     end
     mem_mshr_fill_found = (selected >= 0);
     mem_mshr_fill_sel = mem_mshr_fill_found ?
@@ -113,6 +121,12 @@ module MemoryRefillMshrBank #(
   end
 
   assign mem_mshr_done_context = mem_mshr_context_q[mem_mshr_done_sel];
+
+  // The beat the writer points at has been buffered: either the whole line
+  // arrived, or this beat index is below the next expected beat.
+  assign mem_fill_beat_valid = mem_fill_writer_active_q &&
+    (mem_mshr_full_q[mem_fill_writer_sel_q] ||
+     (mem_fill_writer_beat_q < mem_mshr_expected_q[mem_fill_writer_sel_q]));
 
   always_ff @(posedge clock) begin : memory_mshr_table
     if (reset) begin

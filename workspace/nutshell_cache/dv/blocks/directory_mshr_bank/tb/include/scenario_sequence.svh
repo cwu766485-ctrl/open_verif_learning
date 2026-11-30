@@ -41,7 +41,7 @@
 
 `include "include/xfer_start_backpressure.svh"
 
-`include "include/offer_competition.svh"
+`include "include/offer_lock_closure.svh"
 
 `include "include/same_line_put_serialization.svh"
 

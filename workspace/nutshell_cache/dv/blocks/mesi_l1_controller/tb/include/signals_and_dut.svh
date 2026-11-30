@@ -33,7 +33,7 @@
   logic [TXN_ID_WIDTH-1:0] grant_commit_txn_id;
   logic snoop_valid, snoop_ready;
   logic [31:0] snoop_line_addr;
-  snoop_opcode_t snoop_opcode;
+  logic [1:0] snoop_opcode;
   logic [TXN_ID_WIDTH-1:0] snoop_txn_id;
   logic snoop_tag_hit;
   mesi_state_t snoop_line_state;

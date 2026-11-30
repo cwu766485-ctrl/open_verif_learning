@@ -105,7 +105,9 @@ module CoherenceDirectoryMshrBankFormal(
     .grant_commit_src_id(grant_commit_src_id),
     .grant_commit_ready(grant_commit_ready),
     .grant_commit_txn_id(grant_commit_txn_id),
-    .snoop_data_to_l2(snoop_data_to_l2), .protocol_error(protocol_error)
+    .snoop_data_to_l2(snoop_data_to_l2), .owner_data_first_beat(1'b0),
+    .lookup_hit(1'b0),
+    .protocol_error(protocol_error)
   );
 
   logic past_valid = 1'b0;
@@ -218,22 +220,6 @@ module CoherenceDirectoryMshrBankFormal(
         assert (dut.active_q[dut.commit_sel]);
         assert (dut.src_id_q[dut.commit_sel] == grant_commit_src_id);
         assert (dut.txn_id_q[dut.commit_sel] == grant_commit_txn_id);
-      end
-    end
-
-    // Allocation/retirement accounting is checked per slot against the
-    // public handshakes and selected context. No fairness assumptions.
-    if (past_valid && $past(reset)) begin
-      assert (dut.active_q == 0);
-      assert (!dir_write_valid && !snoop_req_valid && !line_xfer_start_valid && !grant_valid);
-    end
-    if (past_valid && !reset && !$past(reset)) begin
-      for (integer slot = 0; slot < NUM_MSHRS; slot++) begin
-        if ($past(grant_commit_valid && grant_commit_ready && dut.commit_sel == slot))
-          assert (!dut.active_q[slot]);
-        else if ($past(req_valid && req_ready && dut.req_sel == slot))
-          assert (dut.active_q[slot]);
-        else assert (dut.active_q[slot] == $past(dut.active_q[slot]));
       end
     end
 

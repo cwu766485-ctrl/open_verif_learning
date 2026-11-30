@@ -105,6 +105,7 @@ begin : hit_under_miss_raw_coverage
   @(negedge clock);
   if (cpu_resp_valid[0])
     $fatal(1, "pending miss response was repeated after acceptance");
+  wait_l1_idle(2'b01);
   state_model_check_all();
 
   benchmark_measure_enable = 1'b1;

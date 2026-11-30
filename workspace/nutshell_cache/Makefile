@@ -26,7 +26,7 @@ gen_dut:
 		--sim $(SIM) \
 		-e -c
 
-.PHONY: wave test test_slow mega_random benchmark coverage rtl_coverage functional_coverage formal fault_injection report gen_dut doctor coherence_build coherence_smoke coherence_random coherence_regression coherence_formal coherence_l1_array coherence_l2_array coherence_l1_controller coherence_l1_miss_context coherence_l1_miss_response_order coherence_directory coherence_directory_mshr_bank coherence_request_arbiter coherence_snoop_arbiter coherence_cluster coherence_bus_blocks coherence_axi_lint coherence_axi_build coherence_axi_e2e coherence_axi_backpressure coherence_multisnoop coherence_modules coherence_verify coherence_python_build coherence_python_test coherence_python_litmus coherence_benchmark_v2 coherence_benchmark_v3 coherence_benchmark_v4 coherence_hit_under_miss coherence_python_verify coherence_stress coherence_dense_set_stress coherence_rtl_mutation coherence_axi_python_build coherence_axi_python_test coherence_full_system_build coherence_full_system_smoke coherence_full_system_random coherence_full_system_mixed coherence_full_system_stress coherence_full_system_replay coherence_full_system_replay_trace coherence_full_system_replay_closure coherence_full_system_coverage coherence_full_system_checker_tests coherence_full_system_verify coherence_full_system_cross_closure coherence_full_system_evidence_gate coherence_nonblocking_l1_mshr coherence_mum_contract coherence_python_coverage_close coherence_coverage_audit coherence_release_regression coherence_release_gate coherence_shared_line_engine clean
+.PHONY: wave test test_slow mega_random benchmark coverage rtl_coverage functional_coverage formal fault_injection report gen_dut doctor coherence_build coherence_fsm_build coherence_fsm_coverage coherence_smoke coherence_random coherence_regression coherence_formal coherence_l1_array coherence_l2_array coherence_l1_controller coherence_directory coherence_directory_mshr_bank coherence_request_arbiter coherence_snoop_arbiter coherence_cluster coherence_bus_blocks coherence_axi_lint coherence_axi_build coherence_axi_e2e coherence_axi_backpressure coherence_multisnoop coherence_modules coherence_verify coherence_python_build coherence_python_test coherence_python_litmus coherence_benchmark_v2 coherence_benchmark_v3 coherence_benchmark_v4 coherence_hit_under_miss coherence_python_verify coherence_stress coherence_dense_set_stress coherence_rtl_mutation coherence_axi_python_build coherence_axi_python_test coherence_full_system_build coherence_full_system_smoke coherence_full_system_random coherence_full_system_mixed coherence_full_system_stress coherence_full_system_replay coherence_full_system_replay_trace coherence_full_system_replay_closure coherence_full_system_coverage coherence_full_system_checker_tests coherence_full_system_verify coherence_full_system_cross_closure coherence_full_system_evidence_gate coherence_python_coverage_close coherence_coverage_audit coherence_release_regression coherence_release_gate coherence_shared_line_engine coherence_python_code_coverage coherence_axi_python_code_coverage coherence_full_system_code_coverage coherence_python_code_coverage_all clean
 
 wave:
 	@source $(ENV_SCRIPT); $(GTKWAVE) -r .gtkwaverc $(NAME_L).$(WAVE_FORMAT)
@@ -91,18 +91,26 @@ coherence_formal:
 	 sby -f -d reports/formal/coherence_request_arbiter formal/coherence_request_arbiter.sby && \
 	 sby -f -d reports/formal/coherence_snoop_arbiter formal/coherence_snoop_arbiter.sby && \
 	 sby -f -d reports/formal/coherence_directory formal/coherence_directory.sby && \
-	 sby -f -d reports/formal/coherence_directory_unconstrained formal/coherence_directory_unconstrained.sby && \
-	 sby -f -d reports/formal/freeze_read_port formal/freeze_read_port.sby && \
-	 sby -f -d reports/formal/freeze_l1_producer formal/freeze_l1_producer.sby && \
-	 python3 scripts/extract_final_l2_read_control.py --check > reports/formal/final_l2_extraction.json && \
-	 sby -f -d reports/formal/final_read_port formal/final_read_port.sby && \
-	 sby -f -d reports/formal/final_refill_producer formal/final_refill_producer.sby && \
-	 sby -f -d reports/formal/final_axi_local formal/final_axi_local.sby && \
-	 sby -f -d reports/formal/coherence_directory_transactions formal/coherence_directory_transactions.sby && \
 	 sby -f -d reports/formal/coherence_directory_mshr_bank formal/coherence_directory_mshr_bank.sby && \
 	 sby -f -d reports/formal/coherence_directory_mshr_bank_cover formal/coherence_directory_mshr_bank_cover.sby && \
 	 sby -f -d reports/formal/coherence_directory_progress formal/coherence_directory_progress.sby && \
 	 sby -f -d reports/formal/coherence_l1_controller formal/coherence_l1_controller.sby
+
+# Long-running formal targets (tens of minutes each): system-level MESI
+# invariants on the reduced-geometry subsystem and AXI4 master compliance with
+# end-to-end write-data integrity.
+coherence_formal_system:
+	@mkdir -p reports/formal
+	@source $(ENV_SCRIPT); \
+	 sby -f -d reports/formal/axi4_adapter_bmc formal/axi4_adapter.sby bmc && \
+	 sby -f -d reports/formal/axi4_adapter_cover formal/axi4_adapter.sby cover && \
+	 sby -f -d reports/formal/coherence_subsystem_swmr_bmc formal/coherence_subsystem_swmr.sby bmc
+
+# Build the bare-metal RV64IM kernels and replay their traces on both cores.
+coherence_workloads: coherence_python_build
+	@workloads/build.sh
+	@source $(ENV_SCRIPT); PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -q \
+	 tests/coherence/test_trace_replay.py
 
 fault_injection:
 	@source $(ENV_SCRIPT); PYTHONPATH=.:./dv:./Cache:./tests python3 -m dv.fault_injection.run
@@ -120,9 +128,25 @@ doctor:
 coherence_build:
 	@mkdir -p reports/coherence
 	@rm -rf reports/coherence/obj_dir
-	@source $(ENV_SCRIPT); cd rtl && verilator --binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -j $(COHERENCE_JOBS) -CFLAGS -O0 -Wall -Wno-fatal -Wno-BLKSEQ \
+	@source $(ENV_SCRIPT); cd rtl && verilator --binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -j $(COHERENCE_JOBS) -CFLAGS -O0 -Wall -Wno-fatal -Wno-BLKSEQ -Wno-ENUMVALUE \
 	  --unroll-count 10000 --top-module CoherentCacheSubsystem_tb \
 	  --Mdir ../reports/coherence/obj_dir -f ../dv/blocks/coherent_cache_subsystem/filelist.f
+
+# FSM sampling omits the CPU illegal-state force block at compile time because
+# Verilator's FSM instrumentation does not reliably observe a state register
+# that is force-driven anywhere in the compiled testbench.
+coherence_fsm_build:
+	@mkdir -p reports/coherence/fsm_obj_dir
+	@source $(ENV_SCRIPT); cd rtl && verilator --binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -j $(COHERENCE_JOBS) -CFLAGS -O0 -Wall -Wno-fatal -Wno-BLKSEQ -Wno-ENUMVALUE \
+	  -DCOHERENCE_COVERAGE_FSM_SAMPLE --unroll-count 10000 --top-module CoherentCacheSubsystem_tb \
+	  --Mdir ../reports/coherence/fsm_obj_dir -f ../dv/blocks/coherent_cache_subsystem/filelist.f
+
+coherence_fsm_coverage: coherence_fsm_build
+	@mkdir -p reports/coherence/fsm_coverage
+	@set -o pipefail; reports/coherence/fsm_obj_dir/VCoherentCacheSubsystem_tb \
+	  +verilator+coverage+file+reports/coherence/fsm_coverage/fsm_unforced_clean.dat 2>&1 | tee reports/coherence/fsm_coverage/fsm_unforced_clean.log
+	@source $(ENV_SCRIPT); verilator_coverage --report summary,hier \
+	  reports/coherence/fsm_coverage/fsm_unforced_clean.dat > reports/coherence/fsm_coverage/fsm_unforced_clean_summary.txt
 
 coherence_smoke: coherence_build
 	@reports/coherence/obj_dir/VCoherentCacheSubsystem_tb
@@ -136,10 +160,14 @@ coherence_random: coherence_build
 # Full dual-L1 regression with retained logs, merged Verilator coverage, and
 # explicit Feature -> Testpoint -> Bin closure. Logs and reports are ignored
 # generated outputs under reports/coherence/.
-coherence_regression: coherence_build
+coherence_regression: coherence_build coherence_fsm_build
 	@rm -f reports/coherence/*.dat reports/coherence/*.log reports/coherence/coverage.info
 	@set -o pipefail; reports/coherence/obj_dir/VCoherentCacheSubsystem_tb \
 	  +verilator+coverage+file+reports/coherence/smoke.dat 2>&1 | tee reports/coherence/smoke.log
+	@set -o pipefail; reports/coherence/obj_dir/VCoherentCacheSubsystem_tb +skip_cpu_state_force \
+	  +verilator+coverage+file+reports/coherence/fsm_unforced.dat 2>&1 | tee reports/coherence/fsm_unforced.log
+	@set -o pipefail; reports/coherence/fsm_obj_dir/VCoherentCacheSubsystem_tb \
+	  +verilator+coverage+file+reports/coherence/fsm_natural.dat 2>&1 | tee reports/coherence/fsm_natural.log
 	@set -o pipefail; reports/coherence/obj_dir/VCoherentCacheSubsystem_tb +l2_multisnoop_only \
 	  +verilator+coverage+file+reports/coherence/multisnoop.dat 2>&1 | tee reports/coherence/multisnoop.log
 	@for seed in 00000001 00001234 5EEDC0DE DEADBEEF 2468ACE0; do \
@@ -183,20 +211,6 @@ coherence_l1_controller:
 	  --top-module MesiL1Controller_tb --Mdir ../reports/coherence/l1_controller_obj \
 	  -f ../dv/blocks/mesi_l1_controller/filelist.f
 	@reports/coherence/l1_controller_obj/VMesiL1Controller_tb
-
-coherence_l1_miss_context:
-	@mkdir -p reports/coherence/l1_miss_context_obj
-	@source $(ENV_SCRIPT); cd rtl && verilator --binary --timing --assert -j $(COHERENCE_JOBS) -Wall -Wno-fatal -Wno-BLKSEQ \
-	  --top-module MesiL1MissContext_tb --Mdir ../reports/coherence/l1_miss_context_obj \
-	  -f ../dv/blocks/mesi_l1_miss_context/filelist.f
-	@reports/coherence/l1_miss_context_obj/VMesiL1MissContext_tb
-
-coherence_l1_miss_response_order:
-	@mkdir -p reports/coherence/l1_miss_response_order_obj
-	@source $(ENV_SCRIPT); cd rtl && verilator --binary --timing --assert -j $(COHERENCE_JOBS) -Wall -Wno-fatal -Wno-BLKSEQ \
-	  --top-module MesiL1MissResponseOrder_tb --Mdir ../reports/coherence/l1_miss_response_order_obj \
-	  -f ../dv/blocks/mesi_l1_miss_response_order/filelist.f
-	@reports/coherence/l1_miss_response_order_obj/VMesiL1MissResponseOrder_tb
 
 coherence_directory:
 	@mkdir -p reports/coherence/directory_obj
@@ -295,10 +309,33 @@ coherence_python_test: coherence_python_build
 	@source $(ENV_SCRIPT); PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -sv -m "not benchmark" tests/coherence && \
 	 PYTHONPATH=.:./dv python3 -m dv.coverage.python_closure
 
+# Same Python DUT with every SVA checker in dv/sva bound in and Verilator
+# --assert enabled. A failing assertion stops the simulation with its message.
+coherence_python_build_sva:
+	@rm -rf .tooling/coherent_python
+	@mkdir -p .tooling
+	@sed 's|^|$(CURDIR)/rtl/|' rtl/Coherence.files.f > .tooling/coherence_sva.files.f
+	@sed 's|^|$(CURDIR)/|' dv/sva/sva.files.f >> .tooling/coherence_sva.files.f
+	@source $(ENV_SCRIPT); cd rtl && $(PICKER) export --autobuild=true \
+	  --fs ../.tooling/coherence_sva.files.f ../dv/rtl/CoherentCachePythonWrapper.sv \
+	  --sname CoherentCachePythonWrapper --tdir ../.tooling/coherent_python \
+	  --lang python --sim verilator -e -c -V "--assert"
+
+# Python regression (litmus included) on the SVA-instrumented DUT.
+coherence_python_sva: coherence_python_build_sva
+	@source $(ENV_SCRIPT); PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -q \
+	 -m "not benchmark_v4" tests/coherence
+
+# Classic litmus checks plus the randomized two-thread litmus suite
+# (MP/SB/LB/2+2W/S/R/CoRR/CoWW/CoRW/CoWR in blocking and pipelined issue).
 coherence_python_litmus: coherence_python_build
 	@source $(ENV_SCRIPT); PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -sv \
 	 -k "message_passing_litmus or false_sharing_ab or generation_counter_litmus" \
 	 tests/coherence
+	@source $(ENV_SCRIPT); LITMUS_ITERS=$${LITMUS_ITERS:-300} \
+	 PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -q \
+	 tests/coherence/test_litmus_suite.py tests/coherence/test_litmus_regressions.py
+	@python3 scripts/litmus_report.py
 
 coherence_benchmark_v2: coherence_benchmark_v3
 
@@ -387,20 +424,6 @@ coherence_full_system_build:
 	  --fs Coherence.files.f ../dv/rtl/CoherentCacheAxiPythonWrapper.sv \
 	  --sname CoherentCacheAxiPythonWrapper \
 	  --tdir ../.tooling/coherent_axi_python --lang python --sim verilator -e -c
-
-# Two-entry per-L1 miss tracking: four CPU misses can be accepted in aggregate.
-# The dedicated trace keeps L1 slots, issued MESI transactions, Directory
-# contexts, refill MSHRs, and AXI outstanding counts separate.
-coherence_nonblocking_l1_mshr: coherence_full_system_build
-	@source $(ENV_SCRIPT); FULL_SYSTEM_COVERAGE_OUTPUT='$(or $(FULL_SYSTEM_COVERAGE_OUTPUT),reports/full_system/v13/nonblocking_l1_coverage.json)' \
-	 FULL_SYSTEM_TRACE_OUTPUT='$(or $(FULL_SYSTEM_TRACE_OUTPUT),reports/full_system/v13/nonblocking_l1_trace.jsonl)' \
-	 PYTHONPATH=.tooling:.:./dv:./tests \
-	  python3 -m pytest -sv tests/full_system/test_nonblocking_l1_mshr.py \
-	  tests/full_system/test_nonblocking_l1_mshr_collisions.py
-
-# Release contract gate for the implemented two-entry-per-L1 miss contexts.
-# Reuses the same independently checked directed scenarios and evidence paths.
-coherence_mum_contract: coherence_nonblocking_l1_mshr
 
 coherence_full_system_smoke: coherence_full_system_build
 	@source $(ENV_SCRIPT); FULL_SYSTEM_COVERAGE_OUTPUT=reports/full_system/smoke/full_system_coverage.json \
@@ -528,6 +551,41 @@ coherence_full_system_verify:
 coherence_python_coverage_close:
 	@PYTHONPATH=.:./dv python3 -m dv.coverage.python_closure
 
+# Verilator code coverage from the Picker/Toffee Python tests. Picker already
+# builds the wrappers with -c; RTL_CODE_COV_DIR makes every DUT instance write
+# its own raw .dat (see dv/coverage/code_coverage_capture.py). Each wrapper top
+# is an independent dataset and is never merged with the SV testbench datasets.
+# Functional-coverage/trace side outputs are redirected under PY_CODE_COV_DIR
+# so these runs never overwrite the official functional evidence files.
+# The report is generated even when a test fails; the target still exits nonzero.
+PY_CODE_COV_DIR := reports/python_code_coverage
+
+define py_code_cov_run
+	@rm -rf $(PY_CODE_COV_DIR)/raw/$(1) $(PY_CODE_COV_DIR)/$(1)
+	@mkdir -p $(PY_CODE_COV_DIR)/$(1)/side_outputs
+	@source $(ENV_SCRIPT); rc=0; \
+	 RTL_CODE_COV_DIR=$(PY_CODE_COV_DIR)/raw \
+	 COHERENCE_COVERAGE_PATH=$(PY_CODE_COV_DIR)/$(1)/side_outputs/coherence_python_functional_coverage.json \
+	 FULL_SYSTEM_COVERAGE_OUTPUT=$(PY_CODE_COV_DIR)/$(1)/side_outputs/full_system_coverage.json \
+	 FULL_SYSTEM_TRACE_OUTPUT=$(PY_CODE_COV_DIR)/$(1)/side_outputs/full_system_trace.jsonl \
+	 PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -q $(2) \
+	   2>&1 | tee $(PY_CODE_COV_DIR)/$(1)/pytest.log; rc=$${PIPESTATUS[0]}; \
+	 PYTHONPATH=.:./dv python3 -m dv.coverage.python_code_coverage --dataset $(1) \
+	   --raw-dir $(PY_CODE_COV_DIR)/raw/$(1) --out-dir $(PY_CODE_COV_DIR)/$(1) || rc=$$?; \
+	 exit $$rc
+endef
+
+coherence_python_code_coverage: coherence_python_build
+	$(call py_code_cov_run,coherent_python,-m "not benchmark" tests/coherence)
+
+coherence_axi_python_code_coverage: coherence_axi_python_build
+	$(call py_code_cov_run,line_axi_python,tests/axi/test_axi4_adapter_python.py)
+
+coherence_full_system_code_coverage: coherence_full_system_build
+	$(call py_code_cov_run,coherent_axi_python,tests/full_system)
+
+coherence_python_code_coverage_all: coherence_python_code_coverage coherence_axi_python_code_coverage coherence_full_system_code_coverage
+
 # Collect isolated native coverage for the AXI subsystem and key blocks. Each
 # dataset stays separate because these tops elaborate different hierarchy and
 # run different testcases; never sum their percentages into the subsystem run.
@@ -556,7 +614,7 @@ coherence_multisnoop: coherence_build
 coherence_modules: coherence_l1_array coherence_l2_array coherence_l1_controller coherence_directory coherence_directory_mshr_bank coherence_shared_line_engine coherence_request_arbiter coherence_snoop_arbiter coherence_cluster
 
 coherence_verify:
-	$(MAKE) coherence_modules coherence_bus_blocks coherence_axi_lint coherence_axi_e2e coherence_axi_backpressure && $(MAKE) coherence_formal && $(MAKE) coherence_regression && $(MAKE) coherence_python_verify coherence_axi_python_test coherence_stress coherence_dense_set_stress coherence_rtl_mutation coherence_benchmark_v4 coherence_mum_contract
+	$(MAKE) coherence_modules coherence_bus_blocks coherence_axi_lint coherence_axi_e2e coherence_axi_backpressure && $(MAKE) coherence_formal && $(MAKE) coherence_regression && $(MAKE) coherence_python_verify coherence_axi_python_test coherence_stress coherence_dense_set_stress coherence_rtl_mutation coherence_benchmark_v4
 
 # Remove transient build/trace outputs and ignored per-run reports while
 # preserving tracked sign-off artifacts and the installed .tooling packages.

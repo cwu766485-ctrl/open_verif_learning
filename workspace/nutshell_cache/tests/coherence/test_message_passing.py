@@ -11,6 +11,10 @@ async def test_python_message_passing_litmus(coherent_env):
         backpressure_periods={"read_req": 5},
         response_gap_periods={"read_data": 4},
     )
+    # Guarantee at least one read-request stall independent of cycle
+    # alignment; the periodic pattern alone can miss every request once RTL
+    # latency changes (it did after the O3/O1a optimizations).
+    memory.arm_stall("read_req", cycles=2)
     cpu = DualCoreCpuDriver(dut)
     model = CoherenceScoreboard()
     model.track_l1_replacement = False

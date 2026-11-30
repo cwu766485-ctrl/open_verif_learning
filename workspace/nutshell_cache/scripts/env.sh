@@ -4,7 +4,11 @@
 # of version control under the repository-root .tooling/ directory.
 
 _cache_project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-_cache_repo_root="$(cd "${_cache_project_root}/../.." && pwd)"
+if [[ -d "${_cache_project_root}/.tooling" ]]; then
+  _cache_repo_root="${_cache_project_root}"
+else
+  _cache_repo_root="$(cd "${_cache_project_root}/../.." && pwd)"
+fi
 
 if [[ ! -f "${_cache_repo_root}/.tooling/venv/bin/activate" ]]; then
   echo "Missing project venv: ${_cache_repo_root}/.tooling/venv/bin/activate" >&2

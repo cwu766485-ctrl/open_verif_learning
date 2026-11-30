@@ -18,6 +18,7 @@ module L2LineWriteArbiter (
   input logic [63:0] snoop_data_core [0:1],
   input logic snoop_data_last_core [0:1],
   input logic refill_active,
+  input logic refill_beat_valid,
   input logic [31:0] refill_addr,
   input logic [2:0] refill_beat,
   input logic [63:0] refill_data,
@@ -70,7 +71,9 @@ module L2LineWriteArbiter (
       monitor_owner_data = snoop_data_core[victim_snoop_target];
       monitor_owner_data_last = snoop_data_last_core[victim_snoop_target];
     end else if (refill_active) begin
-      line_wr_valid = 1'b1;
+      // The fill owns the port from start to beat 7; with cut-through it may
+      // wait for a beat that has not arrived from memory yet.
+      line_wr_valid = refill_beat_valid;
       line_wr_addr = refill_addr;
       line_wr_dirty = 1'b0;
       line_wr_beat_idx = refill_beat;

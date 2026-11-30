@@ -41,6 +41,20 @@ module SharedL2DirectoryArray_tb;
   logic line_rd_valid;
   logic line_rd_ready;
   logic [31:0] line_rd_addr;
+  // Block tests read lines in beat order; critical-word-first start is
+  // exercised by the subsystem and Python regressions.
+  logic [2:0] line_rd_start_beat = 3'd0;
+  // Per-core grant read ports are exercised at subsystem level.
+  logic gnt_rd_valid [0:1] = '{1'b0, 1'b0};
+  logic gnt_rd_ready [0:1];
+  logic [31:0] gnt_rd_addr [0:1] = '{32'd0, 32'd0};
+  logic [2:0] gnt_rd_start_beat [0:1] = '{3'd0, 3'd0};
+  logic gnt_rd_hit [0:1];
+  logic gnt_data_valid [0:1];
+  logic gnt_data_ready [0:1] = '{1'b0, 1'b0};
+  logic [2:0] gnt_data_beat_idx [0:1];
+  logic [63:0] gnt_data [0:1];
+  logic gnt_data_last [0:1];
   logic line_rd_hit;
   logic line_data_valid;
   logic line_data_ready;
