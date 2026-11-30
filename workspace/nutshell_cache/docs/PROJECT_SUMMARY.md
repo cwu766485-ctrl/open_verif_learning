@@ -1,5 +1,9 @@
 # 项目一页纸：双核 MESI Cache 子系统（设计 + 验证）
 
+## 当前覆盖率闭环状态
+
+当前分支是 `codex/v1.3-coverage-closure`。权威 RTL 门禁为 `OPEN`，统计 `74,831` 个点、`43,074` 个原始命中、`31,757` 个零计数点和 `0` 个批准豁免。门禁单测 `17/17` 通过，但零计数点尚未逐点审阅，不能把历史功能/cross 或 formal 结果当作 RTL 覆盖率豁免。权威产物是 [`rtl_release_gate_status.json`](../reports/closure/rtl_release_gate_status.json) 和 [`rtl_release_point_matrix.csv.gz`](../reports/final/rtl_release_point_matrix.csv.gz)。
+
 ## 做了什么
 
 一个双核、基于 Directory 的 MESI cache 子系统 RTL，以及一整套开源验证环境。

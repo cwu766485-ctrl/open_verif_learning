@@ -1,5 +1,7 @@
 # MESI Cache Bug Case Studies
 
+当前验证基线为 `codex/v1.3-coverage-closure`。这些案例提供回归和 formal 证据，但不自动关闭 RTL 覆盖率点。当前权威门禁为 `OPEN`，仍有 `31,757` 个零计数 RTL 点待逐点审阅，批准豁免为 `0`。
+
 These cases record three RTL defects found during subsystem verification. Each
 case follows the same chain: observable failure, root cause, RTL change, and a
 regression that checks the behavior independently. Test names and coverage

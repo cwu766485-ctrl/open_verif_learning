@@ -3,7 +3,9 @@
 **文档版本**：v1.0.1 Frozen Candidate  
 **冻结日期**：2026-10-29（新加坡时间）  
 **设计状态**：v1.0.1 冻结候选，冻结范围为当前 RTL 可复现的协议与接口行为。双 L1 + 共享 L2/Directory 含 4 个 Directory context、4 个 refill MSHR、64-bit AXI4 line adapter 和 APB 性能 CSR。每份 L1 仍为 blocking；L2 数据/元数据/传输端口仲裁及同 L2 set ownership admission 仍限制并发。组件级 bounded formal 已通过；无界全子系统 formal 与物理 PPA 不属于本版本签核范围。
-**现有仓库**：`cwu766485-ctrl/open_verif_learning`，分支 `cache_coherence`  
+**现有仓库**：`cwu766485-ctrl/open_verif_learning`，当前分支 `codex/v1.3-coverage-closure`
+**当前覆盖率门禁**：`OPEN`；RTL 点 `74,831`，命中 `43,074`，零计数 `31,757`，批准豁免 `0`。权威状态为 [`rtl_release_gate_status.json`](../reports/closure/rtl_release_gate_status.json)，权威点矩阵为 [`rtl_release_point_matrix.csv.gz`](../reports/final/rtl_release_point_matrix.csv.gz)。
+**统计边界**：RTL 行、分支、toggle、FSM 和 Python/Toffee 功能/cross 覆盖率分别统计，不相加；零计数点未完成逐点审阅，当前不计算 reviewed/eligible 百分比。
 **参考路径**：`workspace/nutshell_cache/`（已验证的单 L1 DCache）、`workspace/nutshell_src/`（NutShell Chisel SoC 源码）
 
 > **设计目标**：保留原有 NutShell Cache 的可复用结构，从单 L1 DCache DV 演进为“双 L1 DCache + 共享 L2 + Directory-based MESI”的缓存一致性子系统，并采用 Block-level → Subsystem-level →（可选）真实 CPU/System-level 的验证流程。首版只研究 **两个 Core 的数据 Cache 一致性**，不把 ICache、真实多核 CPU、DMA 一致性当作已实现目标。

@@ -1,10 +1,10 @@
 # Full-System Functional Coverage Closure
 
-- Tested source SHA: `a2473e0b4a460f96803b5c8dfc0c64e292e0637d`
+- Tested source SHA: `8e268bda19f14ff6d587ca38d2813f69b868da97`
 - DUT: `CoherentCacheAxiSubsystem`
 - Scope: implemented Required bins in the integrated-top sign-off slice
 - Required bins: 53/53
-- Required cross bins: 37/37
+- Required cross bins: 35/35
 
 This report covers only entries marked implemented in the plan. Planned full-system features remain open and are not counted as hits.
 

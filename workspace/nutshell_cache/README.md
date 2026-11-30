@@ -1,8 +1,17 @@
 # NutShell MESI Cache Subsystem
 
-[![Cache CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml/badge.svg?branch=cache_coherence)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml)
+[![Cache CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml/badge.svg?branch=codex%2Fv1.3-coverage-closure)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml)
 
-这是一个面向开源数字 IC 验证学习的双核 MESI Cache 项目。它保留原有的 NutShell 单 L1 DCache 回归，并增加一套独立的双 L1、一致性 Directory、共享 L2、AXI4 内存接口和 APB 性能 CSR 子系统。v1.0.1 为冻结候选；正式固定发布版本的验收条件是当前候选分支上的 Legacy 与 Coherence 两个 CI Job 均通过。PPA、物理 SRAM 映射和芯片级时序不在交付范围内。
+这是一个面向开源数字 IC 验证学习的双核 MESI Cache 项目。它保留原有的 NutShell 单 L1 DCache 回归，并增加一套独立的双 L1、一致性 Directory、共享 L2、AXI4 内存接口和 APB 性能 CSR 子系统。PPA、物理 SRAM 映射和芯片级时序不在交付范围内。
+
+## 当前覆盖率闭环状态
+
+- 当前分支：`codex/v1.3-coverage-closure`
+- 当前 RTL 门禁：`OPEN`。权威状态见 [`reports/closure/rtl_release_gate_status.json`](reports/closure/rtl_release_gate_status.json)。
+- RTL 点总数：`74,831`；原始命中：`43,074`；零计数：`31,757`；批准豁免：`0`。
+- 门禁单测：`17/17` 通过。零计数点尚未逐点审阅，因此不能宣称 100% 代码覆盖率或批准任何豁免。
+- 权威矩阵和门禁产物：[`rtl_release_point_matrix.csv.gz`](reports/final/rtl_release_point_matrix.csv.gz) 与 [`rtl_release_gate.json.gz`](reports/final/rtl_release_gate.json.gz)。
+- RTL 行、分支、toggle、FSM 指标使用各自分母，Python/Toffee 功能和 cross 覆盖率单独统计，不相加。
 
 ## 架构
 
@@ -26,7 +35,7 @@ flowchart TB
 
 ## 验证结果
 
-`cache_coherence` 上的开源验证流程覆盖独立模块、双核子系统、AXI 集成、Python/Toffee scoreboard、覆盖率和组件级 bounded formal。完整结果和边界见[最终验证报告](reports/final/nutshell_cache_verification_report.md)与[测试计划映射](docs/testplan_to_coverage_matrix.md)。
+当前分支上的开源验证流程覆盖独立模块、双核子系统、AXI 集成、Python/Toffee scoreboard、覆盖率和组件级 bounded formal。完整结果和边界见[最终验证报告](reports/final/nutshell_cache_verification_report.md)与[测试计划映射](docs/testplan_to_coverage_matrix.md)。历史分支和旧 SHA 只代表当时的验证快照，不代表当前门禁。
 
 | 项目 | 当前证据 |
 | --- | --- |

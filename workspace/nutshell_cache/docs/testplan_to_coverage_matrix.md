@@ -1,5 +1,7 @@
 # MESI v1.0 Verification Delivery Matrix
 
+当前执行基线是 `codex/v1.3-coverage-closure`。权威 RTL 覆盖率门禁为 `OPEN`，总点 `74,831`、命中 `43,074`、零计数 `31,757`、批准豁免 `0`。测试计划中的功能/cross、RTL 行/分支/toggle/FSM 和 formal 证据保持独立分母，命中一个计划不能替代另一个计划的逐点审阅。
+
 This document connects each planned verification item to an executable test,
 the checker responsible for detecting a fault, and the artifact retained for
 review. The long constrained-random sweep is intentionally separate from the

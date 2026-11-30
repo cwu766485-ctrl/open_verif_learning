@@ -1,5 +1,7 @@
 # MESI RTL module ownership
 
+当前覆盖率闭环基线位于 `codex/v1.3-coverage-closure`。RTL 门禁为 `OPEN`，权威矩阵包含 `74,831` 个点，其中 `43,074` 个命中、`31,757` 个零计数点、`0` 个批准豁免。本文描述模块归属，不把分支、toggle、FSM 或 Python/Toffee 覆盖率合并为一个分母。
+
 The subsystem top is a structural composition point. It retains the external
 CPU, MMIO, backing-memory, monitor, and error interfaces, and connects the L1
 cluster, Directory bank, shared L2 array, and line engine. Stateful protocol

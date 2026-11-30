@@ -1,5 +1,7 @@
 # Formal verification gates and artifacts
 
+当前文档对应分支 `codex/v1.3-coverage-closure`。正式 RTL 覆盖率门禁仍为 `OPEN`，因为权威矩阵中的 `31,757` 个零计数点尚未完成逐点审阅。Formal 结果是组件级、有界证据，不能替代逐点覆盖率处置，也不能据此自动生成豁免。门禁状态见 [`reports/closure/rtl_release_gate_status.json`](../reports/closure/rtl_release_gate_status.json)。
+
 Run `make formal` to execute the maintained formal gate:
 
 | Target | Tool | Scope |

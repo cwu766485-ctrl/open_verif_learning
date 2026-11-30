@@ -2,6 +2,10 @@
 
 **Decision: OPEN.** The existing v1.1 design has a substantial passing DV baseline, but the raw RTL coverage review is incomplete. This report is not an ASIC, FPGA, or tapeout sign-off.
 
+## Current closure addendum
+
+The maintained closure baseline is branch `codex/v1.3-coverage-closure`. The authoritative gate is `OPEN` with `74,831` RTL points, `43,074` raw-hit points, `31,757` zero-count points, and `0` approved waivers. The 17 required release-gate unit tests pass. The source SHA, source fingerprint, regression results, and point matrix are recorded in [`rtl_release_gate_status.json`](../../reports/closure/rtl_release_gate_status.json) and [`rtl_release_point_matrix.csv.gz`](../../reports/final/rtl_release_point_matrix.csv.gz). The older PR #1, `cache_coherence` branch, and SHA values below are historical evidence for the v1.1 candidate and do not describe the current closure baseline.
+
 ## Candidate identity and reproducibility
 
 - Repository: `cwu766485-ctrl/open_verif_learning`

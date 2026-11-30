@@ -1,68 +1,78 @@
-# RTL Coverage Closure — Audit and Sign-off Status
+# RTL Code Coverage Release Gate
 
-**Status: OPEN — not signed off.** This report preserves the raw coverage denominator and does not assign waivers. The latest available raw runs show unhit RTL coverage points and unresolved point-to-checker review. No claim of 100% reviewed/eligible code coverage is made.
+**Decision: OPEN**
 
-Generated: 2026-11-24 00:00 +08.
+- Repository HEAD: `unavailable`
+- Verification source fingerprint: `bd068314eb7999ae0043027b428f971b2b381232793573483feee89f8f5ec6ee`
+- Raw points inventoried: 80276; zero-count points requiring review: 28414
+- Raw-hit execution attestations: 0/51862; unattested hits: 51862
+- Zero-point decisions recorded: 0 (COVERED=0, PROVEN_UNREACHABLE=0, REVIEWED_WAIVER=0, OPEN=0, BLOCKED=0); zero OPEN/BLOCKED: 28414
+- Archived stale historical decisions: 19; unreviewed zero-count rows: 28414
+- Reviewed waivers accepted: 0
 
-## Scope and source manifest
+Coverage remains separated by elaborated top and metric; these tables are not summed across datasets.
+RAW_COVERED means only that a nonzero point was observed in the exact hashed dataset under the recorded Top/source/tool/test/checker contract and required regression. It does not establish functional correctness; key protocol behavior requires the independent Functional-System Evidence Gate. Candidate counts exclude only independently reviewed unreachable/waiver points.
 
-Product RTL scope: `21` sources from `rtl/Coherence.files.f`. The primary subsystem Verilator source manifest contains `21` RTL sources; exact manifest match: **PASS**.
+| Dataset | Metric | Raw hit/total | Candidate hit/total after approved exclusions | Candidate misses |
+| --- | --- | ---: | ---: | ---: |
+| axi_subsystem | branch | 565/714 | 565/714 | 149 |
+| axi_subsystem | fsm_arc | 2/12 | 2/12 | 10 |
+| axi_subsystem | fsm_state | 12/14 | 12/14 | 2 |
+| axi_subsystem | line | 941/1127 | 941/1127 | 186 |
+| axi_subsystem | toggle | 16631/34696 | 16631/34696 | 18065 |
+| bus_blocks | branch | 70/76 | 70/76 | 6 |
+| bus_blocks | line | 68/68 | 68/68 | 0 |
+| bus_blocks | toggle | 1100/2450 | 1100/2450 | 1350 |
+| directory_controller | branch | 31/46 | 31/46 | 15 |
+| directory_controller | line | 122/186 | 122/186 | 64 |
+| directory_controller | toggle | 250/616 | 250/616 | 366 |
+| directory_mshr_bank | branch | 101/132 | 101/132 | 31 |
+| directory_mshr_bank | line | 168/291 | 168/291 | 123 |
+| directory_mshr_bank | toggle | 1065/2920 | 1065/2920 | 1855 |
+| main_subsystem | branch | 632/632 | 632/632 | 0 |
+| main_subsystem | fsm_arc | 12/12 | 12/12 | 0 |
+| main_subsystem | fsm_state | 14/14 | 14/14 | 0 |
+| main_subsystem | line | 1053/1053 | 1053/1053 | 0 |
+| main_subsystem | toggle | 27344/29838 | 27344/29838 | 2494 |
+| mesi_l1_controller | branch | 37/42 | 37/42 | 5 |
+| mesi_l1_controller | fsm_arc | 3/6 | 3/6 | 3 |
+| mesi_l1_controller | fsm_state | 7/7 | 7/7 | 0 |
+| mesi_l1_controller | line | 114/137 | 114/137 | 23 |
+| mesi_l1_controller | toggle | 691/1818 | 691/1818 | 1127 |
+| shared_l2_directory_array | branch | 66/78 | 66/78 | 12 |
+| shared_l2_directory_array | line | 97/107 | 97/107 | 10 |
+| shared_l2_directory_array | toggle | 217/2380 | 217/2380 | 2163 |
+| shared_line_engine | branch | 44/52 | 44/52 | 8 |
+| shared_line_engine | line | 101/104 | 101/104 | 3 |
+| shared_line_engine | toggle | 304/648 | 304/648 | 344 |
 
-Manifest files without executable runtime points in a particular build are listed as N/A in `docs/coverage_audit_phase1.md`; they are not treated as zero coverage. The AXI top and independent Block tops are separate raw scopes.
+## Open gate findings by dataset and metric
 
-## Raw coverage by independent dataset
+- axi_subsystem / branch: 149 unresolved finding(s)
+- axi_subsystem / fsm_arc: 10 unresolved finding(s)
+- axi_subsystem / fsm_state: 2 unresolved finding(s)
+- axi_subsystem / line: 186 unresolved finding(s)
+- axi_subsystem / toggle: 18065 unresolved finding(s)
+- bus_blocks / branch: 6 unresolved finding(s)
+- bus_blocks / toggle: 1350 unresolved finding(s)
+- directory_controller / branch: 15 unresolved finding(s)
+- directory_controller / line: 64 unresolved finding(s)
+- directory_controller / toggle: 366 unresolved finding(s)
+- directory_mshr_bank / branch: 31 unresolved finding(s)
+- directory_mshr_bank / line: 123 unresolved finding(s)
+- directory_mshr_bank / toggle: 1855 unresolved finding(s)
+- main_subsystem / toggle: 2494 unresolved finding(s)
+- manifest / infrastructure: 35 unresolved finding(s)
+- mesi_l1_controller / branch: 5 unresolved finding(s)
+- mesi_l1_controller / fsm_arc: 3 unresolved finding(s)
+- mesi_l1_controller / line: 23 unresolved finding(s)
+- mesi_l1_controller / toggle: 1127 unresolved finding(s)
+- shared_l2_directory_array / branch: 12 unresolved finding(s)
+- shared_l2_directory_array / line: 10 unresolved finding(s)
+- shared_l2_directory_array / toggle: 2163 unresolved finding(s)
+- shared_line_engine / branch: 8 unresolved finding(s)
+- shared_line_engine / line: 3 unresolved finding(s)
+- shared_line_engine / toggle: 344 unresolved finding(s)
+- 28449 total point-level/infrastructure finding(s); see the machine-readable gate JSON and point matrix for stable IDs and details.
 
-Each row is one top/build and its documented run set. These denominators are not summed across rows. Line/branch/toggle/FSM are separate metrics.
-
-| Dataset | Line hit/total | Branch hit/total | Toggle hit/total | FSM state hit/total | FSM arc hit/total |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Full coherent subsystem regression | 896/1024 | 587/684 | 26131/33746 | 47/80 | 18/70 |
-| AXI cache subsystem E2E (five fixed seeds) | 930/1100 | 588/760 | 18350/38604 | 42/80 | 6/70 |
-| DirectoryController block | 178/182 | 37/42 | 260/612 | 10/10 | 3/9 |
-| DirectoryMshrBank block | 167/286 | 100/128 | 1249/2904 | 31/40 | 11/36 |
-| SharedLineEngine block | 101/104 | 44/52 | 304/648 | N/A | N/A |
-| MesiL1Controller block | 127/135 | 46/50 | 1257/3204 | 13/13 | 5/11 |
-| SharedL2DirectoryArray block | 75/79 | 65/74 | 197/1778 | N/A | N/A |
-| Bus blocks | 68/68 | 70/76 | 1100/2450 | N/A | N/A |
-
-## Gap inventory
-
-The detailed `coverage_closure_matrix.csv` contains **998 dataset-scoped zero-count records**. A point hit by another separately listed dataset is recorded as provenance, not credited to this dataset or denominator.
-
-| Primary subsystem gap type | Unhit points |
-| --- | ---: |
-| LCOV RTL line | 128 |
-| Verilator branch | 97 |
-| FSM state | 33 |
-| FSM arc | 52 |
-
-The matrix records source path, source line, Block, branch/state/arc identity, feature/spec relationship, reachability review, protocol guard, risk, testcase/checker/formal references, other-dataset evidence, recommended disposition, and remaining action. Source inspection labels are not proofs. No automatic removal or waiver is performed.
-All 998 zero-count dataset-scoped records currently have status **OPEN**. Allowed statuses are BLOCKED, COVERED, OPEN, PROVEN_UNREACHABLE, REVIEWED_WAIVER; promotion requires explicitly reviewed evidence and is never inferred from a hit in another raw dataset.
-
-## Functional coverage and checker status
-
-Python/Toffee coherence closure: functional 49/49 required bins (49 total records); cross 19/19 required bins (19 total records).
-Full-system checked closure artifact: functional 53/53; cross 37/37; source SHA `a2473e0b4a460f96803b5c8dfc0c64e292e0637d`.
-These are separate coverage plans and are not added together. Full-system counts require testcase, monitor-event, cycle-overlap, and checker evidence under the evidence contract. Coverage Bin IDs were not edited. Functional bins are not substituted for RTL source coverage.
-
-## Reviewed / eligible coverage
-
-**Reviewed/eligible percentages are not yet computable.** The raw points still need point-level review against the independent checker and the intended coverage obligation. The CSV preserves all zero-count points without marking them waived, unreachable, or redundant. Eligible Coverage must only be computed after that review; therefore there is no supported 100% closure claim yet.
-
-## Tool and scope limits
-
-- Verilator LCOV line records and native branch/toggle/FSM points have distinct instrumentation and denominators.
-- Independent subsystem, AXI, and Block runs are not arithmetically merged. Repeated workload seeds are merged only where the raw inventory identifies the same elaboration and test definition.
-- Python/Toffee functional coverage is not merged into Verilator RTL coverage: it uses a different simulator/wrapper and does not emit compatible source points.
-- A zero FSM denominator means that the selected Verilator build did not extract an FSM point; it is not evidence that the design has no FSM.
-- Toggle coverage is reported raw and reviewed separately; no 100% toggle requirement is asserted.
-- Formal evidence is component/bounded where indicated by the existing tests. It is not treated as an unbounded whole-system proof.
-
-## Regression evidence and remaining status
-
-Current source fingerprint: 0/8 required regression targets have PASS exit status and verified log hashes. Regression status: OPEN. Functional Verification Candidate evidence is separate from Reviewed RTL Code Coverage and Full Code Coverage Sign-off; code coverage remains OPEN.
-This is local evidence only; it does not establish a remote GitHub Actions result. The full regression result does not close raw RTL coverage gaps by itself.
-
-Required local gates are listed with source SHA and log references in `verification_run_manifest.json`. `coherence_full_system_verify` invokes `coherence_verify` as a nested prerequisite; the run manifest records that relationship so the nested execution is not mistaken for a separate simulator configuration.
-
-**Sign-off: OPEN.** Raw uncovered legal paths, protocol fault paths, and per-instance FSM obligations remain for directed testing, fault injection, formal evidence, or reviewed disposition. No unresolved coverage gap is represented as closed. This sign-off excludes PPA, STA, real SRAM macro implementation, and chip-level physical implementation.
+A PASS requires current source and dataset fingerprints, hashed regression logs for all required gates, valid Test/Checker source contracts, and an individual accepted disposition for every zero-count point. A zero-count point cannot be marked COVERED; it must first be observed in this exact dataset. PROVEN_UNREACHABLE and REVIEWED_WAIVER require evidence and independent approval. Raw hits are never transferred across elaborated Tops, and no disposition changes Raw Coverage.

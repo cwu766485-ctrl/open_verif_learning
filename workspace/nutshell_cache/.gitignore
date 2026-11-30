@@ -85,7 +85,6 @@ reports/final/*
 !reports/final/*.py
 !reports/final/*.pdf
 !reports/final/verification_run_manifest.json
-!reports/final/rtl_coverage_dataset_manifest.json
 !reports/final/rtl_release_point_matrix.csv.gz
 !reports/final/rtl_release_gate.json.gz
 !reports/final/rtl_coverage_raw/
