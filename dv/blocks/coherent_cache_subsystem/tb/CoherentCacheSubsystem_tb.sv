@@ -21,5 +21,16 @@ module CoherentCacheSubsystem_tb;
 
 `include "include/common/coverage_gap_tasks.svh"
 
+`ifdef COHERENCE_RTL_FSM_MONITOR
+`define RTL_FSM_ENGINE_INSTANCE dut.shared_line_engine
+`include "rtl_fsm_engine_fault.svh"
+`undef RTL_FSM_ENGINE_INSTANCE
+`include "include/rtl_fsm_coverage.svh"
+`endif
+
+`ifdef COHERENCE_RTL_FSM_DIRECTED
+`include "include/rtl_fsm_directed.svh"
+`else
 `include "include/scenario_sequence.svh"
+`endif
 endmodule

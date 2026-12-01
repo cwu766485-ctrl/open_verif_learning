@@ -655,3 +655,11 @@ clean:
 	rm -f *.dat *.fst *.vcd *.log *.tmp *.so *.a *.o
 	rm -f reports/DUTCache_test_*.dat reports/DUTCache_test_*.fst
 	git clean -fdX -- reports/coherence reports/formal reports/full_system
+
+.PHONY: coherence_rtl_fsm_coverage coherence_rtl_fsm_gate
+coherence_rtl_fsm_coverage:
+	@bash scripts/run_rtl_fsm_coverage.sh $(COHERENCE_JOBS)
+
+# Optional sign-off gate for the independently measured FSM inventory.
+coherence_rtl_fsm_gate:
+	@bash scripts/run_rtl_fsm_coverage.sh $(COHERENCE_JOBS) --require-closure

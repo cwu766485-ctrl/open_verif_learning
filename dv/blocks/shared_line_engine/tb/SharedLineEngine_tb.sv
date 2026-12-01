@@ -122,9 +122,33 @@ module SharedLineEngine_tb;
   `include "include/engine_dirty_owner_case.svh"
   `include "include/engine_fault_cases.svh"
 
+`ifdef COHERENCE_RTL_FSM_MONITOR
+`define RTL_FSM_ENGINE_INSTANCE dut
+`include "rtl_fsm_engine_fault.svh"
+`undef RTL_FSM_ENGINE_INSTANCE
+  logic rtl_fsm_reset_match;
+  RtlFsmMonitor #("shared_line.block", 5, 16) engine_fsm (
+    clock, reset, dut.engine_state_q, rtl_fsm_reset_match
+  );
+  `include "rtl_fsm_reset_replay.svh"
+`endif
+
   initial begin
     initialize_inputs();
     reset_dut();
+`ifdef COHERENCE_RTL_FSM_MONITOR
+    if ($test$plusargs("rtl_fsm_block_invalid")) begin
+      @(negedge clock);
+      dut.engine_state_q = 5'd31;
+      @(posedge clock);
+      #2ps;
+      if (engine_state_q !== ENGINE_ERROR || !memory_adapter_protocol_error || memory_adapter_error)
+        $fatal(1, "SharedLineEngine did not reject an illegal state encoding");
+      reset_dut();
+      $display("PASS: SharedLineEngine illegal encoding and post-error reset");
+      $finish;
+    end
+`endif
     test_grant_read_backpressure();
     reset_dut();
     test_grant_immediate_l2_hit();
@@ -139,6 +163,12 @@ module SharedLineEngine_tb;
     reset_dut();
     test_putm_malformed_beat();
     reset_dut();
+`ifdef COHERENCE_RTL_FSM_MONITOR
+    start_refill_with_victim(DIR_I, 2'b00, 1'b0, 1'b1, TXN_ID_WIDTH'(3));
+    if (engine_state_q !== ENGINE_VICTIM_READ || memory_adapter_protocol_error)
+      $fatal(1, "A dirty unowned victim did not start writeback");
+    reset_dut();
+`endif
     test_clean_invalid_victim();
     reset_dut();
     test_clean_shared_victim_reclaim();
