@@ -3,6 +3,7 @@ path,classification,dependency,notes
 .github/workflows/coherence.yml,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
 .gitignore,KEEP,repository_root_config,Repository build/test/license configuration
 .gtkwaverc,KEEP,repository_root_config,Repository build/test/license configuration
+CHANGELOG.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
 LICENSE,KEEP,repository_root_config,Repository build/test/license configuration
 Makefile,KEEP,repository_root_config,Repository build/test/license configuration
 NOTICE.md,KEEP,repository_root_config,Repository build/test/license configuration
@@ -375,12 +376,20 @@ reports/closure/release_runs/coherence_verify.log.gz,GENERATED,coherence_release
 reports/closure/rtl_release_gate.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/closure/rtl_release_gate_status.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/closure/rtl_release_regression_status.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/SHA256SUMS,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/build_report_pdf.py,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/cleanup_manifest.csv,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/coverage_scope_manifest.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/coverage_waivers.csv,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/de_dv_next_phase_baseline.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/de_dv_next_phase_signoff.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/final_coverage_report.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/final_regression_summary.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/fsm_transition_matrix.csv,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/nutshell_cache_verification_report.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/nutshell_cache_verification_report.pdf,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/performance_signoff.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/release_manifest.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/rtl_coverage_closure_round.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/rtl_coverage_dataset_manifest.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
 reports/final/rtl_coverage_raw/README.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact

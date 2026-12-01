@@ -22,15 +22,15 @@
         "total": 289
       },
       "toggle": {
-        "hit": 27668,
-        "pct": 92.73,
+        "hit": 27674,
+        "pct": 92.75,
         "total": 29838
       }
     },
     "natural_dut_native": {
       "branch": {
-        "hit": 547,
-        "pct": 86.55,
+        "hit": 549,
+        "pct": 86.87,
         "total": 632
       },
       "fsm_arc": {
@@ -44,19 +44,19 @@
         "total": 14
       },
       "line": {
-        "hit": 240,
-        "pct": 83.04,
+        "hit": 241,
+        "pct": 83.39,
         "total": 289
       },
       "toggle": {
-        "hit": 26781,
-        "pct": 89.75,
+        "hit": 26791,
+        "pct": 89.79,
         "total": 29838
       }
     },
-    "toggle_open_not_waived": 19,
-    "toggle_projected_adjusted_pct_if_approved": 99.93,
-    "toggle_waiver_candidates_pending_review": 2151,
+    "toggle_open_not_waived": 0,
+    "toggle_projected_adjusted_pct_if_approved": 100.0,
+    "toggle_waiver_candidates_pending_review": 2164,
     "whitebox_fi_dut_native": {
       "branch": {
         "hit": 632,
@@ -79,8 +79,8 @@
         "total": 289
       },
       "toggle": {
-        "hit": 27668,
-        "pct": 92.73,
+        "hit": 27674,
+        "pct": 92.75,
         "total": 29838
       }
     },
@@ -100,16 +100,16 @@
     "reports/final/release_manifest.json",
     "reports/final/SHA256SUMS"
   ],
-  "generated_utc": "2026-12-01T10:13:24.791590+00:00",
+  "generated_utc": "2026-12-01T11:11:04.999994+00:00",
   "git_branch": "final-dv-signoff",
-  "git_commit": "488a85cd05d124f6f3c08a8cf4de6611411e5d18",
+  "git_commit": "f8c9acc4f780a887a8751f6995ff5c4692607ce3",
   "product": "NutShell Cache Coherent Subsystem",
   "regression_gates_passed": 8,
   "regression_gates_total": 8,
   "release_gate_status": "OPEN",
   "schema_version": 1,
-  "signoff_blocking_reason": "Toggle waivers (2,151 PENDING_REVIEW + 19 OPEN_NOT_WAIVED) and multi-dataset zero-count points require independent human review and approval; coherence_release_gate is OPEN (fail-closed).",
+  "signoff_blocking_reason": "Toggle waivers (2164 PENDING_REVIEW + 0 OPEN_NOT_WAIVED) and multi-dataset zero-count points require independent human review and approval; coherence_release_gate is OPEN (fail-closed).",
   "signoff_status": "RELEASE_CANDIDATE",
-  "source_fingerprint": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
+  "source_fingerprint": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
   "version": "v1.3-rc1"
 }

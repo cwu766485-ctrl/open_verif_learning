@@ -1,9 +1,9 @@
 # NutShell Cache v1.3 — Final Frozen Regression Summary
 
 - **Release Status**: **RELEASE CANDIDATE (RC)**
-- **Generated (UTC)**: `2026-12-01T10:13:24.791185+00:00`
-- **Git Branch / Commit**: `final-dv-signoff` / `488a85cd05d124f6f3c08a8cf4de6611411e5d18`
-- **Frozen Source Fingerprint**: `624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0`
+- **Generated (UTC)**: `2026-12-01T11:11:04.999917+00:00`
+- **Git Branch / Commit**: `final-dv-signoff` / `f8c9acc4f780a887a8751f6995ff5c4692607ce3`
+- **Frozen Source Fingerprint**: `308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8`
 
 ## 1. Environment Check (`make doctor`)
 - Python 3.12.3 (`.tooling/venv/bin/python3`)
@@ -13,7 +13,7 @@
 - Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)
 
 ## 2. Frozen Release Regression (`make COHERENCE_JOBS=2 coherence_release_regression`)
-All 8 required gates executed sequentially on the identical frozen Source Fingerprint (`624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0`):
+All 8 required gates executed sequentially on the identical frozen Source Fingerprint (`308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8`):
 
 | Gate Command | Result | Exit | Source Fingerprint Match | Log & SHA-256 Prefix |
 | --- | :---: | ---: | :---: | --- |
@@ -38,7 +38,7 @@ All 8 required gates executed sequentially on the identical frozen Source Finger
 - **Formal (SBY)**: 9 / 9 PASS (arbiter, snoop arbiter, directory, MSHR bank, MSHR cover, directory progress, L1 controller, AXI4 adapter BMC, subsystem SWMR BMC)
 - **Litmus**: 20 / 20 PASS (MP, SB, LB, 2+2W, S, R, CoRR, CoWW, CoRW, CoWR × blocking & pipelined)
 - **RTL Mutation Testing**: 4 / 4 mutations caught (100%)
-- **Full-System Evidence Gate**: PASS (`SHA=488a85cd05d124f6f3c08a8cf4de6611411e5d18`, `runs=69`, `bins=53/53`, `crosses=35/35`)
+- **Full-System Evidence Gate**: PASS (`SHA=f8c9acc4f780a887a8751f6995ff5c4692607ce3`, `runs=69`, `bins=53/53`, `crosses=35/35`)
 - **Full-System Stress Campaign**: 280 / 280 seeds PASS
 - **Controlled Failure Replay Closure**: PASS (`reports/full_system/replay_closure/controlled_checker_failure.json`)
 - **Benchmark v4**: 24 / 24 workload rows validated (`benchmarks/results/coherence_benchmark_v4.json`)

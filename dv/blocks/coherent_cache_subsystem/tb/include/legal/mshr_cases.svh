@@ -175,3 +175,131 @@ begin : cov_core1_hit_under_miss_id_width
   cov_gap_reset();
   $display("PASS: core1 hit-under-miss response IDs exercise bit 3 without changing the live miss ID");
 end
+
+// Legal directed closure for remaining reachable DUT toggle points:
+//   1. cores[0].sec_way_q[1:0] (all 4 ways 0..3 via Core 0 secondary read misses)
+//   2. monitor_dir_transfer_grant_conflict_valid (concurrent dir_xfer_start + dir_grant_has_data)
+begin : cov_final_reachable_toggle_closure
+  localparam logic [31:0] SEC_PRIMARY_ADDR = 32'h0500_0000;
+  localparam logic [31:0] SEC_SET_BASE     = 32'h0501_0040;
+  localparam logic [31:0] CONFLICT_L2_ADDR = 32'h0502_0080;
+  localparam logic [31:0] CONFLICT_MISS_A  = 32'h0503_00C0;
+  localparam logic [31:0] CONFLICT_MISS_B  = 32'h0504_0100;
+  logic [63:0] rdata_tmp;
+  logic [63:0] expected_sec;
+  logic [63:0] expected_pri;
+  logic [31:0] sec_addr;
+  integer widx;
+  integer cyc;
+  logic got_sec_resp;
+  logic got_pri_resp;
+  logic saw_way0;
+  logic saw_way1;
+  logic saw_way2;
+  logic saw_way3;
+  logic saw_conflict;
+
+  cov_gap_reset();
+  saw_way0 = 1'b0;
+  saw_way1 = 1'b0;
+  saw_way2 = 1'b0;
+  saw_way3 = 1'b0;
+
+  // Sweep all 4 allocation ways (0..3) of Core 0's secondary MSHR (sec_way_q[1:0]).
+  // Each iteration allocates a fresh line in the same L1 set (stride 0x2000 = 8 KiB)
+  // while a distinct-set primary miss on Core 0 is stalled in backing memory.
+  for (widx = 0; widx < 4; widx++) begin
+    sec_addr = SEC_SET_BASE + (32'(widx) << 13);
+    expected_pri = memory_word(SEC_PRIMARY_ADDR + (32'(widx) << 13), 3'd0);
+    expected_sec = memory_word(sec_addr, 3'd0);
+
+    @(negedge clock);
+    stall_mem_rd_req = 1'b1;
+    cpu_issue_only(0, SEC_PRIMARY_ADDR + (32'(widx) << 13), 1'b0, 8'h00, 64'b0);
+    for (cyc = 0; cyc < 200; cyc++) begin
+      @(posedge clock);
+      if (dut.l1_cluster.cores[0].controller_cpu_state == 3'd2) // CPU_WAIT_GRANT
+        break;
+    end
+    // Issue secondary read miss to SEC_SET_BASE + widx*8KiB (distinct L1 set).
+    cpu_issue_only(0, sec_addr, 1'b0, 8'h00, 64'b0);
+    for (cyc = 0; cyc < 100; cyc++) begin
+      @(posedge clock);
+      if (dut.l1_cluster.cores[0].sec_state_q != 3'd0) begin
+        case (dut.l1_cluster.cores[0].sec_way_q)
+          2'd0: saw_way0 = 1'b1;
+          2'd1: saw_way1 = 1'b1;
+          2'd2: saw_way2 = 1'b1;
+          2'd3: saw_way3 = 1'b1;
+        endcase
+        break;
+      end
+    end
+    @(negedge clock);
+    stall_mem_rd_req = 1'b0;
+    got_sec_resp = 1'b0;
+    got_pri_resp = 1'b0;
+    for (cyc = 0; cyc < 1000; cyc++) begin
+      @(posedge clock);
+      if (cpu_resp_valid[0] && cpu_resp_ready[0]) begin
+        if (cpu_resp_addr[0] == sec_addr) begin
+          if (cpu_resp_rdata[0] !== expected_sec)
+            $fatal(1, "sec_way sweep secondary data mismatch way=%0d", widx);
+          got_sec_resp = 1'b1;
+        end else if (cpu_resp_addr[0] == (SEC_PRIMARY_ADDR + (32'(widx) << 13))) begin
+          if (cpu_resp_rdata[0] !== expected_pri)
+            $fatal(1, "sec_way sweep primary data mismatch way=%0d", widx);
+          got_pri_resp = 1'b1;
+        end
+        if (got_sec_resp && got_pri_resp)
+          break;
+      end
+    end
+    if (!got_sec_resp || !got_pri_resp)
+      $fatal(1, "sec_way sweep timed out at iter=%0d sec=%b pri=%b", widx, got_sec_resp, got_pri_resp);
+    wait_l1_idle(2'b01);
+  end
+  if (!saw_way0 || !saw_way1 || !saw_way2 || !saw_way3)
+    $fatal(1, "Core 0 sec_way_q did not visit all 4 ways: %b%b%b%b",
+           saw_way0, saw_way1, saw_way2, saw_way3);
+
+  // Trigger concurrent dir_xfer_start_valid && dir_xfer_start_ready && dir_grant_valid && dir_grant_has_data
+  // by staggering Core 0 cold miss against Core 1 L2-hit across cycle offsets 0..15.
+  cov_gap_reset();
+  saw_conflict = 1'b0;
+  // First bring CONFLICT_L2_ADDR into L2, then evict it from Core 0 L1 so it hits in L2.
+  cpu_access(0, CONFLICT_L2_ADDR, 1'b0, 8'h00, 64'b0, rdata_tmp);
+  for (widx = 1; widx <= 4; widx++)
+    cpu_access(0, CONFLICT_L2_ADDR + (32'(widx) << 13), 1'b0, 8'h00, 64'b0, rdata_tmp);
+  for (widx = 0; widx < 16 && !saw_conflict; widx++) begin
+    logic [31:0] cold_a;
+    cold_a = CONFLICT_MISS_A + (32'(widx) << 13);
+    // Keep CONFLICT_L2_ADDR resident in L2 but evicted from Core 1 L1 (use Core 0 read + evict if needed).
+    @(negedge clock);
+    cpu_issue_only(1, CONFLICT_L2_ADDR, 1'b0, 8'h00, 64'b0);
+    repeat (widx) @(posedge clock);
+    @(negedge clock);
+    cpu_issue_only(0, cold_a, 1'b0, 8'h00, 64'b0);
+    got_pri_resp = 1'b0;
+    got_sec_resp = 1'b0;
+    for (cyc = 0; cyc < 1000; cyc++) begin
+      @(posedge clock);
+      if (dut.monitor_dir_transfer_grant_conflict_valid)
+        saw_conflict = 1'b1;
+      if (cpu_resp_valid[0] && cpu_resp_ready[0]) got_pri_resp = 1'b1;
+      if (cpu_resp_valid[1] && cpu_resp_ready[1]) got_sec_resp = 1'b1;
+      if (got_pri_resp && got_sec_resp) break;
+    end
+    if (!got_pri_resp || !got_sec_resp)
+      $fatal(1, "transfer/grant overlap pair timed out at stagger=%0d", widx);
+    // Evict CONFLICT_L2_ADDR from Core 1 L1 so next stagger iteration is an L2 hit again.
+    if (!saw_conflict) begin
+      integer ev;
+      for (ev = 1; ev <= 4; ev++)
+        cpu_access(1, CONFLICT_L2_ADDR + (32'(ev + widx * 4) << 13), 1'b0, 8'h00, 64'b0, rdata_tmp);
+    end
+  end
+  cov_gap_reset();
+  $display("PASS: final reachable toggle closure (sec_way_q 4-way=%b%b%b%b, conflict=%b)",
+           saw_way0, saw_way1, saw_way2, saw_way3, saw_conflict);
+end

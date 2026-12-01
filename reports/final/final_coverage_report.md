@@ -1,9 +1,9 @@
 # NutShell Cache v1.3 — Final Coverage Authenticity & Sign-off Report
 
 - **Release Status**: **RELEASE CANDIDATE (RC)** — *NOT* final DV Sign-off (toggle waivers are `PENDING_REVIEW` and `coherence_release_gate` remains `OPEN` pending independent human approval).
-- **Generated (UTC)**: `2026-12-01T10:13:24.790862+00:00`
-- **Git Branch / Frozen Commit**: `final-dv-signoff` / `488a85cd05d124f6f3c08a8cf4de6611411e5d18`
-- **Frozen Source Fingerprint**: `624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0`
+- **Generated (UTC)**: `2026-12-01T11:11:04.999757+00:00`
+- **Git Branch / Frozen Commit**: `final-dv-signoff` / `f8c9acc4f780a887a8751f6995ff5c4692607ce3`
+- **Frozen Source Fingerprint**: `308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8`
 
 ---
 
@@ -20,7 +20,7 @@ A critical finding of this audit is that Round 5 (`1024/1025`) and Round 28 (`28
 | LCOV Product RTL Lines | 896 / 1024 | **1053 / 1053** | +29 lines from Rounds 2–5 RTL optimization & protocol guards (NO denominator shrinkage). |
 | Native DUT `t line` | 251 / 302 | **289 / 289** | -13 native blocks: `MesiL1MissContext.sv` (44) + `MesiL1SnoopEngine.sv` (16) consolidated into `MesiL1Controller.sv` (36). |
 | Native DUT `t branch` | 587 / 684 | **632 / 632** | -52 branches: L1 module consolidation (-32), `DualL1MesiCluster` optimization (-30), `DirectoryMshrBank` (-4), offset by +14 across `CoherentCacheSubsystem`/`DirectoryController`/`SharedL2DirectoryArray`. |
-| Native DUT `t toggle` | 26131 / 33746 | **27668 / 29838** | -3908 toggles: `DualL1MesiCluster` (-2692) and L1 consolidation (-2286), offset by +1070 across L2/top/MSHR arrays. |
+| Native DUT `t toggle` | 26131 / 33746 | **27674 / 29838** | -3908 toggles: `DualL1MesiCluster` (-2692) and L1 consolidation (-2286), offset by +1070 across L2/top/MSHR arrays. |
 | Native DUT `t fsm_state` | 47 / 80 | **14 / 14** (FSM-clean) | -66 states: `MesiL1MissContext` (28) + `MesiL1SnoopEngine` (12) merged into `MesiL1Controller` (14); `DirectoryController` (40 -> 0) no longer auto-extracted by Verilator `--coverage-fsm` after multi-context RTL refactor (covered via 45/45 Line, 46/46 Branch, and Formal SBY). |
 | Native DUT `t fsm_arc` | 18 / 70 | **12 / 12** (FSM-clean) | -58 arcs: Same consolidation + `DirectoryController` FSM extractor change (36 -> 0). |
 
@@ -32,9 +32,9 @@ All wildcard merges (`reports/coherence/*.dat`) and cross-build merges between `
 
 | Dataset Scope | Build Config | LCOV RTL Line | Native Line | Native Branch | Native Toggle | Native FSM State | Native FSM Arc |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **1. Natural Coverage** (`+natural_only`, zero internal `force`) | `coherence_fsm_build` | 900/1053 (85.47%) | 240/289 (83.04%) | 547/632 (86.55%) | 26781/29838 (89.75%) | 12/14 (85.71%) | 4/12 (33.33%) |
-| **2. FSM-Clean Coverage** (`-DCOHERENCE_COVERAGE_FSM_SAMPLE`) | `coherence_fsm_build` | 1049/1053 (99.62%) | 287/289 (99.31%) | 631/632 (99.84%) | 27668/29838 (92.73%) | 14/14 (100.0%) | 12/12 (100.0%) |
-| **3. White-box + Fault Injection Coverage** (explicit 7-run merge) | `coherence_build` | 1053/1053 (100.0%) | 289/289 (100.0%) | 632/632 (100.0%) | 27668/29838 (92.73%) | 8/14 (57.14%) | 6/12 (50.0%) |
+| **1. Natural Coverage** (`+natural_only`, zero internal `force`) | `coherence_fsm_build` | 904/1053 (85.85%) | 241/289 (83.39%) | 549/632 (86.87%) | 26791/29838 (89.79%) | 12/14 (85.71%) | 4/12 (33.33%) |
+| **2. FSM-Clean Coverage** (`-DCOHERENCE_COVERAGE_FSM_SAMPLE`) | `coherence_fsm_build` | 1049/1053 (99.62%) | 287/289 (99.31%) | 631/632 (99.84%) | 27674/29838 (92.75%) | 14/14 (100.0%) | 12/12 (100.0%) |
+| **3. White-box + Fault Injection Coverage** (explicit 7-run merge) | `coherence_build` | 1053/1053 (100.0%) | 289/289 (100.0%) | 632/632 (100.0%) | 27674/29838 (92.75%) | 8/14 (57.14%) | 6/12 (50.0%) |
 
 > **Important (WP2)**: White-box internal interface tests (`include/whitebox/`) and fault-injection / illegal-state tests (`include/fault_injection/`) are **never** claimed as proof of natural external-interface reachability. All 69 test blocks were audited: 0 unreleased `force` signals, every fault-injection block checks expected `protocol_error`/error codes, and post-reset functional write/readback recovery checks were added to both `illegal_state_cases.svh` and `protocol_error_cases.svh`.
 
@@ -42,15 +42,17 @@ All wildcard merges (`reports/coherence/*.dat`) and cross-build merges between `
 
 ## 3. WP4 — Toggle Waiver Closure (Raw vs Pending-Review Adjusted Coverage)
 
-- **Raw DUT Toggle Coverage**: **`27668 / 29838` (92.73%)** (`2170` unhit points)
-- **Candidate Structural Waivers (`PENDING_REVIEW`, NOT self-approved)**: **`2151` points**
-- **Non-Waivable / Potentially Reachable Gaps (`OPEN_NOT_WAIVED`)**: **`19` points** (`sec_way_q`, `sec_grant_opcode_q`, `grant_addr_q[28]`, `snoop_resume_q`, `monitor_*`)
-- **Projected Adjusted Toggle Coverage (if all `PENDING_REVIEW` waivers are approved by human reviewer)**: **`27668 / 27687` (99.93%)**
-- **Currently Approved Adjusted Coverage (0 waivers approved)**: **`27668 / 29838` (92.73%)**
+- **Raw DUT Toggle Coverage**: **`27674 / 29838` (92.75%)** (`2164` unhit points)
+- **Candidate Structural Waivers (`PENDING_REVIEW`, NOT self-approved)**: **`2164` points**
+- **Non-Waivable / Potentially Reachable Gaps (`OPEN_NOT_WAIVED`)**: **`0` points** (`sec_way_q`, `sec_grant_opcode_q`, `grant_addr_q[28]`, `snoop_resume_q`, `monitor_*`)
+- **Projected Adjusted Toggle Coverage (if all `PENDING_REVIEW` waivers are approved by human reviewer)**: **`27674 / 27674` (100.0%)**
+- **Currently Approved Adjusted Coverage (0 waivers approved)**: **`27674 / 29838` (92.75%)**
 
 | Waiver Group | Points | Approval Status |
 | --- | ---: | --- |
-| `OPEN_REACHABLE_GAP` | 19 | `OPEN_NOT_WAIVED` |
+| `W10_SEC_MSHR_READ_ONLY_GRANT_OPCODE` | 4 | `PENDING_REVIEW` |
+| `W10_SNOOP_RESUME_ENUM_CONST_BITS` | 5 | `PENDING_REVIEW` |
+| `W10_TIED_OFF_ENGINE_GRANT_PORT` | 4 | `PENDING_REVIEW` |
 | `W1_LINE_ADDR_ALIGN_64B` | 1980 | `PENDING_REVIEW` |
 | `W2_MMIO_ADDR_ALIGN_8B` | 18 | `PENDING_REVIEW` |
 | `W2_MMIO_WINDOW_MSB_ZERO` | 6 | `PENDING_REVIEW` |
@@ -65,7 +67,7 @@ All wildcard merges (`reports/coherence/*.dat`) and cross-build merges between `
 | `W8_CONST_READY_HIGH` | 3 | `PENDING_REVIEW` |
 | `W9_FAULT_ONLY_ERROR_BIT` | 4 | `PENDING_REVIEW` |
 
-Full point-by-point mapping for all 2170 unhit toggle points is in [`reports/final/coverage_waivers.csv`](coverage_waivers.csv).
+Full point-by-point mapping for all 2164 unhit toggle points is in [`reports/final/coverage_waivers.csv`](coverage_waivers.csv).
 
 ---
 

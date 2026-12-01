@@ -17,9 +17,9 @@
       "target": "coherence_fsm_build"
     }
   },
-  "generated_utc": "2026-12-01T10:13:24.757616+00:00",
+  "generated_utc": "2026-12-01T11:11:04.980737+00:00",
   "git_branch": "final-dv-signoff",
-  "git_commit": "488a85cd05d124f6f3c08a8cf4de6611411e5d18",
+  "git_commit": "f8c9acc4f780a887a8751f6995ff5c4692607ce3",
   "merge_policy": "STRICT_SAME_BUILD_ONLY (no wildcard *.dat merges; coherence_build and coherence_fsm_build are never merged)",
   "schema_version": 1,
   "separated_datasets": {
@@ -47,8 +47,8 @@
           "total": 289
         },
         "toggle": {
-          "hit": 27668,
-          "pct": 92.73,
+          "hit": 27674,
+          "pct": 92.75,
           "total": 29838
         }
       },
@@ -58,7 +58,7 @@
         "total": 1053
       },
       "raw_file": "reports/coherence/datasets/fsm/fsm_clean.dat",
-      "raw_sha256": "59cc2cd167f77ea5ace2faec95ff510692413fe39aef3378caa868fdccf126a4",
+      "raw_sha256": "6c713cac97d0b78cb73b0adb624e53002d2c0c76da37c9f6b9f812076fed12b2",
       "scope": "FSM-Clean Subsystem Regression (-DCOHERENCE_COVERAGE_FSM_SAMPLE, no cpu_state_q deposit)"
     },
     "independent_audit_datasets": {
@@ -323,8 +323,8 @@
       "build": "coherence_fsm_build",
       "dut_native": {
         "branch": {
-          "hit": 547,
-          "pct": 86.55,
+          "hit": 549,
+          "pct": 86.87,
           "total": 632
         },
         "fsm_arc": {
@@ -338,23 +338,23 @@
           "total": 14
         },
         "line": {
-          "hit": 240,
-          "pct": 83.04,
+          "hit": 241,
+          "pct": 83.39,
           "total": 289
         },
         "toggle": {
-          "hit": 26781,
-          "pct": 89.75,
+          "hit": 26791,
+          "pct": 89.79,
           "total": 29838
         }
       },
       "lcov_rtl_line": {
-        "hit": 900,
-        "pct": 85.47,
+        "hit": 904,
+        "pct": 85.85,
         "total": 1053
       },
       "raw_file": "reports/coherence/datasets/natural/natural.dat",
-      "raw_sha256": "98d10f91ab2e9baef5995e544fefdb3bb0e0304792e617ff457969c33c441e06",
+      "raw_sha256": "f2a757a229a40b222c02dd7918f8d73c4b73b19d52e3caf7fafcc5466e54c8bb",
       "scope": "Natural System Tests Only (+natural_only, zero internal DUT force/deposit)"
     },
     "whitebox_fault_injection_subsystem": {
@@ -381,8 +381,8 @@
           "total": 289
         },
         "toggle": {
-          "hit": 27668,
-          "pct": 92.73,
+          "hit": 27674,
+          "pct": 92.75,
           "total": 29838
         }
       },
@@ -392,9 +392,9 @@
         "total": 1053
       },
       "raw_file": "reports/coherence/coverage.dat",
-      "raw_sha256": "ef498667f85d3f1d4074ef7d00e452e3520acb70a8ec97800882a8a6e81704c8",
+      "raw_sha256": "9189c6ff31c69819452344e2132d1ce95f055874d39af3c9eabd9c786fe0ba31",
       "scope": "Full Subsystem including White-box Internal Interface + Fault Injection + Illegal State (explicit 7-run merge, same build)"
     }
   },
-  "source_fingerprint": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+  "source_fingerprint": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
 }
