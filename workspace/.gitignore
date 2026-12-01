@@ -1,0 +1,54 @@
+# Local toolchains and downloaded third-party packages
+.tooling/
+tmp/
+
+# Picker-generated DUT and native libraries
+labs/course2_picker_fifo/generated/
+*.so
+
+# Simulation, coverage, and test artifacts
+*.fst
+*.dat
+reports/
+.pytest_cache/
+**/__pycache__/
+*.py[cod]
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Nested repository metadata is kept outside the submission tree.  The parent
+# repository must contain the actual source files, not gitlink pointers.
+**/.git/
+**/.git
+**/.gitmodules
+
+# Third-party toolchains, build products and language caches
+**/build/
+**/out/
+**/target/
+**/debug/
+**/.bsp/
+**/.metals/
+**/.mill/
+**/*.class
+**/*.jar
+**/*.log
+**/*.vcd
+**/*.wlf
+**/report/*.tex
+**/generated/
+**/Cache/
+**/Cache_modular/
+**/picker_out/
+
+# NutShell FPGA images and external run bundles are not needed to reproduce
+# the cache verification task.
+nutshell_src/fpga/boot/
+nutshell_src/ready-to-run/
+
+# Local backups of the two upstream repositories' histories.
+tmp/git-metadata/

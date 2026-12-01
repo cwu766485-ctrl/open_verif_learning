@@ -95,6 +95,9 @@ jobs:
       - name: Run coherence and formal regression
         run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_verify
 
+      - name: Enforce per-instance RTL FSM coverage
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_rtl_fsm_gate
+
       - name: Run integrated full-system verification
         run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_coverage
 
