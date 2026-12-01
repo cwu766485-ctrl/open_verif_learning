@@ -100,9 +100,9 @@
     "reports/final/release_manifest.json",
     "reports/final/SHA256SUMS"
   ],
-  "generated_utc": "2026-12-01T11:11:04.999994+00:00",
+  "generated_utc": "2026-12-01T14:13:12.584963+00:00",
   "git_branch": "final-dv-signoff",
-  "git_commit": "f8c9acc4f780a887a8751f6995ff5c4692607ce3",
+  "git_commit": "74fed30637aa60077539859aa480db7d0628eee5",
   "product": "NutShell Cache Coherent Subsystem",
   "regression_gates_passed": 8,
   "regression_gates_total": 8,

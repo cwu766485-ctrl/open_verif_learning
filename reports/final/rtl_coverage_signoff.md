@@ -2,12 +2,12 @@
 
 **Decision: OPEN**
 
-- Repository HEAD: `488a85cd05d124f6f3c08a8cf4de6611411e5d18`
-- Verification source fingerprint: `624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0`
-- Raw points inventoried: 80268; zero-count points requiring review: 28098
-- Raw-hit execution attestations: 52170/52170; unattested hits: 0
-- Zero-point decisions recorded: 0 (COVERED=0, PROVEN_UNREACHABLE=0, REVIEWED_WAIVER=0, OPEN=0, BLOCKED=0); zero OPEN/BLOCKED: 28098
-- Archived stale historical decisions: 19; unreviewed zero-count rows: 28098
+- Repository HEAD: `74fed30637aa60077539859aa480db7d0628eee5`
+- Verification source fingerprint: `308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8`
+- Raw points inventoried: 80268; zero-count points requiring review: 28092
+- Raw-hit execution attestations: 52176/52176; unattested hits: 0
+- Zero-point decisions recorded: 0 (COVERED=0, PROVEN_UNREACHABLE=0, REVIEWED_WAIVER=0, OPEN=0, BLOCKED=0); zero OPEN/BLOCKED: 28092
+- Archived stale historical decisions: 19; unreviewed zero-count rows: 28092
 - Reviewed waivers accepted: 0
 
 Coverage remains separated by elaborated top and metric; these tables are not summed across datasets.
@@ -33,7 +33,7 @@ RAW_COVERED means only that a nonzero point was observed in the exact hashed dat
 | main_subsystem | fsm_arc | 6/12 | 6/12 | 6 |
 | main_subsystem | fsm_state | 8/14 | 8/14 | 6 |
 | main_subsystem | line | 1053/1053 | 1053/1053 | 0 |
-| main_subsystem | toggle | 27668/29838 | 27668/29838 | 2170 |
+| main_subsystem | toggle | 27674/29838 | 27674/29838 | 2164 |
 | mesi_l1_controller | branch | 37/42 | 37/42 | 5 |
 | mesi_l1_controller | fsm_arc | 3/6 | 3/6 | 3 |
 | mesi_l1_controller | fsm_state | 7/7 | 7/7 | 0 |
@@ -63,7 +63,7 @@ RAW_COVERED means only that a nonzero point was observed in the exact hashed dat
 - directory_mshr_bank / toggle: 1855 unresolved finding(s)
 - main_subsystem / fsm_arc: 6 unresolved finding(s)
 - main_subsystem / fsm_state: 6 unresolved finding(s)
-- main_subsystem / toggle: 2170 unresolved finding(s)
+- main_subsystem / toggle: 2164 unresolved finding(s)
 - mesi_l1_controller / branch: 5 unresolved finding(s)
 - mesi_l1_controller / fsm_arc: 3 unresolved finding(s)
 - mesi_l1_controller / line: 23 unresolved finding(s)
@@ -74,6 +74,6 @@ RAW_COVERED means only that a nonzero point was observed in the exact hashed dat
 - shared_line_engine / branch: 8 unresolved finding(s)
 - shared_line_engine / line: 3 unresolved finding(s)
 - shared_line_engine / toggle: 344 unresolved finding(s)
-- 28098 total point-level/infrastructure finding(s); see the machine-readable gate JSON and point matrix for stable IDs and details.
+- 28092 total point-level/infrastructure finding(s); see the machine-readable gate JSON and point matrix for stable IDs and details.
 
 A PASS requires current source and dataset fingerprints, hashed regression logs for all required gates, valid Test/Checker source contracts, and an individual accepted disposition for every zero-count point. A zero-count point cannot be marked COVERED; it must first be observed in this exact dataset. PROVEN_UNREACHABLE and REVIEWED_WAIVER require evidence and independent approval. Raw hits are never transferred across elaborated Tops, and no disposition changes Raw Coverage.

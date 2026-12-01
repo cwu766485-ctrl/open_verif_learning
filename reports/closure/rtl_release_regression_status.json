@@ -1,5 +1,5 @@
 {
-  "completed_utc": "2026-12-01T10:10:26.085682+00:00",
+  "completed_utc": "2026-12-01T14:12:24.164296+00:00",
   "required_gates": [
     "coherence_verify",
     "coherence_full_system_verify",
@@ -13,87 +13,87 @@
   "runs": {
     "coherence_coverage_audit": {
       "command": "make COHERENCE_JOBS=2 coherence_coverage_audit",
-      "completed_utc": "2026-12-01T10:07:44.348035+00:00",
+      "completed_utc": "2026-12-01T14:07:09.062589+00:00",
       "log": "reports/closure/release_runs/coherence_coverage_audit.log",
-      "log_sha256": "6d88fe3bd6669cd2c55fac25d9eb774c10485c4e3a5175b81fa6de33d6cec0fe",
+      "log_sha256": "d230b83852792ad41deeed430116f0a6e21136f6a3a974349e79967af7f7b301",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     },
     "coherence_full_system_cross_closure": {
       "command": "make COHERENCE_JOBS=2 coherence_full_system_cross_closure",
-      "completed_utc": "2026-12-01T09:31:36.501707+00:00",
+      "completed_utc": "2026-12-01T13:10:05.968608+00:00",
       "log": "reports/closure/release_runs/coherence_full_system_cross_closure.log",
-      "log_sha256": "596fb2d6aec165c4705253decc8c863950b8fc74e78d9cef63945e11f95f116d",
+      "log_sha256": "dd08740917864e2d28b44061071a3b489c8feaaba3e790f532ce8c8aded928b6",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     },
     "coherence_full_system_evidence_gate": {
       "command": "make COHERENCE_JOBS=2 coherence_full_system_evidence_gate",
-      "completed_utc": "2026-12-01T10:07:49.018918+00:00",
+      "completed_utc": "2026-12-01T14:07:13.270719+00:00",
       "log": "reports/closure/release_runs/coherence_full_system_evidence_gate.log",
-      "log_sha256": "df6de6085f49b924128dc723e7b31785da2aaa97fa8cde5833aeabdc66a3f7a1",
+      "log_sha256": "f755b3729fc25d18a737224a6d848a58710787ff5bc6aa397f8d0aeb0c542618",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     },
     "coherence_full_system_replay_closure": {
       "command": "make COHERENCE_JOBS=2 coherence_full_system_replay_closure",
-      "completed_utc": "2026-12-01T10:10:26.084135+00:00",
+      "completed_utc": "2026-12-01T14:12:24.151747+00:00",
       "log": "reports/closure/release_runs/coherence_full_system_replay_closure.log",
-      "log_sha256": "1c34a3c05aac32f0e87e1371ab40a3f374abf8064580cbdf26d29f953d58d71d",
+      "log_sha256": "ba6d35c5fd7ceaaf8eaffac86286de2b2e3153eb1ac14a1caf2c90b906bf0975",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     },
     "coherence_full_system_stress": {
       "command": "make COHERENCE_JOBS=2 coherence_full_system_stress",
-      "completed_utc": "2026-12-01T09:59:45.942174+00:00",
+      "completed_utc": "2026-12-01T13:54:22.173132+00:00",
       "log": "reports/closure/release_runs/coherence_full_system_stress.log",
-      "log_sha256": "0b349ba8e37ac9be36762a2f647033934e6726f96332ed49d892f4bf8fbdab42",
+      "log_sha256": "8b5530778bb4d4a6f69440bcc6b1145c10f60229403501601469c49d7c8fb910",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     },
     "coherence_full_system_verify": {
       "command": "make COHERENCE_JOBS=2 coherence_full_system_verify",
-      "completed_utc": "2026-12-01T09:22:34.126600+00:00",
+      "completed_utc": "2026-12-01T12:56:30.173591+00:00",
       "log": "reports/closure/release_runs/coherence_full_system_verify.log",
-      "log_sha256": "d3ab6e2b8926a958d10f3948c17eb3d8df5bb5941a0fcb868d0851849d89d166",
+      "log_sha256": "54fa03370c30b43113655206560c00216b2c902dd6996cc9e8f5eb6cb7729348",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     },
     "coherence_hit_under_miss": {
       "command": "make COHERENCE_JOBS=2 coherence_hit_under_miss",
-      "completed_utc": "2026-12-01T09:28:31.993240+00:00",
+      "completed_utc": "2026-12-01T13:04:54.344358+00:00",
       "log": "reports/closure/release_runs/coherence_hit_under_miss.log",
-      "log_sha256": "fabadd2c133fa37424dac981f9c2d66f4611b756ec7c5b9cd9243386ec451a7d",
+      "log_sha256": "f476614a1316d763beab4af090fcfd350a5db9cd132864b60b8cf8602dea2fa9",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     },
     "coherence_verify": {
       "command": "make COHERENCE_JOBS=2 coherence_verify",
-      "completed_utc": "2026-12-01T08:59:09.110934+00:00",
+      "completed_utc": "2026-12-01T12:19:55.245262+00:00",
       "log": "reports/closure/release_runs/coherence_verify.log",
-      "log_sha256": "a1791833126da66794c2dcb12fee0efc731f444b3351f768cc3ae88238d4a76e",
+      "log_sha256": "fa3122b100470c65bd2e207a3bd2436634dab405e527a45e58cae84ec5dcd998",
       "result": "PASS",
       "returncode": 0,
-      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+      "source_fingerprint_after": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+      "source_fingerprint_before": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
     }
   },
   "schema_version": 1,
-  "source_fingerprint": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
-  "started_utc": "2026-12-01T08:39:58.321657+00:00",
-  "updated_utc": "2026-12-01T10:10:26.084165+00:00"
+  "source_fingerprint": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8",
+  "started_utc": "2026-12-01T11:33:43.847502+00:00",
+  "updated_utc": "2026-12-01T14:12:24.151880+00:00"
 }

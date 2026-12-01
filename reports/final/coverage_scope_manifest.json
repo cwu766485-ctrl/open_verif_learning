@@ -17,9 +17,9 @@
       "target": "coherence_fsm_build"
     }
   },
-  "generated_utc": "2026-12-01T11:11:04.980737+00:00",
+  "generated_utc": "2026-12-01T14:13:12.558974+00:00",
   "git_branch": "final-dv-signoff",
-  "git_commit": "f8c9acc4f780a887a8751f6995ff5c4692607ce3",
+  "git_commit": "74fed30637aa60077539859aa480db7d0628eee5",
   "merge_policy": "STRICT_SAME_BUILD_ONLY (no wildcard *.dat merges; coherence_build and coherence_fsm_build are never merged)",
   "schema_version": 1,
   "separated_datasets": {
@@ -213,13 +213,13 @@
             "total": 1053
           },
           "toggle": {
-            "hit": 27668,
-            "miss": 2170,
+            "hit": 27674,
+            "miss": 2164,
             "total": 29838
           }
         },
         "raw_file": "reports/coherence/coverage.dat",
-        "raw_sha256": "ef498667f85d3f1d4074ef7d00e452e3520acb70a8ec97800882a8a6e81704c8",
+        "raw_sha256": "9189c6ff31c69819452344e2132d1ce95f055874d39af3c9eabd9c786fe0ba31",
         "top": "CoherentCacheSubsystem_tb"
       },
       "mesi_l1_controller": {

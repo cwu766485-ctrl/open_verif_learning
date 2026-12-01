@@ -1,6 +1,6 @@
 # Phase 1 Coverage Infrastructure Audit and Baseline Freeze
 
-Generated from the full regression artifacts on 2026-12-01 18:07 +08.
+Generated from the full regression artifacts on 2026-12-01 22:05 +08.
 
 ## Scope and source accounting
 
@@ -17,9 +17,9 @@ Each normalized (source, line) record is counted once. Hit + missed must equal t
 | Category | Hit | Total | Missed | Reconciliation |
 | --- | ---: | ---: | ---: | --- |
 | Product RTL | 1053 | 1053 | 0 | 1053 + 0 = 1053 |
-| Testbench | 1763 | 1799 | 36 | 1763 + 36 = 1799 |
+| Testbench | 1807 | 1845 | 38 | 1807 + 38 = 1845 |
 | Generated/Other | 0 | 0 | 0 | 0 + 0 = 0 |
-| **All source records** | **2816** | **2852** | **36** | **2816 + 36 = 2852** |
+| **All source records** | **2860** | **2898** | **38** | **2860 + 38 = 2898** |
 
 ## Native Verilator coverage by source category
 
@@ -27,8 +27,8 @@ Native point totals are parsed from merged coverage.dat by point type; point hit
 
 | Category | Branch hit/total | Toggle hit/total | FSM state hit/total | FSM arc hit/total |
 | --- | ---: | ---: | ---: | ---: |
-| Product RTL | 632/632 | 27668/29838 | 8/14 | 6/12 |
-| Testbench | 329/430 | 5338/6632 | N/A (0 points) | N/A (0 points) |
+| Product RTL | 632/632 | 27674/29838 | 8/14 | 6/12 |
+| Testbench | 344/450 | 5340/6632 | N/A (0 points) | N/A (0 points) |
 | Generated/Other | N/A (0 points) | N/A (0 points) | N/A (0 points) | N/A (0 points) |
 
 ## Product RTL module raw coverage
@@ -40,7 +40,7 @@ Line columns use unique LCOV source-line records. Native columns use point recor
 | `rtl/bus/apb/CachePerformanceCsr.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 0 | 34/34 | 656/740 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 79/79 | 0 | 152/152 | 7326/7764 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 79/79 | 0 | 152/152 | 7330/7764 | N/A | N/A |
 | `rtl/coherence/SharedLineEngine.sv` | 104/104 | 0 | 52/52 | 572/648 | N/A | N/A |
 | `rtl/common/CoherenceProtocol.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/directory/DirectoryController.sv` | 186/186 | 0 | 46/46 | 535/616 | N/A | N/A |
@@ -54,7 +54,7 @@ Line columns use unique LCOV source-line records. Native columns use point recor
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | 0 | N/A | 248/272 | N/A | N/A |
 | `rtl/l2/SharedL2DirectoryArray.sv` | 107/107 | 0 | 76/76 | 1844/1970 | N/A | N/A |
 | `rtl/top/CoherentCacheAxiSubsystem.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 123/123 | 0 | 58/58 | 7324/7984 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 123/123 | 0 | 58/58 | 7326/7984 | N/A | N/A |
 
 ## Every uncovered Product RTL line (0 lines)
 

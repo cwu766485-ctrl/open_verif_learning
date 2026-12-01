@@ -1,8 +1,8 @@
 # NutShell Cache v1.3 — Final Coverage Authenticity & Sign-off Report
 
 - **Release Status**: **RELEASE CANDIDATE (RC)** — *NOT* final DV Sign-off (toggle waivers are `PENDING_REVIEW` and `coherence_release_gate` remains `OPEN` pending independent human approval).
-- **Generated (UTC)**: `2026-12-01T11:11:04.999757+00:00`
-- **Git Branch / Frozen Commit**: `final-dv-signoff` / `f8c9acc4f780a887a8751f6995ff5c4692607ce3`
+- **Generated (UTC)**: `2026-12-01T14:13:12.583152+00:00`
+- **Git Branch / Frozen Commit**: `final-dv-signoff` / `74fed30637aa60077539859aa480db7d0628eee5`
 - **Frozen Source Fingerprint**: `308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8`
 
 ---
@@ -80,4 +80,4 @@ Full point-by-point mapping for all 2164 unhit toggle points is in [`reports/fin
   - Full-system stress campaign: **280 / 280 seeds PASS**
   - Litmus memory-ordering suite (10 families × 2 modes): **20 / 20 PASS**
   - RTL Mutation campaign: **4 / 4 caught (100%)**
-  - Release Gate (`coherence_release_gate`): **`OPEN`** (`28098` zero-count points across 8 independent datasets without independent human-approved review records).
+  - Release Gate (`coherence_release_gate`): **`OPEN`** (`28092` zero-count points across 8 independent datasets without independent human-approved review records).
