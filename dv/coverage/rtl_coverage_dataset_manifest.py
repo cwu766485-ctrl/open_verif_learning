@@ -51,11 +51,13 @@ DATASET_META = {
             "test_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh", "markers": ["PASS: AXI memory-model end-to-end MESI read/write stress"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["PASS: AXI four outstanding refills", "PASS: AXI owner-missing ACK retries from L2", "PASS: AXI R SLVERR", "PASS: AXI B SLVERR", "PASS: AXI address walk"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["PASS: AXI wrapper arbitrates and backpressures MMIO", "PASS: AXI early RLAST and unknown RID"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh", "markers": ["initial begin : axi_response_backpressure_injection", "AXI R response changed during forced backpressure"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh", "markers": ["task automatic cpu_access", "returned %016x expected %016x"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["Owner-missing ACK retry did not hit L2", "An AXI request or response escaped from before reset", "AXI SLVERR was not classified as a memory error"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["Backpressured MMIO response lost its owner or payload", "APB failed to reject", "Early RLAST or unknown RID was not rejected"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh", "markers": ["$fatal"]},
             ],
         },
