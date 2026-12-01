@@ -21,6 +21,8 @@
   logic hold_read_responses = 1'b0;
   logic inject_read_slverr = 1'b0;
   logic inject_write_slverr = 1'b0;
+  logic inject_early_rlast = 1'b0;
+  logic inject_wrong_rid = 1'b0;
 
   logic rd_active_q [0:MODEL_SLOTS-1];
   logic [TXN_ID_WIDTH-1:0] rd_id_q [0:MODEL_SLOTS-1];
@@ -66,10 +68,10 @@
                   ((cycle_count_q % 5) != 0);
     axi_wready = !reset && ((cycle_count_q % 4) != 1);
     axi_rvalid = r_hold_valid_q;
-    axi_rid = r_hold_id_q;
+    axi_rid = r_hold_id_q ^ (inject_wrong_rid ? (TXN_ID_WIDTH'(1) << (TXN_ID_WIDTH-1)) : '0);
     axi_rdata = r_hold_data_q;
     axi_rresp = (inject_read_slverr && r_hold_beat_q == 3'd2) ? 2'b10 : 2'b00;
-    axi_rlast = (r_hold_beat_q == 3'd7);
+    axi_rlast = (r_hold_beat_q == 3'd7) || (inject_early_rlast && r_hold_beat_q == 3'd2);
     axi_bvalid = b_hold_valid_q;
     axi_bid = b_hold_id_q;
     axi_bresp = inject_write_slverr ? 2'b10 : 2'b00;
@@ -140,7 +142,7 @@
         if (rd_active_q[i]) active_rd_count = active_rd_count + 1;
       next_rd_count = active_rd_count;
       if (axi_arvalid && axi_arready) next_rd_count = next_rd_count + 1;
-      if (r_hold_valid_q && axi_rready && (r_hold_beat_q == 3'd7))
+      if (r_hold_valid_q && axi_rready && axi_rlast)
         next_rd_count = next_rd_count - 1;
       if (next_rd_count > peak_read_outstanding_q)
         peak_read_outstanding_q <= next_rd_count;
@@ -179,7 +181,7 @@
 
       if (r_hold_valid_q && axi_rready) begin
         returned_r_beat_count_q <= returned_r_beat_count_q + 1;
-        if (r_hold_beat_q == 3'd7) begin
+        if (axi_rlast) begin
           rd_active_q[r_hold_slot_q] <= 1'b0;
           rd_beat_q[r_hold_slot_q] <= '0;
         end else begin

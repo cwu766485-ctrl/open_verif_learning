@@ -4,6 +4,8 @@
     hold_read_responses = 1'b0;
     inject_read_slverr = 1'b0;
     inject_write_slverr = 1'b0;
+    inject_early_rlast = 1'b0;
+    inject_wrong_rid = 1'b0;
     repeat (3) @(posedge clock);
     @(negedge clock);
     if (fatal_error || axi_adapter_protocol_error || memory_adapter_error ||
@@ -217,6 +219,8 @@
     $display("PASS: AXI address walk and bidirectional masked data checked across cores");
   endtask
 
+`include "include/external_port_cases.svh"
+
   task automatic run_axi_coverage_cases;
     localparam logic [31:0] COLD_LINE = 32'h0002_4018;
     localparam logic [31:0] VICTIM_BASE = 32'h0003_8000;
@@ -253,4 +257,6 @@
     cpu_access(1, 1'b0, VICTIM_BASE, '0, 1'b1, cold_word(VICTIM_BASE));
     $display("PASS: AXI B SLVERR fails closed and recovers after reset");
     check_data_and_address_patterns();
+    check_external_mmio_and_apb();
+    check_malformed_axi_reads();
   endtask
