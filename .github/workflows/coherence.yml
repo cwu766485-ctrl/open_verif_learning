@@ -1,0 +1,182 @@
+name: Cache coherence RTL and DV
+
+on:
+  push:
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/coherence.yml"
+      - "Makefile"
+      - "requirements-dv.txt"
+      - "rtl/**"
+      - "dv/**"
+      - "formal/**"
+      - "tests/**"
+      - "scripts/**"
+      - "workloads/**"
+  pull_request:
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/coherence.yml"
+      - "Makefile"
+      - "requirements-dv.txt"
+      - "rtl/**"
+      - "dv/**"
+      - "formal/**"
+      - "tests/**"
+      - "scripts/**"
+      - "workloads/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coherence-regression:
+    name: Coherence, formal, and full-system regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up RTL and formal tools
+        uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: "2026-10-21"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install build dependencies
+        run: bash .github/scripts/install-apt-deps-with-retry.sh
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .tooling/venv
+          source .tooling/venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dv.txt
+
+      - name: Build pinned Picker bridge
+        env:
+          PICKER_REF: c100874936aad4030d3bc4c8425ab652f2fbc7ad
+          XCOMM_REF: 23ba5c47310a74dab1567a4ca54ad85dec4512cb
+        run: |
+          set -euo pipefail
+          mkdir -p .tooling/picker/dependence
+          git init -q .tooling/picker
+          git -C .tooling/picker remote add origin https://github.com/XS-MLVP/picker.git
+          git -C .tooling/picker fetch --depth=1 origin "$PICKER_REF"
+          git -C .tooling/picker checkout --detach FETCH_HEAD
+          git init -q .tooling/picker/dependence/xcomm
+          git -C .tooling/picker/dependence/xcomm remote add origin https://github.com/XS-MLVP/xcomm.git
+          git -C .tooling/picker/dependence/xcomm fetch --depth=1 origin "$XCOMM_REF"
+          git -C .tooling/picker/dependence/xcomm checkout --detach FETCH_HEAD
+          source .tooling/venv/bin/activate
+          XCOMM_SKIP_ALIGN=1 make -C .tooling/picker NPROC=2 init
+          make -C .tooling/picker NPROC=2 build \
+            ARGS="-DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/.tooling/picker-install"
+          make -C .tooling/picker NPROC=2 install \
+            ARGS="-DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/.tooling/picker-install"
+
+      - name: Install pinned SymbiYosys frontend
+        run: |
+          git clone --filter=blob:none https://github.com/YosysHQ/sby.git .tooling/sby-source
+          git -C .tooling/sby-source checkout b1a1e98cba941ec8433f8dc27f416cd7bb7f14be
+          make -C .tooling/sby-source install \
+            PREFIX="$GITHUB_WORKSPACE/.tooling/sby-install"
+
+      - name: Check toolchain
+        run: source scripts/env.sh && make doctor
+
+      - name: Run coherence and formal regression
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_verify
+
+      - name: Run integrated full-system verification
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_coverage
+
+      - name: Enforce full-system evidence contract
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_evidence_gate
+
+      - name: Upload verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cache-coherence-dv-reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+  full-system-stress:
+    name: Full-system stress
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up RTL and formal tools
+        uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: "2026-10-21"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install build dependencies
+        run: bash .github/scripts/install-apt-deps-with-retry.sh
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .tooling/venv
+          source .tooling/venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dv.txt
+
+      - name: Build pinned Picker bridge
+        env:
+          PICKER_REF: c100874936aad4030d3bc4c8425ab652f2fbc7ad
+          XCOMM_REF: 23ba5c47310a74dab1567a4ca54ad85dec4512cb
+        run: |
+          set -euo pipefail
+          mkdir -p .tooling/picker/dependence
+          git init -q .tooling/picker
+          git -C .tooling/picker remote add origin https://github.com/XS-MLVP/picker.git
+          git -C .tooling/picker fetch --depth=1 origin "$PICKER_REF"
+          git -C .tooling/picker checkout --detach FETCH_HEAD
+          git init -q .tooling/picker/dependence/xcomm
+          git -C .tooling/picker/dependence/xcomm remote add origin https://github.com/XS-MLVP/xcomm.git
+          git -C .tooling/picker/dependence/xcomm fetch --depth=1 origin "$XCOMM_REF"
+          git -C .tooling/picker/dependence/xcomm checkout --detach FETCH_HEAD
+          source .tooling/venv/bin/activate
+          XCOMM_SKIP_ALIGN=1 make -C .tooling/picker NPROC=2 init
+          make -C .tooling/picker NPROC=2 build \
+            ARGS="-DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/.tooling/picker-install"
+          make -C .tooling/picker NPROC=2 install \
+            ARGS="-DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/.tooling/picker-install"
+
+      - name: Install pinned SymbiYosys frontend
+        run: |
+          git clone --filter=blob:none https://github.com/YosysHQ/sby.git .tooling/sby-source
+          git -C .tooling/sby-source checkout b1a1e98cba941ec8433f8dc27f416cd7bb7f14be
+          make -C .tooling/sby-source install \
+            PREFIX="$GITHUB_WORKSPACE/.tooling/sby-install"
+
+      - name: Run stress regression
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_stress
+
+      - name: Upload stress reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cache-coherence-stress-reports
+          path: reports/full_system/
+          if-no-files-found: warn
+          retention-days: 30

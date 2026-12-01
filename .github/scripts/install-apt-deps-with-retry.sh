@@ -6,7 +6,6 @@ set -Eeuo pipefail
 # but retry both index refresh and package installation with bounded network
 # retries and an outer timeout. A partial `apt-get update` is not success even
 # when apt exits zero, so inspect its diagnostics as well as its exit status.
-
 for source_file in \
   /etc/apt/sources.list \
   /etc/apt/sources.list.d/ubuntu.sources \

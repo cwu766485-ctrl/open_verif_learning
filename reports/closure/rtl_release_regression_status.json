@@ -1,0 +1,38 @@
+{
+  "required_gates": [
+    "coherence_verify",
+    "coherence_full_system_verify",
+    "coherence_hit_under_miss",
+    "coherence_full_system_cross_closure",
+    "coherence_full_system_stress",
+    "coherence_coverage_audit",
+    "coherence_full_system_evidence_gate",
+    "coherence_full_system_replay_closure"
+  ],
+  "runs": {
+    "coherence_full_system_verify": {
+      "command": "make COHERENCE_JOBS=2 coherence_full_system_verify",
+      "completed_utc": "2026-12-01T08:37:40.640024+00:00",
+      "log": "reports/closure/release_runs/coherence_full_system_verify.log",
+      "log_sha256": "07acde8623c9aed582674321584323adb82e92a6890962b3cfffe283080707e8",
+      "result": "FAIL",
+      "returncode": 2,
+      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
+      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+    },
+    "coherence_verify": {
+      "command": "make COHERENCE_JOBS=2 coherence_verify",
+      "completed_utc": "2026-12-01T08:14:08.559685+00:00",
+      "log": "reports/closure/release_runs/coherence_verify.log",
+      "log_sha256": "1ebf2d8ec14414a2b639448e2d674bb26bc6577de0e686a19a7099c645b6e9c1",
+      "result": "PASS",
+      "returncode": 0,
+      "source_fingerprint_after": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
+      "source_fingerprint_before": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+    }
+  },
+  "schema_version": 1,
+  "source_fingerprint": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
+  "started_utc": "2026-12-01T07:36:29.449683+00:00",
+  "updated_utc": "2026-12-01T08:37:40.640164+00:00"
+}

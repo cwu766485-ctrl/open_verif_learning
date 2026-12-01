@@ -1,0 +1,566 @@
+{
+  "2+2W": {
+    "blocking": {
+      "allowed_by": [
+        "WW"
+      ],
+      "cycles": 6966,
+      "first_forbidden": null,
+      "forbidden": "final x=1 && y=1",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "x=1 y=2": 9,
+        "x=2 y=1": 17,
+        "x=2 y=2": 94
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 28,
+        "x:E1": 15,
+        "x:I": 21,
+        "x:M0": 23,
+        "x:M1": 17,
+        "x:S": 16,
+        "y:E0": 23,
+        "y:E1": 19,
+        "y:I": 21,
+        "y:M0": 20,
+        "y:M1": 21,
+        "y:S": 16
+      }
+    },
+    "pipelined": {
+      "allowed_by": [
+        "WW"
+      ],
+      "cycles": 7043,
+      "first_forbidden": null,
+      "forbidden": "final x=1 && y=1",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "x=1 y=2": 12,
+        "x=2 y=1": 8,
+        "x=2 y=2": 100
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 14,
+        "x:E1": 22,
+        "x:I": 23,
+        "x:M0": 18,
+        "x:M1": 26,
+        "x:S": 17,
+        "y:E0": 24,
+        "y:E1": 12,
+        "y:I": 22,
+        "y:M0": 25,
+        "y:M1": 23,
+        "y:S": 14
+      }
+    }
+  },
+  "CoRR": {
+    "blocking": {
+      "allowed_by": [],
+      "cycles": 4045,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && r1=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=0 x=1": 40,
+        "r0=0 r1=1 x=1": 27,
+        "r0=1 r1=1 x=1": 53
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 23,
+        "x:E1": 15,
+        "x:I": 21,
+        "x:M0": 23,
+        "x:M1": 19,
+        "x:S": 19
+      }
+    },
+    "pipelined": {
+      "allowed_by": [],
+      "cycles": 3802,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && r1=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=0 x=1": 47,
+        "r0=0 r1=1 x=1": 30,
+        "r0=1 r1=1 x=1": 43
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 21,
+        "x:E1": 15,
+        "x:I": 13,
+        "x:M0": 26,
+        "x:M1": 21,
+        "x:S": 24
+      }
+    }
+  },
+  "CoRW": {
+    "blocking": {
+      "allowed_by": [],
+      "cycles": 4909,
+      "first_forbidden": null,
+      "forbidden": "r0=2 && final x=2",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 x=1": 31,
+        "r0=0 x=2": 28,
+        "r0=2 x=1": 61
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 14,
+        "x:E1": 28,
+        "x:I": 18,
+        "x:M0": 21,
+        "x:M1": 26,
+        "x:S": 13
+      }
+    },
+    "pipelined": {
+      "allowed_by": [],
+      "cycles": 4857,
+      "first_forbidden": null,
+      "forbidden": "r0=2 && final x=2",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 x=1": 28,
+        "r0=0 x=2": 40,
+        "r0=2 x=1": 52
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 15,
+        "x:E1": 24,
+        "x:I": 20,
+        "x:M0": 22,
+        "x:M1": 18,
+        "x:S": 21
+      }
+    }
+  },
+  "CoWR": {
+    "blocking": {
+      "allowed_by": [],
+      "cycles": 4412,
+      "first_forbidden": null,
+      "forbidden": "r0=0 || (r0=2 && final x=1)",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=1 x=1": 52,
+        "r0=1 x=2": 55,
+        "r0=2 x=2": 13
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 15,
+        "x:E1": 20,
+        "x:I": 18,
+        "x:M0": 20,
+        "x:M1": 26,
+        "x:S": 21
+      }
+    },
+    "pipelined": {
+      "allowed_by": [],
+      "cycles": 4392,
+      "first_forbidden": null,
+      "forbidden": "r0=0 || (r0=2 && final x=1)",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=1 x=1": 63,
+        "r0=1 x=2": 45,
+        "r0=2 x=2": 12
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 14,
+        "x:E1": 22,
+        "x:I": 16,
+        "x:M0": 22,
+        "x:M1": 19,
+        "x:S": 27
+      }
+    }
+  },
+  "CoWW": {
+    "blocking": {
+      "allowed_by": [],
+      "cycles": 4556,
+      "first_forbidden": null,
+      "forbidden": "final x!=2 || (r0=2 && r1=1)",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=0 x=2": 38,
+        "r0=0 r1=2 x=2": 25,
+        "r0=1 r1=1 x=2": 16,
+        "r0=2 r1=2 x=2": 41
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 16,
+        "x:E1": 25,
+        "x:I": 25,
+        "x:M0": 18,
+        "x:M1": 20,
+        "x:S": 16
+      }
+    },
+    "pipelined": {
+      "allowed_by": [],
+      "cycles": 4417,
+      "first_forbidden": null,
+      "forbidden": "final x!=2 || (r0=2 && r1=1)",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=0 x=2": 30,
+        "r0=0 r1=2 x=2": 29,
+        "r0=1 r1=1 x=2": 25,
+        "r0=2 r1=2 x=2": 36
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 27,
+        "x:E1": 13,
+        "x:I": 19,
+        "x:M0": 20,
+        "x:M1": 19,
+        "x:S": 22
+      }
+    }
+  },
+  "LB": {
+    "blocking": {
+      "allowed_by": [
+        "RW"
+      ],
+      "cycles": 5732,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && r1=1",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=0 x=1 y=1": 88,
+        "r0=0 r1=1 x=1 y=1": 19,
+        "r0=1 r1=0 x=1 y=1": 13
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 21,
+        "x:E1": 13,
+        "x:I": 25,
+        "x:M0": 17,
+        "x:M1": 17,
+        "x:S": 27,
+        "y:E0": 21,
+        "y:E1": 18,
+        "y:I": 14,
+        "y:M0": 19,
+        "y:M1": 21,
+        "y:S": 27
+      }
+    },
+    "pipelined": {
+      "allowed_by": [
+        "RW"
+      ],
+      "cycles": 5733,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && r1=1",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=0 x=1 y=1": 90,
+        "r0=0 r1=1 x=1 y=1": 17,
+        "r0=1 r1=0 x=1 y=1": 13
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 18,
+        "x:E1": 20,
+        "x:I": 19,
+        "x:M0": 23,
+        "x:M1": 17,
+        "x:S": 23,
+        "y:E0": 14,
+        "y:E1": 20,
+        "y:I": 18,
+        "y:M0": 23,
+        "y:M1": 26,
+        "y:S": 19
+      }
+    }
+  },
+  "MP": {
+    "blocking": {
+      "allowed_by": [
+        "RR",
+        "WW"
+      ],
+      "cycles": 5684,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && r1=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=0 x=1 y=1": 11,
+        "r0=0 r1=1 x=1 y=1": 100,
+        "r0=1 r1=1 x=1 y=1": 9
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 17,
+        "x:E1": 20,
+        "x:I": 14,
+        "x:M0": 26,
+        "x:M1": 23,
+        "x:S": 20,
+        "y:E0": 11,
+        "y:E1": 25,
+        "y:I": 18,
+        "y:M0": 25,
+        "y:M1": 20,
+        "y:S": 21
+      }
+    },
+    "pipelined": {
+      "allowed_by": [
+        "RR",
+        "WW"
+      ],
+      "cycles": 5885,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && r1=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": true,
+      "histogram": {
+        "r0=0 r1=0 x=1 y=1": 44,
+        "r0=0 r1=1 x=1 y=1": 66,
+        "r0=1 r1=1 x=1 y=1": 10
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 16,
+        "x:E1": 20,
+        "x:I": 20,
+        "x:M0": 22,
+        "x:M1": 19,
+        "x:S": 23,
+        "y:E0": 20,
+        "y:E1": 16,
+        "y:I": 27,
+        "y:M0": 18,
+        "y:M1": 22,
+        "y:S": 17
+      }
+    }
+  },
+  "R": {
+    "blocking": {
+      "allowed_by": [
+        "WR",
+        "WW"
+      ],
+      "cycles": 6489,
+      "first_forbidden": null,
+      "forbidden": "final y=2 && r0=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 x=1 y=1": 11,
+        "r0=1 x=1 y=1": 95,
+        "r0=1 x=1 y=2": 14
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 19,
+        "x:E1": 22,
+        "x:I": 22,
+        "x:M0": 21,
+        "x:M1": 19,
+        "x:S": 17,
+        "y:E0": 22,
+        "y:E1": 23,
+        "y:I": 16,
+        "y:M0": 23,
+        "y:M1": 22,
+        "y:S": 14
+      }
+    },
+    "pipelined": {
+      "allowed_by": [
+        "WR",
+        "WW"
+      ],
+      "cycles": 6460,
+      "first_forbidden": null,
+      "forbidden": "final y=2 && r0=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 x=1 y=1": 12,
+        "r0=1 x=1 y=1": 98,
+        "r0=1 x=1 y=2": 10
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 27,
+        "x:E1": 18,
+        "x:I": 27,
+        "x:M0": 16,
+        "x:M1": 18,
+        "x:S": 14,
+        "y:E0": 22,
+        "y:E1": 13,
+        "y:I": 16,
+        "y:M0": 23,
+        "y:M1": 24,
+        "y:S": 22
+      }
+    }
+  },
+  "S": {
+    "blocking": {
+      "allowed_by": [
+        "RW",
+        "WW"
+      ],
+      "cycles": 6466,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && final x=2",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 x=1 y=1": 103,
+        "r0=0 x=2 y=1": 11,
+        "r0=1 x=1 y=1": 6
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 16,
+        "x:E1": 21,
+        "x:I": 18,
+        "x:M0": 19,
+        "x:M1": 26,
+        "x:S": 20,
+        "y:E0": 27,
+        "y:E1": 21,
+        "y:I": 24,
+        "y:M0": 19,
+        "y:M1": 17,
+        "y:S": 12
+      }
+    },
+    "pipelined": {
+      "allowed_by": [
+        "RW",
+        "WW"
+      ],
+      "cycles": 6591,
+      "first_forbidden": null,
+      "forbidden": "r0=1 && final x=2",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 x=1 y=1": 102,
+        "r0=0 x=2 y=1": 11,
+        "r0=1 x=1 y=1": 7
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 21,
+        "x:E1": 22,
+        "x:I": 26,
+        "x:M0": 16,
+        "x:M1": 15,
+        "x:S": 20,
+        "y:E0": 15,
+        "y:E1": 18,
+        "y:I": 29,
+        "y:M0": 19,
+        "y:M1": 17,
+        "y:S": 22
+      }
+    }
+  },
+  "SB": {
+    "blocking": {
+      "allowed_by": [
+        "WR"
+      ],
+      "cycles": 5866,
+      "first_forbidden": null,
+      "forbidden": "r0=0 && r1=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=1 x=1 y=1": 10,
+        "r0=1 r1=0 x=1 y=1": 9,
+        "r0=1 r1=1 x=1 y=1": 101
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 20,
+        "x:E1": 26,
+        "x:I": 15,
+        "x:M0": 21,
+        "x:M1": 19,
+        "x:S": 19,
+        "y:E0": 18,
+        "y:E1": 23,
+        "y:I": 22,
+        "y:M0": 17,
+        "y:M1": 19,
+        "y:S": 21
+      }
+    },
+    "pipelined": {
+      "allowed_by": [
+        "WR"
+      ],
+      "cycles": 5898,
+      "first_forbidden": null,
+      "forbidden": "r0=0 && r1=0",
+      "forbidden_observed": 0,
+      "forbidden_permitted_in_mode": false,
+      "histogram": {
+        "r0=0 r1=1 x=1 y=1": 11,
+        "r0=1 r1=0 x=1 y=1": 9,
+        "r0=1 r1=1 x=1 y=1": 100
+      },
+      "iterations": 120,
+      "prime_states": {
+        "x:E0": 20,
+        "x:E1": 14,
+        "x:I": 15,
+        "x:M0": 19,
+        "x:M1": 20,
+        "x:S": 32,
+        "y:E0": 23,
+        "y:E1": 18,
+        "y:I": 24,
+        "y:M0": 21,
+        "y:M1": 19,
+        "y:S": 15
+      }
+    }
+  }
+}
