@@ -57,6 +57,11 @@
     @(negedge clock);
     reset = 1'b0;
 
+    if ($test$plusargs("coverage_directed")) begin
+      run_axi_coverage_cases();
+      $finish;
+    end
+
     // Cold miss, cross-core sharing, upgrade, and snoop-visible store data.
     address = 32'h0000_1000;
     cpu_access(0, 1'b0, address, '0, 1'b1, expected_word(address));

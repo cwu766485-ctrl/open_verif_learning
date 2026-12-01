@@ -47,4 +47,6 @@
 
 `include "include/snoop_independence.svh"
 
+`include "include/owner_retry.svh"
+
 `include "include/reset_cancellation.svh"

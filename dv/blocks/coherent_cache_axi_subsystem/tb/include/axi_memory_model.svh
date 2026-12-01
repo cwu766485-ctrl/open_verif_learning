@@ -17,6 +17,11 @@
     return value;
   endfunction
 
+  // External responder controls. Change these only with no held response.
+  logic hold_read_responses = 1'b0;
+  logic inject_read_slverr = 1'b0;
+  logic inject_write_slverr = 1'b0;
+
   logic rd_active_q [0:MODEL_SLOTS-1];
   logic [TXN_ID_WIDTH-1:0] rd_id_q [0:MODEL_SLOTS-1];
   logic [31:0] rd_addr_q [0:MODEL_SLOTS-1];
@@ -63,11 +68,11 @@
     axi_rvalid = r_hold_valid_q;
     axi_rid = r_hold_id_q;
     axi_rdata = r_hold_data_q;
-    axi_rresp = 2'b00;
+    axi_rresp = (inject_read_slverr && r_hold_beat_q == 3'd2) ? 2'b10 : 2'b00;
     axi_rlast = (r_hold_beat_q == 3'd7);
     axi_bvalid = b_hold_valid_q;
     axi_bid = b_hold_id_q;
-    axi_bresp = 2'b00;
+    axi_bresp = inject_write_slverr ? 2'b10 : 2'b00;
   end
 
   always_ff @(posedge clock) begin : axi_memory_model
@@ -183,7 +188,7 @@
         r_hold_valid_q <= 1'b0;
       end
 
-      if (!r_hold_valid_q) begin
+      if (!r_hold_valid_q && !hold_read_responses) begin
         chosen = -1;
         for (integer offset = 0; offset < MODEL_SLOTS; offset = offset + 1) begin
           candidate = (rd_pick_q + offset) % MODEL_SLOTS;

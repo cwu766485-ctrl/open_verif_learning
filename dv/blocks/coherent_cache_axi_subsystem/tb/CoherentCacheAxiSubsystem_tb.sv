@@ -8,6 +8,8 @@ module CoherentCacheAxiSubsystem_tb;
 
 `include "include/reference_model_and_cpu_tasks.svh"
 
+`include "include/coverage_directed.svh"
+
 `include "include/benchmark_sequence.svh"
 
 `include "include/response_backpressure.svh"

@@ -133,6 +133,36 @@
     finish_grant(4'h9, GRANT_DATA_E, 1, 1);
     if (protocol_error) $fatal(1, "GetS owner-miss recovery raised protocol error");
 
+    // Cover shared lookup and already-owned Upgrade without a peer snoop,
+    // and contrast stale Upgrade from a different requester against that path.
+    issue_req(1, REQ_GETS, 32'h3000_0008, 4'h1, DIR_S, 2'b01, 0);
+    finish_xfer(4'h1, 32'h3000_0000, XFER_L2_REFILL);
+    finish_commit(DIR_S, 2'b11, 0);
+    finish_grant(4'h1, GRANT_DATA_S, 1, 1);
+
+    issue_req(0, REQ_GETM, 32'h3000_0008, 4'h2, DIR_S, 2'b01, 0);
+    if (snoop_req_valid) $fatal(1, "sole sharer GetM sent a redundant snoop");
+    finish_xfer(4'h2, 32'h3000_0000, XFER_L2_REFILL);
+    finish_commit(DIR_U, 2'b00, 0);
+    finish_grant(4'h2, GRANT_DATA_M, 1, 0);
+
+    issue_req(0, REQ_UPGRADE, 32'h3000_0008, 4'h3, DIR_U, 0, 0);
+    if (snoop_req_valid || line_xfer_start_valid)
+      $fatal(1, "owner-local Upgrade sent a redundant snoop or refill");
+    finish_commit(DIR_U, 2'b00, 0);
+    finish_grant(4'h3, GRANT_M, 0, 0);
+
+    issue_req(1, REQ_UPGRADE, 32'h3000_0008, 4'h4, DIR_U, 0, 0);
+    finish_snoop(0, SNOOP_INVALIDATE, 4'h4, SNOOP_RSP_DATA, 1);
+    finish_commit(DIR_U, 2'b00, 1);
+    finish_grant(4'h4, GRANT_DATA_M, 1, 1);
+
+    issue_req(1, REQ_PUTS, 32'h3000_0008, 4'h5, DIR_S, 2'b10, 0);
+    finish_commit(DIR_I, 2'b00, 0);
+    finish_grant(4'h5, GRANT_PUT_ACK, 0, 1);
+    if (protocol_error) $fatal(1, "Directory shared/stale-Upgrade cases raised protocol error");
+    $display("PASS: Directory shared lookup, stale Upgrade and last-sharer PutS commit");
+
     // Fault-inject an Upgrade without a directory-tracked shared copy. This
     // is not the legal stale-U recovery above: DIR_I + Upgrade must fail-stop
     // and must never issue a refill, metadata write, snoop, or successful Grant.

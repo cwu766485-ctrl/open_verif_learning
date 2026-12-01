@@ -33,16 +33,25 @@ run_top() {
   if [[ "$name" == coherent_cache_axi_subsystem ]]; then
     # Match the normal AXI regression's fixed seed set. The testbench requires
     # measured overlapping refills; its default seed does not guarantee that.
+    local -a run_dats=() run_logs=()
     for seed in 6699 24301 12648430 195936478 219540062; do
       local seed_dat="$out_root/${name}_seed_${seed}.dat"
-      if ! ("$mdir/V$top" "+seed=$seed" "+verilator+coverage+file+$seed_dat") \
-          >"$out_root/${name}_seed_${seed}_run.log" 2>&1; then
-        cat "$out_root/${name}_seed_${seed}_run.log"
+      local seed_log="$out_root/${name}_seed_${seed}_run.log"
+      if ! ("$mdir/V$top" "+seed=$seed" "+verilator+coverage+file+$seed_dat") >"$seed_log" 2>&1; then
+        cat "$seed_log"
         return 1
       fi
+      run_dats+=("$seed_dat")
+      run_logs+=("$seed_log")
     done
-    verilator_coverage --write "$dat" "$out_root"/${name}_seed_*.dat
-    cat "$out_root"/${name}_seed_*_run.log >"$run_log"
+    local directed_dat="$out_root/${name}_directed.dat"
+    local directed_log="$out_root/${name}_directed_run.log"
+    if ! ("$mdir/V$top" +coverage_directed "+verilator+coverage+file+$directed_dat") >"$directed_log" 2>&1; then
+      cat "$directed_log"
+      return 1
+    fi
+    verilator_coverage --write "$dat" "${run_dats[@]}" "$directed_dat"
+    cat "${run_logs[@]}" "$directed_log" >"$run_log"
   else
     if ! ("$mdir/V$top" "+verilator+coverage+file+$dat") >"$run_log" 2>&1; then
       cat "$run_log"

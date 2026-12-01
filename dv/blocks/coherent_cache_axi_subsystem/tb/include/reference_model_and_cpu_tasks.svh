@@ -28,38 +28,42 @@
     ref_data_q[found] = value;
   endtask
 
+  task automatic issue_cpu_request(input integer core,
+                                   input logic is_write,
+                                   input logic [31:0] addr,
+                                   input logic [63:0] write_data,
+                                   input logic [7:0] write_mask = '1);
+    @(negedge clock);
+    cpu_req_valid[core] = 1'b1;
+    cpu_req_addr[core] = addr;
+    cpu_req_write[core] = is_write;
+    cpu_req_wmask[core] = write_mask;
+    cpu_req_wdata[core] = write_data;
+    do @(posedge clock); while (!cpu_req_ready[core]);
+    @(negedge clock);
+    cpu_req_valid[core] = 1'b0;
+  endtask
+
   task automatic cpu_access(input integer core,
                             input logic is_write,
                             input logic [31:0] addr,
                             input logic [63:0] write_data,
                             input logic check_read,
-                            input logic [63:0] expected);
-    logic request_accepted;
+                            input logic [63:0] expected,
+                            input logic [7:0] write_mask = '1);
     logic response_seen;
     integer latency_cycles;
     begin
-      @(negedge clock);
-      cpu_req_valid[core] = 1'b1;
-      cpu_req_addr[core] = addr;
-      cpu_req_write[core] = is_write;
-      cpu_req_wmask[core] = 8'hff;
-      cpu_req_wdata[core] = write_data;
-      request_accepted = 1'b0;
-      while (!request_accepted) begin
-        @(posedge clock);
-        request_accepted = cpu_req_ready[core];
-      end
-      @(negedge clock);
-      cpu_req_valid[core] = 1'b0;
+      issue_cpu_request(core, is_write, addr, write_data, write_mask);
       response_seen = 1'b0;
       latency_cycles = 0;
       while (!response_seen) begin
         @(posedge clock);
         latency_cycles = latency_cycles + 1;
         if (cpu_resp_valid[core] && cpu_resp_ready[core]) begin
-          if (cpu_resp_addr[core] != addr)
+          if (cpu_resp_addr[core] !== addr || cpu_resp_write[core] !== is_write)
             $fatal(1, "core %0d response address mismatch", core);
-          if (!is_write && check_read && (cpu_resp_rdata[core] != expected))
+          if (!is_write && check_read && (cpu_resp_rdata[core] !== expected))
             $fatal(1, "core %0d read %08x returned %016x expected %016x",
                    core, addr, cpu_resp_rdata[core], expected);
           response_seen = 1'b1;

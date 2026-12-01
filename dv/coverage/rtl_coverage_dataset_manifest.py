@@ -45,15 +45,17 @@ DATASET_META = {
         "id": "axi_subsystem",
         "top": "CoherentCacheAxiSubsystem_tb",
         "filelist": "dv/blocks/coherent_cache_axi_subsystem/filelist.f",
-        "tests": ["seeds:6699,24301,12648430,195936478,219540062"],
+        "tests": ["seeds:6699,24301,12648430,195936478,219540062", "+coverage_directed"],
         "regression_gate": "coherence_coverage_audit",
         "verification_contract": {
             "test_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh", "markers": ["PASS: AXI memory-model end-to-end MESI read/write stress"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["PASS: AXI four outstanding refills", "PASS: AXI owner-missing ACK retries from L2", "PASS: AXI R SLVERR", "PASS: AXI B SLVERR", "PASS: AXI address walk"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh", "markers": ["initial begin : axi_response_backpressure_injection", "AXI R response changed during forced backpressure"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh", "markers": ["task automatic cpu_access", "returned %016x expected %016x"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["Owner-missing ACK retry did not hit L2", "An AXI request or response escaped from before reset", "AXI SLVERR was not classified as a memory error"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh", "markers": ["$fatal"]},
             ],
         },
@@ -66,7 +68,7 @@ DATASET_META = {
         "regression_gate": "coherence_coverage_audit",
         "verification_contract": {
             "test_sources": [
-                {"path": "dv/blocks/directory_controller/tb/include/test_sequence.svh", "markers": ["PASS DirectoryController_tb", "PASS: DIR_I Upgrade reports protocol error"]},
+                {"path": "dv/blocks/directory_controller/tb/include/test_sequence.svh", "markers": ["PASS DirectoryController_tb", "PASS: DIR_I Upgrade reports protocol error", "PASS: Directory shared lookup"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/directory_controller/tb/include/directory_agents.svh", "markers": ["task automatic finish_commit", "task automatic finish_grant", "$fatal"]},
@@ -83,6 +85,7 @@ DATASET_META = {
             "test_sources": [
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh", "markers": ["PASS: refill-start address/ID/context/source remain stable"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/context_allocation_and_routing.svh", "markers": ["routes four distinct contexts and out-of-order fills"]},
+                {"path": "dv/blocks/directory_mshr_bank/tb/include/owner_retry.svh", "markers": ["PASS: Four Directory owner ACKs"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh", "markers": ["task automatic complete_xfer", "task automatic accept_directory_writes", "task automatic accept_grants"]},

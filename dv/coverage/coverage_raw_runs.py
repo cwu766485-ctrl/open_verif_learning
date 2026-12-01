@@ -21,7 +21,7 @@ DATASETS = {
     "AXI cache subsystem E2E (five fixed seeds)": (
         ROOT / "reports/coherence/block_coverage/coherent_cache_axi_subsystem.dat",
         ROOT / "reports/coherence/block_coverage/coherent_cache_axi_subsystem_line.info",
-        "Five official AXI E2E seeds merged only within this identical top/build/test definition.",
+        "Five official AXI E2E seeds and checked AXI-directed coverage scenarios run under the identical top and build.",
     ),
     "DirectoryController block": (
         ROOT / "reports/coherence/block_coverage/directory_controller.dat",

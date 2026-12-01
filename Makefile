@@ -312,6 +312,8 @@ coherence_axi_e2e: coherence_axi_build
 	    > reports/coherence/axi_e2e_seed_$$seed.log 2>&1; \
 	  cat reports/coherence/axi_e2e_seed_$$seed.log; \
 	done
+	@set -o pipefail; reports/coherence/axi_e2e_obj/VCoherentCacheAxiSubsystem_tb +coverage_directed \
+	  2>&1 | tee reports/coherence/axi_e2e_directed.log
 	@python3 benchmarks/collect_axi_top_v3.py
 
 # Integrated top-level RREADY/BREADY stalls. Each mode checks that VALID and
