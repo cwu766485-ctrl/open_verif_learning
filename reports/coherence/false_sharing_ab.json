@@ -1,0 +1,74 @@
+{
+  "benchmark": "false_sharing_ab",
+  "cases": [
+    {
+      "case": "same_64B_line_different_words",
+      "final_values": [
+        11529215046068473616,
+        12682136550675320608
+      ],
+      "getm_requests": 31,
+      "l1_hit_rate": 0.0,
+      "l1_hits": 0,
+      "l1_miss_rate": 1.0,
+      "l1_misses": 32,
+      "l2_hit_rate": null,
+      "l2_miss_rate": null,
+      "l2_refill_hits": 0,
+      "l2_refill_misses": 0,
+      "line_addresses": [
+        52428800,
+        52428800
+      ],
+      "mean_latency_cycles": 16.84375,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "operations_per_cycle": 0.05565217391304348,
+      "p95_latency_cycles": 17,
+      "read_bandwidth_bytes_per_cycle": 0.0,
+      "snoops": 32,
+      "total_bandwidth_bytes_per_cycle": 0.0,
+      "upgrade_requests": 1,
+      "window_cycles": 575,
+      "write_bandwidth_bytes_per_cycle": 0.0,
+      "writes": 32
+    },
+    {
+      "case": "different_64B_lines",
+      "final_values": [
+        11529215046068473616,
+        12682136550675320608
+      ],
+      "getm_requests": 0,
+      "l1_hit_rate": 1.0,
+      "l1_hits": 32,
+      "l1_miss_rate": 0.0,
+      "l1_misses": 0,
+      "l2_hit_rate": null,
+      "l2_miss_rate": null,
+      "l2_refill_hits": 0,
+      "l2_refill_misses": 0,
+      "line_addresses": [
+        52432896,
+        52432960
+      ],
+      "mean_latency_cycles": 2.0625,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "operations_per_cycle": 0.31683168316831684,
+      "p95_latency_cycles": 3,
+      "read_bandwidth_bytes_per_cycle": 0.0,
+      "snoops": 0,
+      "total_bandwidth_bytes_per_cycle": 0.0,
+      "upgrade_requests": 0,
+      "window_cycles": 101,
+      "write_bandwidth_bytes_per_cycle": 0.0,
+      "writes": 32
+    }
+  ],
+  "measurement_units": "Verilator RTL simulation cycles; not silicon PPA",
+  "memory_response_delay_cycles": 3,
+  "rounds_per_core": 16,
+  "schema_version": 1,
+  "seed": "deterministic"
+}
