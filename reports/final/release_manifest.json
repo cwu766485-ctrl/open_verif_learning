@@ -1,0 +1,115 @@
+{
+  "coverage_summary": {
+    "fsm_clean_dut_native": {
+      "branch": {
+        "hit": 631,
+        "pct": 99.84,
+        "total": 632
+      },
+      "fsm_arc": {
+        "hit": 12,
+        "pct": 100.0,
+        "total": 12
+      },
+      "fsm_state": {
+        "hit": 14,
+        "pct": 100.0,
+        "total": 14
+      },
+      "line": {
+        "hit": 287,
+        "pct": 99.31,
+        "total": 289
+      },
+      "toggle": {
+        "hit": 27668,
+        "pct": 92.73,
+        "total": 29838
+      }
+    },
+    "natural_dut_native": {
+      "branch": {
+        "hit": 547,
+        "pct": 86.55,
+        "total": 632
+      },
+      "fsm_arc": {
+        "hit": 4,
+        "pct": 33.33,
+        "total": 12
+      },
+      "fsm_state": {
+        "hit": 12,
+        "pct": 85.71,
+        "total": 14
+      },
+      "line": {
+        "hit": 240,
+        "pct": 83.04,
+        "total": 289
+      },
+      "toggle": {
+        "hit": 26781,
+        "pct": 89.75,
+        "total": 29838
+      }
+    },
+    "toggle_open_not_waived": 19,
+    "toggle_projected_adjusted_pct_if_approved": 99.93,
+    "toggle_waiver_candidates_pending_review": 2151,
+    "whitebox_fi_dut_native": {
+      "branch": {
+        "hit": 632,
+        "pct": 100.0,
+        "total": 632
+      },
+      "fsm_arc": {
+        "hit": 6,
+        "pct": 50.0,
+        "total": 12
+      },
+      "fsm_state": {
+        "hit": 8,
+        "pct": 57.14,
+        "total": 14
+      },
+      "line": {
+        "hit": 289,
+        "pct": 100.0,
+        "total": 289
+      },
+      "toggle": {
+        "hit": 27668,
+        "pct": 92.73,
+        "total": 29838
+      }
+    },
+    "whitebox_fi_lcov_rtl_line": {
+      "hit": 1053,
+      "pct": 100.0,
+      "total": 1053
+    }
+  },
+  "deliverables": [
+    "reports/final/final_coverage_report.md",
+    "reports/final/coverage_waivers.csv",
+    "reports/final/coverage_scope_manifest.json",
+    "reports/final/fsm_transition_matrix.csv",
+    "reports/final/final_regression_summary.md",
+    "reports/final/cleanup_manifest.csv",
+    "reports/final/release_manifest.json",
+    "reports/final/SHA256SUMS"
+  ],
+  "generated_utc": "2026-12-01T10:13:24.791590+00:00",
+  "git_branch": "final-dv-signoff",
+  "git_commit": "488a85cd05d124f6f3c08a8cf4de6611411e5d18",
+  "product": "NutShell Cache Coherent Subsystem",
+  "regression_gates_passed": 8,
+  "regression_gates_total": 8,
+  "release_gate_status": "OPEN",
+  "schema_version": 1,
+  "signoff_blocking_reason": "Toggle waivers (2,151 PENDING_REVIEW + 19 OPEN_NOT_WAIVED) and multi-dataset zero-count points require independent human review and approval; coherence_release_gate is OPEN (fail-closed).",
+  "signoff_status": "RELEASE_CANDIDATE",
+  "source_fingerprint": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0",
+  "version": "v1.3-rc1"
+}

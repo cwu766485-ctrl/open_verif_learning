@@ -1,8 +1,10 @@
-# NutShell MESI Cache Subsystem
+# NutShell MESI Cache Subsystem (v1.3 Release Candidate)
 
-[![Cache CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml/badge.svg?branch=cache_coherence)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml)
+[![Cache CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/coherence.yml/badge.svg?branch=final-dv-signoff)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/coherence.yml)
 
-这是一个面向开源数字 IC 验证学习的双核 MESI Cache 项目。它保留原有的 NutShell 单 L1 DCache 回归，并增加一套独立的双 L1、一致性 Directory、共享 L2、AXI4 内存接口和 APB 性能 CSR 子系统。v1.0.1 为冻结候选；正式固定发布版本的验收条件是当前候选分支上的 Legacy 与 Coherence 两个 CI Job 均通过。PPA、物理 SRAM 映射和芯片级时序不在交付范围内。
+这是一个面向开源数字 IC 验证的双核 MESI Cache 子系统项目（包含独立双 L1D、共享 inclusive L2 + Directory、AXI4 内存接口与 APB 性能 CSR）。当前处于 **v1.3 Release Candidate（`final-dv-signoff` 分支，冻结源码 `488a85c`，Source Fingerprint `624c86272c6ef7a9...`）**：全部 8 个发布回归门禁已 PASS，但 Toggle Waiver（2,151 条 `PENDING_REVIEW` + 19 条 `OPEN_NOT_WAIVED`）尚未经独立人工审批，`coherence_release_gate` 保持 `OPEN`（未自批 Waiver，暂不声明最终 DV Sign-off）。PPA、物理 SRAM 映射和芯片级时序不在交付范围内。
+
+> **v1.3 签核证据入口**：[最终覆盖率审计报告](reports/final/final_coverage_report.md) · [最终回归汇总](reports/final/final_regression_summary.md) · [Toggle Waiver 清单](reports/final/coverage_waivers.csv) · [覆盖率构建隔离清单](reports/final/coverage_scope_manifest.json) · [FSM 转移矩阵](reports/final/fsm_transition_matrix.csv) · [仓库清理清单](reports/final/cleanup_manifest.csv) · [发布清单](reports/final/release_manifest.json) · [SHA256SUMS](reports/final/SHA256SUMS) · [CHANGELOG](CHANGELOG.md)
 
 ## 架构
 

@@ -3,8 +3,8 @@
 **Status: OPEN — not a release sign-off.** This file is the current coverage-closure status view; consult the per-run raw reports and CI for test results.
 
 Python/Toffee coherence closure: functional 49/49 required bins (49 total records); cross 19/19 required bins (19 total records).
-Full-system checked closure artifact: functional 53/53; cross 35/35; source SHA `8e268bda19f14ff6d587ca38d2813f69b868da97`.
-Dataset-scoped zero-count RTL points: 650.
+Full-system checked closure artifact: functional 53/53; cross 35/35; source SHA `488a85cd05d124f6f3c08a8cf4de6611411e5d18`.
+Dataset-scoped zero-count RTL points: 658.
 Approved coverage waivers: 0.
 Reviewed/eligible RTL coverage: not computed; point-by-checker review is incomplete.
 Final full regression status: not recorded.

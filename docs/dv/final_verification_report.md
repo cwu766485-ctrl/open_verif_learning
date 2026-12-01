@@ -1,6 +1,6 @@
-# NutShell Cache v1.1 Verification Release Candidate
+# NutShell Cache v1.3 Verification Release Candidate
 
-**Decision: OPEN.** The existing v1.1 design has a substantial passing DV baseline, but the raw RTL coverage review is incomplete. This report is not an ASIC, FPGA, or tapeout sign-off.
+**Decision: OPEN (Release Candidate).** All 8 required frozen regression gates passed on `final-dv-signoff` (commit `488a85cd05d124f6f3c08a8cf4de6611411e5d18`, Source Fingerprint `624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0`), but toggle waivers (`2,151 PENDING_REVIEW`, `19 OPEN_NOT_WAIVED`) and multi-dataset zero-count review records await independent human approval, keeping `coherence_release_gate` in `OPEN` status. See [`reports/final/final_coverage_report.md`](../../reports/final/final_coverage_report.md) and [`reports/final/final_regression_summary.md`](../../reports/final/final_regression_summary.md) for the complete v1.3 RC evidence package. This report is not an ASIC, FPGA, or tapeout sign-off.
 
 ## Candidate identity and reproducibility
 

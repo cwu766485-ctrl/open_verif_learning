@@ -20,18 +20,18 @@
     "memory_response_delay_cycles": 80,
     "requested_operations": 25,
     "accepted_hit_operations": 24,
-    "window_cycles": 113,
-    "operations_per_cycle": 0.22123893805309736,
+    "window_cycles": 97,
+    "operations_per_cycle": 0.25773195876288657,
     "hit_requests_accepted_before_miss_completion": 24,
     "hit_responses_completed_before_miss_completion": 24,
-    "miss_latency_cycles": 113,
+    "miss_latency_cycles": 97,
     "all_response_data_checked": true
   },
   "change": {
-    "window_cycles": -72,
-    "window_cycles_percent": -38.91891891891892,
-    "operations_per_cycle": 0.08610380291796221,
-    "operations_per_cycle_percent": 63.71681415929204,
-    "miss_latency_cycles": 0
+    "window_cycles": -88,
+    "window_cycles_percent": -47.567567567567565,
+    "operations_per_cycle": 0.12259682362775143,
+    "operations_per_cycle_percent": 90.72164948453606,
+    "miss_latency_cycles": -16
   }
 }

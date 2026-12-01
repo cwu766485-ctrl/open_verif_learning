@@ -1,0 +1,400 @@
+{
+  "build_configurations": {
+    "coherence_build": {
+      "defines": [],
+      "flags": "--binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -CFLAGS -O0 --unroll-count 10000",
+      "fsm_sampling_note": "Includes cov_cpu_error_default procedural deposit on cores[0].l1_controller.cpu_state_q, which causes Verilator to report 8/14 FSM states and 6/12 FSM arcs on cores[0].",
+      "mdir": "reports/coherence/obj_dir",
+      "target": "coherence_build"
+    },
+    "coherence_fsm_build": {
+      "defines": [
+        "COHERENCE_COVERAGE_FSM_SAMPLE"
+      ],
+      "flags": "--binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -CFLAGS -O0 --unroll-count 10000",
+      "fsm_sampling_note": "Excludes cov_cpu_error_default at compile time so Verilator cleanly instruments all 14/14 FSM states and 12/12 FSM arcs across both cores.",
+      "mdir": "reports/coherence/fsm_obj_dir",
+      "target": "coherence_fsm_build"
+    }
+  },
+  "generated_utc": "2026-12-01T10:13:24.757616+00:00",
+  "git_branch": "final-dv-signoff",
+  "git_commit": "488a85cd05d124f6f3c08a8cf4de6611411e5d18",
+  "merge_policy": "STRICT_SAME_BUILD_ONLY (no wildcard *.dat merges; coherence_build and coherence_fsm_build are never merged)",
+  "schema_version": 1,
+  "separated_datasets": {
+    "fsm_clean_subsystem": {
+      "build": "coherence_fsm_build",
+      "dut_native": {
+        "branch": {
+          "hit": 631,
+          "pct": 99.84,
+          "total": 632
+        },
+        "fsm_arc": {
+          "hit": 12,
+          "pct": 100.0,
+          "total": 12
+        },
+        "fsm_state": {
+          "hit": 14,
+          "pct": 100.0,
+          "total": 14
+        },
+        "line": {
+          "hit": 287,
+          "pct": 99.31,
+          "total": 289
+        },
+        "toggle": {
+          "hit": 27668,
+          "pct": 92.73,
+          "total": 29838
+        }
+      },
+      "lcov_rtl_line": {
+        "hit": 1049,
+        "pct": 99.62,
+        "total": 1053
+      },
+      "raw_file": "reports/coherence/datasets/fsm/fsm_clean.dat",
+      "raw_sha256": "59cc2cd167f77ea5ace2faec95ff510692413fe39aef3378caa868fdccf126a4",
+      "scope": "FSM-Clean Subsystem Regression (-DCOHERENCE_COVERAGE_FSM_SAMPLE, no cpu_state_q deposit)"
+    },
+    "independent_audit_datasets": {
+      "axi_subsystem": {
+        "metrics": {
+          "branch": {
+            "hit": 561,
+            "miss": 147,
+            "total": 708
+          },
+          "fsm_arc": {
+            "hit": 2,
+            "miss": 10,
+            "total": 12
+          },
+          "fsm_state": {
+            "hit": 12,
+            "miss": 2,
+            "total": 14
+          },
+          "line": {
+            "hit": 943,
+            "miss": 186,
+            "total": 1129
+          },
+          "toggle": {
+            "hit": 16631,
+            "miss": 18065,
+            "total": 34696
+          }
+        },
+        "raw_file": "reports/coherence/block_coverage/coherent_cache_axi_subsystem.dat",
+        "raw_sha256": "16ae995e5c89bf556517e75abaf7465b6691df8095b9c16d6876f47d724cb6cd",
+        "top": "CoherentCacheAxiSubsystem_tb"
+      },
+      "bus_blocks": {
+        "metrics": {
+          "branch": {
+            "hit": 70,
+            "miss": 6,
+            "total": 76
+          },
+          "fsm_arc": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "fsm_state": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "line": {
+            "hit": 68,
+            "miss": 0,
+            "total": 68
+          },
+          "toggle": {
+            "hit": 1100,
+            "miss": 1350,
+            "total": 2450
+          }
+        },
+        "raw_file": "reports/coherence/block_coverage/bus_blocks.dat",
+        "raw_sha256": "e8697b7f83fb1bb585089fbdb842752869471040f504b6711aaf4fcb4f60369a",
+        "top": "CacheBusBlocks_tb"
+      },
+      "directory_controller": {
+        "metrics": {
+          "branch": {
+            "hit": 31,
+            "miss": 15,
+            "total": 46
+          },
+          "fsm_arc": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "fsm_state": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "line": {
+            "hit": 122,
+            "miss": 64,
+            "total": 186
+          },
+          "toggle": {
+            "hit": 250,
+            "miss": 366,
+            "total": 616
+          }
+        },
+        "raw_file": "reports/coherence/block_coverage/directory_controller.dat",
+        "raw_sha256": "fef15f3bdc45f7a77272f98f2d9dd033a4ad9a69dd31af71bca00eca7cbedef2",
+        "top": "DirectoryController_tb"
+      },
+      "directory_mshr_bank": {
+        "metrics": {
+          "branch": {
+            "hit": 98,
+            "miss": 30,
+            "total": 128
+          },
+          "fsm_arc": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "fsm_state": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "line": {
+            "hit": 170,
+            "miss": 123,
+            "total": 293
+          },
+          "toggle": {
+            "hit": 1065,
+            "miss": 1855,
+            "total": 2920
+          }
+        },
+        "raw_file": "reports/coherence/block_coverage/directory_mshr_bank.dat",
+        "raw_sha256": "447d28353d726400a1ae51c6438d944d625a343d64bd25737b433fb8353232cd",
+        "top": "DirectoryMshrBank_tb"
+      },
+      "main_subsystem": {
+        "metrics": {
+          "branch": {
+            "hit": 632,
+            "miss": 0,
+            "total": 632
+          },
+          "fsm_arc": {
+            "hit": 6,
+            "miss": 6,
+            "total": 12
+          },
+          "fsm_state": {
+            "hit": 8,
+            "miss": 6,
+            "total": 14
+          },
+          "line": {
+            "hit": 1053,
+            "miss": 0,
+            "total": 1053
+          },
+          "toggle": {
+            "hit": 27668,
+            "miss": 2170,
+            "total": 29838
+          }
+        },
+        "raw_file": "reports/coherence/coverage.dat",
+        "raw_sha256": "ef498667f85d3f1d4074ef7d00e452e3520acb70a8ec97800882a8a6e81704c8",
+        "top": "CoherentCacheSubsystem_tb"
+      },
+      "mesi_l1_controller": {
+        "metrics": {
+          "branch": {
+            "hit": 37,
+            "miss": 5,
+            "total": 42
+          },
+          "fsm_arc": {
+            "hit": 3,
+            "miss": 3,
+            "total": 6
+          },
+          "fsm_state": {
+            "hit": 7,
+            "miss": 0,
+            "total": 7
+          },
+          "line": {
+            "hit": 114,
+            "miss": 23,
+            "total": 137
+          },
+          "toggle": {
+            "hit": 691,
+            "miss": 1127,
+            "total": 1818
+          }
+        },
+        "raw_file": "reports/coherence/block_coverage/mesi_l1_controller.dat",
+        "raw_sha256": "29743de3492f93669e495e450ad5a242a351b734642d9726a0b62b4376ccfa00",
+        "top": "MesiL1Controller_tb"
+      },
+      "shared_l2_directory_array": {
+        "metrics": {
+          "branch": {
+            "hit": 65,
+            "miss": 11,
+            "total": 76
+          },
+          "fsm_arc": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "fsm_state": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "line": {
+            "hit": 97,
+            "miss": 10,
+            "total": 107
+          },
+          "toggle": {
+            "hit": 217,
+            "miss": 2163,
+            "total": 2380
+          }
+        },
+        "raw_file": "reports/coherence/block_coverage/shared_l2_directory_array.dat",
+        "raw_sha256": "35078f5b9b771970c2d7f69546d1b596881e96d62a700db40cfb11a81d3e9240",
+        "top": "SharedL2DirectoryArray_tb"
+      },
+      "shared_line_engine": {
+        "metrics": {
+          "branch": {
+            "hit": 44,
+            "miss": 8,
+            "total": 52
+          },
+          "fsm_arc": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "fsm_state": {
+            "hit": 0,
+            "miss": 0,
+            "total": 0
+          },
+          "line": {
+            "hit": 101,
+            "miss": 3,
+            "total": 104
+          },
+          "toggle": {
+            "hit": 304,
+            "miss": 344,
+            "total": 648
+          }
+        },
+        "raw_file": "reports/coherence/block_coverage/shared_line_engine.dat",
+        "raw_sha256": "2577449b714135d44bb4eb101d3dd26d14e7c936431dbe26af557a45c686f575",
+        "top": "SharedLineEngine_tb"
+      }
+    },
+    "natural_subsystem": {
+      "build": "coherence_fsm_build",
+      "dut_native": {
+        "branch": {
+          "hit": 547,
+          "pct": 86.55,
+          "total": 632
+        },
+        "fsm_arc": {
+          "hit": 4,
+          "pct": 33.33,
+          "total": 12
+        },
+        "fsm_state": {
+          "hit": 12,
+          "pct": 85.71,
+          "total": 14
+        },
+        "line": {
+          "hit": 240,
+          "pct": 83.04,
+          "total": 289
+        },
+        "toggle": {
+          "hit": 26781,
+          "pct": 89.75,
+          "total": 29838
+        }
+      },
+      "lcov_rtl_line": {
+        "hit": 900,
+        "pct": 85.47,
+        "total": 1053
+      },
+      "raw_file": "reports/coherence/datasets/natural/natural.dat",
+      "raw_sha256": "98d10f91ab2e9baef5995e544fefdb3bb0e0304792e617ff457969c33c441e06",
+      "scope": "Natural System Tests Only (+natural_only, zero internal DUT force/deposit)"
+    },
+    "whitebox_fault_injection_subsystem": {
+      "build": "coherence_build",
+      "dut_native": {
+        "branch": {
+          "hit": 632,
+          "pct": 100.0,
+          "total": 632
+        },
+        "fsm_arc": {
+          "hit": 6,
+          "pct": 50.0,
+          "total": 12
+        },
+        "fsm_state": {
+          "hit": 8,
+          "pct": 57.14,
+          "total": 14
+        },
+        "line": {
+          "hit": 289,
+          "pct": 100.0,
+          "total": 289
+        },
+        "toggle": {
+          "hit": 27668,
+          "pct": 92.73,
+          "total": 29838
+        }
+      },
+      "lcov_rtl_line": {
+        "hit": 1053,
+        "pct": 100.0,
+        "total": 1053
+      },
+      "raw_file": "reports/coherence/coverage.dat",
+      "raw_sha256": "ef498667f85d3f1d4074ef7d00e452e3520acb70a8ec97800882a8a6e81704c8",
+      "scope": "Full Subsystem including White-box Internal Interface + Fault Injection + Illegal State (explicit 7-run merge, same build)"
+    }
+  },
+  "source_fingerprint": "624c86272c6ef7a9aaa0b0cd45d94759c03f5aa308aca9f667d05658dbb765d0"
+}

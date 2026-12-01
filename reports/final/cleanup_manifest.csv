@@ -1,0 +1,553 @@
+path,classification,dependency,notes
+.github/scripts/install-apt-deps-with-retry.sh,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+.github/workflows/coherence.yml,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+.gitignore,KEEP,repository_root_config,Repository build/test/license configuration
+.gtkwaverc,KEEP,repository_root_config,Repository build/test/license configuration
+LICENSE,KEEP,repository_root_config,Repository build/test/license configuration
+Makefile,KEEP,repository_root_config,Repository build/test/license configuration
+NOTICE.md,KEEP,repository_root_config,Repository build/test/license configuration
+README.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
+benchmarks/README.md,KEEP,Makefile benchmark targets,Benchmark collection scripts
+benchmarks/collect_axi_top_v3.py,KEEP,Makefile benchmark targets,Benchmark collection scripts
+benchmarks/collect_coherence_v4.py,KEEP,Makefile benchmark targets,Benchmark collection scripts
+benchmarks/collect_hit_under_miss.py,KEEP,Makefile benchmark targets,Benchmark collection scripts
+benchmarks/results/axi_top_benchmark_v3.csv,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/axi_top_benchmark_v3.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/axi_top_benchmark_v3_baseline.csv,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/axi_top_benchmark_v3_baseline.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v2.csv,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v2.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v3.csv,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v3.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v3_baseline.csv,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v3_baseline.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v4.csv,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_benchmark_v4.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_python_dense_l2_set_coverage.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_python_functional_coverage.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coherence_python_stress_coverage.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/coremark_baseline.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/cpu_microbench_baseline.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/dcache_baseline.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/p2_clean_snoop_fill_ab.csv,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/p2_clean_snoop_fill_ab.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/rtl_opt_p1_hit_under_miss_ab.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/results/rtl_opt_p1_hit_under_miss_baseline.json,KEEP,benchmarks/ & docs/coherence_benchmark.md,Formal benchmark baseline & v4 results
+benchmarks/test_dcache_benchmark.py,KEEP,Makefile benchmark targets,Benchmark collection scripts
+docs/PROJECT_SUMMARY.md,KEEP,documentation,Tracked project documentation
+docs/README.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
+docs/archive/README.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/benchmarks/coherence_benchmark_results_2026-10-25.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/benchmarks/coherence_benchmark_v2_results_2026-10-25.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coherence_rtl.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round3_20261123.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round3_20261123/README.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round3_20261123/matrix_summary.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round3_20261123/python_coverage_closure.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round3_20261123/raw_runs.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round3_20261123/regression.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round4_20261123/round4_coverage_pipeline_audit.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round4_20261123/round4_fsm_extraction_audit.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round4_20261123/round4_summary.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round4_20261123/source/round3_raw_runs.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round4_20261123/source/round4_raw_runs.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round5_20261125.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round6_20261125/round5_baseline/README.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/coverage_history/coverage_closure_v13_round6_20261125/round5_baseline/logs/coherence_closure.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/legacy/add_coherence_perf.py,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/legacy/cache_interfaces.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/legacy/cache_spec_and_verification_plan.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/legacy/nutshell_cache_report_demo.pdf,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/python_open_source_verification.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/update_log.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/verification_process/coverage_closure_v13_12926ee_20261123.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/verification_process/rtl_coverage_point_review.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/archive/verification_process/verification_closure_phase2.md,ARCHIVE,historical_reference,Archived historical process/round documentation
+docs/bug_case_studies.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
+docs/cache.md,KEEP,documentation,Tracked project documentation
+docs/coherence_benchmark.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
+docs/coherence_benchmark_v3_results_2026-10-25.md,KEEP,documentation,Tracked project documentation
+docs/coherence_benchmark_v4_plan.md,KEEP,documentation,Tracked project documentation
+docs/coherence_benchmark_v4_results_2026-10-29.md,KEEP,documentation,Tracked project documentation
+docs/coherence_coverage_gap_review.md,KEEP,documentation,Tracked project documentation
+docs/coverage_audit_phase1.md,KEEP,documentation,Tracked project documentation
+docs/dv/closure_phase2_1_phase3_execution_2026-11-07.md,KEEP,documentation,Tracked project documentation
+docs/dv/closure_phase2_execution_2026-11-06.md,KEEP,documentation,Tracked project documentation
+docs/dv/closure_review_2026-11-04.md,KEEP,documentation,Tracked project documentation
+docs/dv/coverage_evidence_refresh_2026-11-05.md,KEEP,documentation,Tracked project documentation
+docs/dv/final_verification_report.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
+docs/dv/full_system_interface_transaction_matrix.md,KEEP,documentation,Tracked project documentation
+docs/dv/full_system_scenario_testplan.md,KEEP,documentation,Tracked project documentation
+docs/dv/full_system_verification_architecture.md,KEEP,documentation,Tracked project documentation
+docs/dv/full_system_verification_baseline.md,KEEP,documentation,Tracked project documentation
+docs/dv/full_system_verification_results.md,KEEP,documentation,Tracked project documentation
+docs/dv/graybox_observability_matrix.md,KEEP,documentation,Tracked project documentation
+docs/dv/verification_traceability_matrix.md,KEEP,documentation,Tracked project documentation
+docs/interview_deep_dive.md,KEEP,documentation,Tracked project documentation
+docs/l1_2entry_mshr_v2_proposal.md,KEEP,documentation,Tracked project documentation
+docs/litmus.md,KEEP,documentation,Tracked project documentation
+docs/releases/v1.0.1.md,KEEP,documentation,Tracked project documentation
+docs/releases/v1.0.md,KEEP,documentation,Tracked project documentation
+docs/releases/v1.1_verification_backlog.md,KEEP,documentation,Tracked project documentation
+docs/rtl_architecture.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
+docs/rtl_optimization_round2.md,KEEP,documentation,Tracked project documentation
+docs/rtl_optimization_round3.md,KEEP,documentation,Tracked project documentation
+docs/rtl_optimization_round4.md,KEEP,documentation,Tracked project documentation
+docs/rtl_optimization_round5.md,KEEP,documentation,Tracked project documentation
+docs/rtl_performance_optimization.md,KEEP,documentation,Tracked project documentation
+docs/testplan_to_coverage_matrix.md,UPDATE,WP7 documentation release,Updated for v1.3 Release Candidate sign-off
+docs/update_log.md,KEEP,documentation,Tracked project documentation
+docs/upgrade_plan.md,KEEP,documentation,Tracked project documentation
+dv/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/apb_master_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/axi4_backing_memory_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/axi4_memory_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/coherence_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/coherent_cpu_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/cpu_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/line_memory_axi_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/memory_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/mmio_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/mmio_slave_agent.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/simplebus/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/simplebus/master_driver.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/simplebus/monitor.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/simplebus/sequencer.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/agents/simplebus/slave_driver.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/CacheBusBlocks_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/apb_csr_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/axi_read_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/axi_write_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/bus_agents.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/outstanding_id_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/scenario_sequence.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/tb/include/signals.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/bus_blocks/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherence_request_arbiter/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherence_request_arbiter/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherence_request_arbiter/tb/CoherenceRequestArbiter_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherence_request_arbiter/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/tb/CoherentCacheAxiSubsystem_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/tb/include/axi_memory_model.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/tb/include/signals.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_axi_subsystem/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_subsystem/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_subsystem/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/coherent_cache_subsystem/tb/include/backpressure_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/coherence_invariants.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/common/coverage_gap_tasks.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/coverage_gap_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/cpu_drivers.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/error_and_summary_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/fault_injection/illegal_state_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/fault_injection/protocol_error_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/hit_under_miss_coverage.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/l2_multisnoop_victim.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/legal/backpressure_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/legal/coherence_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/legal/mshr_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/legal/replacement_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/memory_model.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/mesi_and_concurrency_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/performance_monitors.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/random_and_reset_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/ready_valid_assertions.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/reference_data_model.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/reference_protocol_model.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/replacement_and_l2_victims.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/reset/reset_in_state_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/scenario_sequence.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/signals.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/transaction_checkers.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/whitebox/directory_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/tb/include/whitebox/internal_interface_cases.svh,KEEP,dv/blocks/coherent_cache_subsystem/filelist.f,Refactored scope-separated SV testbench include
+dv/blocks/coherent_cache_subsystem/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_controller/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_controller/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_controller/tb/DirectoryController_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_controller/tb/include/directory_agents.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_controller/tb/include/signals.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_controller/tb/include/test_sequence.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_controller/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/DirectoryMshrBank_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/context_allocation_and_routing.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/offer_lock_closure.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/reset_cancellation.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/same_line_put_serialization.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/scenario_sequence.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/signals.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/snoop_independence.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/directory_mshr_bank/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/dual_l1_mesi_cluster/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/dual_l1_mesi_cluster/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/dual_l1_mesi_cluster/tb/DualL1MesiCluster_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/dual_l1_mesi_cluster/tb/include/cluster_agents.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/dual_l1_mesi_cluster/tb/include/interface_and_monitors.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/dual_l1_mesi_cluster/tb/include/test_sequence.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/dual_l1_mesi_cluster/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_array/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_array/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_array/tb/MesiL1Array_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_array/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/MesiL1Controller_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/include/clock_driver.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/include/cold_refill_and_local_write.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/include/remote_owner_and_upgrade.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/include/reset_and_protocol_error_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/include/scenario_sequence.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/include/signals_and_dut.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/tb/include/snoop_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_controller/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_snoop_arbiter/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_snoop_arbiter/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_snoop_arbiter/tb/MesiL1SnoopArbiter_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/mesi_l1_snoop_arbiter/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_l2_directory_array/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_l2_directory_array/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_l2_directory_array/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/filelist.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/tb/SharedLineEngine_tb.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/tb/include/engine_clean_victim_case.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/tb/include/engine_fault_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/tb/include/engine_grant_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/tb/include/engine_test_tasks.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/tb/include/engine_xfer_cases.svh,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/blocks/shared_line_engine/testplan.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/checkers/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/checkers/cache_protocol_checker.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/checkers/dut_properties.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/checkers/mshr_lifecycle_checker.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/checkers/ready_valid_checker.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/checkers/transaction_lifecycle_checker.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/config.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/transaction/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/transaction/coherence_transaction.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/transaction/simplebus_request.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/transaction/simplebus_response.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/utils/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/utils/cmd_code.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/common/utils/common.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/checked_cross_evidence.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/code_coverage_capture.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/coherence_closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/coherence_coverage.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/coherence_gap_review.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/coherence_map.json,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/coherence_waivers.json,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/collector.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/coverage_closure_matrix.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/coverage_raw_runs.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/full_system_closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/full_system_coverage.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/full_system_coverage_plan.json,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/full_system_evidence_gate.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/full_system_stress_summary.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/functional_closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/python_closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/python_code_coverage.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/python_coherence_map.json,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/report.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/rtl_coverage_closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/rtl_coverage_dataset_manifest.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/rtl_release_decisions.json,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/rtl_release_gate.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/testcase_selector.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/coverage/waivers.json,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/env/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/env/cache_env.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/env/coherence_env.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/env/full_system_env.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/fault_injection/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/fault_injection/run.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/models/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/models/backing_memory_model.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/models/cache_reference_model.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/models/mmio_register_model.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/models/reference.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/models/simplebus_ram.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/monitors/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/monitors/cache_perf_monitor.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/monitors/full_system_monitor.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/monitors/snoop_data_monitor.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/mutation_testing/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/mutation_testing/axi_adapter_mutations.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/mutation_testing/coherence_rtl_mutations.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/mutation_testing/directory_mshr_mutations.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/mutation_testing/rtl_campaign.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/protocol/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/protocol/simplebus/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/protocol/simplebus/bundle.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/rtl/CoherentCacheAxiPythonWrapper.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/rtl/CoherentCachePythonWrapper.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/rtl/LineMemoryAxi4PythonWrapper.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/scoreboard/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/scoreboard/cache_scoreboard.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/scoreboard/coherence_scoreboard.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/coherence_sequences.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/cpu_sequences.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/cross_agent_sequences.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/full_system_replay.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/full_system_sequences.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/litmus.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/trace_minimizer.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sequences/trace_replay.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sva/coherence_invariants_sva.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sva/coherence_sva_binds.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sva/l1_cluster_sva.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sva/protocol_sva.sv,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/sva/sva.files.f,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/testbench/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/testbench/cache_testbench.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/testbench/conftest.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+dv/testbench/fixtures.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+formal/README.md,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/axi4_adapter.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/axi4_adapter_harness.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_metadata_invariant.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_metadata_invariant_harness.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_metadata_reachability.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_metadata_stage3.ys,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_metadata_transition_harness.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage2_stability.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_array.ys,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_array_harness.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_directed_cover_harness.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_dirty_writeback_cover.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_lifecycle_harness.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_memory_path_cover_harness.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_refill_cover.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_reset_cover.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_response_lifecycle.ys,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_stage3_stall_cover.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/cache_way_selector.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_directory.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_directory_harness.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_directory_mshr_bank.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_directory_mshr_bank_cover.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_directory_mshr_bank_harness.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_directory_progress.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_directory_progress_harness.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_l1_controller.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_l1_controller_harness.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_request_arbiter.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_request_arbiter_harness.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_snoop_arbiter.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_snoop_arbiter_harness.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_subsystem_swmr.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/coherence_subsystem_swmr_harness.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/mutations/run.py,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+formal/replacement_selector.sby,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+pytest.ini,KEEP,repository_root_config,Repository build/test/license configuration
+reports/closure/release_runs/coherence_coverage_audit.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/release_runs/coherence_full_system_cross_closure.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/release_runs/coherence_full_system_evidence_gate.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/release_runs/coherence_full_system_replay_closure.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/release_runs/coherence_full_system_stress.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/release_runs/coherence_full_system_verify.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/release_runs/coherence_hit_under_miss.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/release_runs/coherence_verify.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/rtl_release_gate.log.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/rtl_release_gate_status.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/closure/rtl_release_regression_status.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/build_report_pdf.py,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/de_dv_next_phase_baseline.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/de_dv_next_phase_signoff.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/nutshell_cache_verification_report.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/nutshell_cache_verification_report.pdf,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/performance_signoff.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_closure_round.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_dataset_manifest.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/README.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/axi_subsystem.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/axi_subsystem.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/bus_blocks.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/bus_blocks.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/directory_controller.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/directory_controller.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/directory_mshr_bank.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/directory_mshr_bank.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/main_subsystem.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/main_subsystem.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/mesi_l1_controller.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/mesi_l1_controller.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/shared_l2_directory_array.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/shared_l2_directory_array.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/shared_line_engine.dat.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_raw/shared_line_engine.info.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_coverage_signoff.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_release_gate.json.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/rtl_release_point_matrix.csv.gz,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/verification_run_manifest.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/final/verification_signoff.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/EVIDENCE.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/full_system_coverage_closure.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/graybox_phase0_baseline.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/replay_closure/controlled_checker_failure.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/rtl_coverage_summary.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/stress_campaign_summary.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/unresolved_gaps.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/full_system/verification_summary.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/litmus/litmus_results.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/litmus/litmus_summary.md,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+reports/workloads/trace_replay.json,GENERATED,coherence_release_regression / WP7,Generated verification/sign-off evidence artifact
+requirements-dv.txt,KEEP,repository_root_config,Repository build/test/license configuration
+rtl/Cache.files.f,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/Coherence.files.f,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/README.md,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/bus/apb/CachePerformanceCsr.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/bus/axi/LineMemoryAxi4Adapter.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/bus/axi/MemoryRefillMshrBank.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/cluster/DualL1MesiCluster.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/coherence/SharedLineEngine.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/common/CoherenceProtocol.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/directory/DirectoryController.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/directory/DirectoryMshrBank.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/interconnect/CoherenceRequestArbiter.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/interconnect/CoherenceRequestArbiterCore.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/interconnect/CpuMmioRouter.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/interconnect/L2LineWriteArbiter.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/l1/MesiL1Array.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/l1/MesiL1Controller.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/l1/MesiL1SnoopArbiter.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/l2/SharedL2DirectoryArray.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/CacheTop.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/README.md,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/array/DataArray.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/array/DataArrayWithArbiter.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/array/MetaArray.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/array/MetaArrayWithArbiter.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/AddressDecoder.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/ByteMaskMerge.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/CacheWaySelector.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/CohArbiter.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/DataWriteArbiter.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/MetaWriteArbiter.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/ReadArbiter.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/ReplacementSelector.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/RequestArbiter.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/control/TagCompareUnit.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/pipeline/CacheStage1.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/pipeline/CacheStage2.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/legacy_l1/pipeline/CacheStage3.v,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/top/CoherentCacheAxiSubsystem.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+rtl/top/CoherentCacheSubsystem.sv,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+scripts/env.sh,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+scripts/litmus_report.py,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+scripts/run_coherence_coverage_audit.sh,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+scripts/run_rtl_release_regressions.py,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+src/coverage/__init__.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/coverage/collector.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/coverage/report.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/env/bundle.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/env/ntcache_env.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/env/simplebus_agents.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/env/simpleram.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/ref/ref_cache.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/utils/cmd_code.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+src/utils/common.py,KEEP,dv/common/transaction/simplebus_request.py,Legacy single-L1 Python compatibility (still imported; do not delete)
+tests/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/apb/README.md,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/axi/test_axi4_adapter_python.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/base_test.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/checkers/test_mshr_lifecycle_checker.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/checkers/test_trace_minimizer.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/conftest.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/support.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_benchmark_v3.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_benchmark_v4.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_directed_concurrency.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_directory_arbitration.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_dual_lane.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_false_sharing.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_flow_control.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_generation_counter.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_hit_under_miss.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_litmus.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_litmus_regressions.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_litmus_suite.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_message_passing.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_mlp_ab.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_mshr_arbitration.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_perf_ab.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_randomized.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_recovery.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_snoop_fill_concurrency.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_subsystem_python.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_trace_replay.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/coherence/test_victims.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/conftest.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/replay_candidate_worker.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_cross_agent_directed.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_full_system_coherence.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_full_system_random.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_full_system_replay.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_full_system_signoff.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_hit_under_miss_axi.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_mixed_agent_random.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_owner_transfer_apb_cross.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_paired_l2_replacement.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_randomized_recovery.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_replay_closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/full_system/test_resource_aware_random.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_array_patterns.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_backpressure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_coherence.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_hit_miss.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_mmio.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_random.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_replacement.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_reset.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_smoke.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_timing.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/l1/test_write_mask.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/__init__.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_code_coverage_capture.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_coverage_closure.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_coverage_manifest_and_gate.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_dut_properties.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_fault_injection.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_full_system_evidence_gate.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_protocol_contract.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_reference_model.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_rtl_release_gate.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tests/unit/test_rv64_iss.py,KEEP,Makefile / pytest / Verilator,Active DV/test infrastructure
+tools/rocky-bridge.tasks.json,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+tools/rv64_iss.py,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/build.sh,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/common/crt0.S,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/common/link.ld,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/common/rt.c,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/common/rt.h,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/kernels/histogram.c,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/kernels/matmul.c,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/kernels/ptrchase.c,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
+workloads/kernels/stream.c,KEEP,core_build_rtl_formal_ci,Core frozen product/formal/tooling/CI file
