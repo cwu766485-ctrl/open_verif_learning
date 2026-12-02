@@ -387,6 +387,7 @@
   endtask
 
 `include "include/external_port_cases.svh"
+`include "include/writeback_payload_case.svh"
 
   task automatic check_axi_write_fault(input bit wrong_id);
     localparam logic [31:0] VICTIM_BASE = 32'h0003_8000;
@@ -449,6 +450,7 @@
     check_axi_write_fault(1'b0);
     check_axi_write_fault(1'b1);
     check_shared_victim();
+    check_axi_writeback_payload();
     for (int core = 0; core < 2; core++)
       check_hit_during_axi_refill(core);
     check_data_and_address_patterns();
