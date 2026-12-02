@@ -2,6 +2,12 @@
     @(negedge clock);
     reset = 1'b1;
     hold_read_responses = 1'b0;
+    reverse_read_order = 1'b0;
+    wide_read_payloads = 1'b0;
+    hold_write_address = 1'b0;
+    hold_write_data = 1'b0;
+    hold_write_response = 1'b0;
+    for (int core = 0; core < 2; core++) cpu_latency_count_q[core] = 0;
     inject_read_slverr = 1'b0;
     inject_write_slverr = 1'b0;
     inject_early_rlast = 1'b0;
@@ -60,14 +66,13 @@
     $display("PASS: AXI concurrent refills hold response payloads for both CPU sinks");
   endtask
 
-  task automatic check_parallel_refills_and_reset;
-    logic [31:0] addresses [0:1][0:1];
+  task automatic check_four_refills(
+    input logic [31:0] addresses [0:1][0:1], input bit reverse_order
+  );
     logic [3:0] completed;
     int slot;
     completed = '0;
-    for (int core = 0; core < 2; core++)
-      for (int miss = 0; miss < 2; miss++)
-        addresses[core][miss] = 32'h0001_0000 + 32'(core*2 + miss)*32'h440 + 32'(miss)*8;
+    reverse_read_order = reverse_order;
     hold_read_responses = 1'b1;
     for (int miss = 0; miss < 2; miss++) begin
       for (int core = 0; core < 2; core++)
@@ -76,6 +81,9 @@
     end
     if (peak_read_outstanding_q != 4 || returned_r_beat_count_q != 0)
       $fatal(1, "Both primary and secondary AXI misses did not remain outstanding");
+    // The memory model gives each new AR up to six cycles of service delay.
+    // Wait for all four before deliberately selecting the last-issued ID.
+    if (reverse_order) repeat (7) @(negedge clock);
     cpu_resp_ready = '{default: 1'b0};
     hold_read_responses = 1'b0;
     check_stalled_refill_responses();
@@ -94,10 +102,25 @@
         end
       end
     end
+    for (int cycle = 0; cycle < 64 && returned_r_beat_count_q != 32; cycle++) begin
+      @(negedge clock);
+      if (cpu_resp_valid[0] || cpu_resp_valid[1])
+        $fatal(1, "Four outstanding reads produced a duplicate CPU response");
+    end
     if (completed != '1 || returned_r_beat_count_q != 32 || fatal_error)
       $fatal(1, "Four outstanding AXI reads did not complete with full burst accounting");
+    if (reverse_order && first_returned_r_id_q !== last_accepted_ar_id_q)
+      $fatal(1, "AXI memory did not return the last-issued read first");
     $display("PASS: AXI four outstanding refills preserve both cores and miss contexts");
 
+  endtask
+
+  task automatic check_parallel_refills_and_reset;
+    logic [31:0] addresses [0:1][0:1];
+    for (int core = 0; core < 2; core++)
+      for (int miss = 0; miss < 2; miss++)
+        addresses[core][miss] = 32'h0001_0000 + 32'(core*2 + miss)*32'h440 + 32'(miss)*8;
+    check_four_refills(addresses, 1'b0);
     reset_axi_case();
     hold_read_responses = 1'b1;
     for (int core = 0; core < 2; core++)
@@ -226,13 +249,17 @@
            owner, dirty);
   endtask
 
-  task automatic check_hit_during_axi_refill(input int core);
+  task automatic check_hit_during_axi_refill(
+    input int core, input logic [31:0] hit_addr = 32'h0040_4088,
+    input bit warm_store = 1'b0, input logic [63:0] stored = '0
+  );
     localparam logic [31:0] MISS_ADDR = 32'h0040_4008;
-    localparam logic [31:0] HIT_ADDR = 32'h0040_4088;
+    logic [63:0] expected_hit;
     logic [TXN_ID_WIDTH-1:0] miss_id, hit_id, previous_id;
     bit wrapped;
     reset_axi_case();
-    cpu_access(core, 1'b0, HIT_ADDR, '0, 1'b1, cold_word(HIT_ADDR));
+    expected_hit = warm_store ? stored : cold_word(hit_addr);
+    cpu_access(core, warm_store, hit_addr, stored, !warm_store, expected_hit);
     for (int cycle = 0; cycle < 200 && returned_r_beat_count_q != 8; cycle++)
       @(negedge clock);
     if (returned_r_beat_count_q != 8 || accepted_ar_count_q != 1 || fatal_error)
@@ -269,13 +296,13 @@
     wrapped = 1'b0;
     previous_id = '0;
     for (int request = 0; request < (1 << TXN_ID_WIDTH) + 1; request++) begin
-      issue_cpu_request(core, 1'b0, HIT_ADDR, '0);
+      issue_cpu_request(core, 1'b0, hit_addr, '0);
       for (int cycle = 0; cycle < 60 && !cpu_resp_valid[core]; cycle++)
         @(negedge clock);
       hit_id = cpu_resp_txn_id[core];
       for (int stall = 0; stall < 4; stall++) begin
         if (!cpu_resp_valid[core] || cpu_resp_write[core] ||
-            cpu_resp_addr[core] !== HIT_ADDR || cpu_resp_rdata[core] !== cold_word(HIT_ADDR) ||
+            cpu_resp_addr[core] !== hit_addr || cpu_resp_rdata[core] !== expected_hit ||
             cpu_resp_txn_id[core] !== hit_id || hit_id == miss_id)
           $fatal(1, "Resident hit changed under backpressure or reused the pending miss ID");
         @(negedge clock);
@@ -388,6 +415,7 @@
 
 `include "include/external_port_cases.svh"
 `include "include/writeback_payload_case.svh"
+`include "include/address_and_mmio_sweeps.svh"
 
   task automatic check_axi_write_fault(input bit wrong_id);
     localparam logic [31:0] VICTIM_BASE = 32'h0003_8000;
@@ -451,10 +479,17 @@
     check_axi_write_fault(1'b1);
     check_shared_victim();
     check_axi_writeback_payload();
+    check_writeback_stalls_and_cancellation();
     for (int core = 0; core < 2; core++)
       check_hit_during_axi_refill(core);
     check_data_and_address_patterns();
     check_external_mmio_and_apb();
     check_external_cache_counters();
     check_malformed_axi_reads();
+    check_cache_set_way_sweep();
+    check_reordered_refill_address_sweep();
+    check_writeback_address_sweep();
+    check_resident_payload_sweep();
+    check_apb_decode_sweep();
+    check_mmio_masked_write_sweep();
   endtask

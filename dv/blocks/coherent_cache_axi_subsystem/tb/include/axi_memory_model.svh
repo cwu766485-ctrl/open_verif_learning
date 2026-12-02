@@ -1,5 +1,10 @@
+  logic wide_read_payloads = 1'b0;
+
   function automatic logic [63:0] cold_word(input logic [31:0] byte_addr);
-    cold_word = 64'h1357_9bdf_2468_ace0 ^ {32'b0, {byte_addr[31:3], 3'b000}};
+    logic [31:0] word_address;
+    word_address = {byte_addr[31:3], 3'b000};
+    cold_word = 64'h1357_9bdf_2468_ace0 ^ {32'b0, word_address};
+    if (wide_read_payloads && byte_addr[3]) cold_word = ~cold_word;
   endfunction
 
   logic memory_valid_q [0:MEMORY_LINES-1];
@@ -19,6 +24,11 @@
 
   // External responder controls. Change these only with no held response.
   logic hold_read_responses = 1'b0;
+  logic reverse_read_order = 1'b0;
+  logic hold_write_address = 1'b0;
+  logic hold_write_data = 1'b0;
+  logic hold_write_response = 1'b0;
+  logic [TXN_ID_WIDTH-1:0] last_accepted_ar_id_q, first_returned_r_id_q;
   logic inject_read_slverr = 1'b0;
   logic inject_write_slverr = 1'b0;
   logic inject_early_rlast = 1'b0;
@@ -65,9 +75,9 @@
   always_comb begin
     axi_arready = !reset && ((cycle_count_q % 7) != 0) &&
                   ((cycle_count_q % 5) != 1);
-    axi_awready = !reset && aw_forced_stall_done_q &&
+    axi_awready = !reset && !hold_write_address && aw_forced_stall_done_q &&
                   ((cycle_count_q % 5) != 0);
-    axi_wready = !reset && ((cycle_count_q % 4) != 1);
+    axi_wready = !reset && !hold_write_data && ((cycle_count_q % 4) != 1);
     axi_rvalid = r_hold_valid_q;
     axi_rid = r_hold_id_q ^ (inject_wrong_rid ? (TXN_ID_WIDTH'(1) << (TXN_ID_WIDTH-1)) : '0);
     axi_rdata = r_hold_data_q;
@@ -110,6 +120,8 @@
       accepted_ar_count_q <= 0;
       peak_read_outstanding_q <= 0;
       returned_r_beat_count_q <= 0;
+      last_accepted_ar_id_q <= '0;
+      first_returned_r_id_q <= '0;
       accepted_aw_count_q <= 0;
       accepted_w_beat_count_q <= 0;
       returned_b_count_q <= 0;
@@ -177,10 +189,12 @@
         rd_addr_q[free_rd] <= axi_araddr;
         rd_beat_q[free_rd] <= '0;
         rd_delay_q[free_rd] <= 1 + ((cycle_count_q + axi_arid) % 6);
+        last_accepted_ar_id_q <= axi_arid;
         accepted_ar_count_q <= accepted_ar_count_q + 1;
       end
 
       if (r_hold_valid_q && axi_rready) begin
+        if (returned_r_beat_count_q == 0) first_returned_r_id_q <= axi_rid;
         returned_r_beat_count_q <= returned_r_beat_count_q + 1;
         if (axi_rlast) begin
           rd_active_q[r_hold_slot_q] <= 1'b0;
@@ -194,7 +208,8 @@
       if (!r_hold_valid_q && !hold_read_responses) begin
         chosen = -1;
         for (integer offset = 0; offset < MODEL_SLOTS; offset = offset + 1) begin
-          candidate = (rd_pick_q + offset) % MODEL_SLOTS;
+          candidate = reverse_read_order ? MODEL_SLOTS-1-offset :
+                                           (rd_pick_q + offset) % MODEL_SLOTS;
           if ((chosen < 0) && rd_active_q[candidate] &&
               (rd_delay_q[candidate] == 0))
             chosen = candidate;
@@ -267,7 +282,7 @@
         returned_b_count_q <= returned_b_count_q + 1;
         b_hold_valid_q <= 1'b0;
       end
-      if (!b_hold_valid_q) begin
+      if (!b_hold_valid_q && !hold_write_response) begin
         chosen = -1;
         for (integer offset = 0; offset < MODEL_SLOTS; offset = offset + 1) begin
           candidate = (b_pick_q + offset) % MODEL_SLOTS;

@@ -73,17 +73,40 @@
     snoop_rsp_valid = 1'b0;
   endtask
 
+  task automatic park_refills(input int count, input logic [31:0] address,
+                              input logic source, input logic [TXN_ID_WIDTH-1:0] txn);
+    for (int ctx = 0; ctx < count; ctx++) begin
+      send_request(address ^ (32'(ctx+1) << 6), source,
+                   txn ^ TXN_ID_WIDTH'(ctx+1), DIR_I, 2'b00, 1'b0);
+      for (int cycle = 0; cycle < 30 && !line_xfer_start_valid; cycle++) @(negedge clock);
+      if (!line_xfer_start_valid || line_xfer_context_id != CTX_W'(ctx) ||
+          line_xfer_kind != XFER_L2_REFILL || line_xfer_addr != (address ^ (32'(ctx+1) << 6)))
+        $fatal(1, "Background refill did not occupy its expected Directory context");
+      line_xfer_start_ready = 1'b1;
+      @(posedge clock);
+      @(negedge clock);
+      line_xfer_start_ready = 1'b0;
+    end
+  endtask
+
   task automatic run_context_transaction(
     input context_case_t scenario, input logic source,
-    input logic [31:0] addr, input logic [TXN_ID_WIDTH-1:0] txn
+    input logic [31:0] addr, input logic [TXN_ID_WIDTH-1:0] txn, input int parked
   );
     logic [CTX_W-1:0] context_id;
     line_xfer_kind_t transfer_kind;
+    logic [NUM_MSHRS-1:0] background;
     reset_bank();
+    background = NUM_MSHRS'((1 << parked)-1);
+    lookup_hit = 1'b0;
+    park_refills(parked, addr, source, txn);
     lookup_hit = scenario.initial_metadata.state inside {DIR_S, DIR_U};
     send_request(addr, source, txn, scenario.initial_metadata.state,
                  scenario.initial_metadata.sharers, scenario.initial_metadata.owner,
                  scenario.request_op);
+    #1;
+    if (monitor_active_contexts != (background | (NUM_MSHRS'(1) << parked)))
+      $fatal(1, "Permission transaction was allocated to the wrong Directory context");
     if (scenario.snoop != NO_SNOOP) accept_context_snoop(scenario, source, addr, txn);
 
     if (scenario.fault != 0) begin
@@ -105,7 +128,7 @@
       context_id = line_xfer_context_id;
       if (!line_xfer_start_valid || dir_write_valid || line_xfer_kind !== transfer_kind ||
           line_xfer_addr !== addr || line_xfer_src_id !== source || line_xfer_txn_id !== txn ||
-          !monitor_active_contexts[context_id])
+          context_id != CTX_W'(parked) || !monitor_active_contexts[context_id])
         $fatal(1, "Bank transfer route or payload mismatch for request %0d", scenario.request_op);
       line_xfer_start_ready = 1'b1;
       @(posedge clock);
@@ -145,8 +168,8 @@
     @(posedge clock);
     @(negedge clock);
     grant_commit_valid = 1'b0;
-    for (int cycle = 0; cycle < 8 && monitor_active_contexts != '0; cycle++) @(negedge clock);
-    if (protocol_error || monitor_active_contexts != '0)
+    for (int cycle = 0; cycle < 8 && monitor_active_contexts != background; cycle++) @(negedge clock);
+    if (protocol_error || monitor_active_contexts != background)
       $fatal(1, "Bank failed to retire the checked request %0d", scenario.request_op);
   endtask
 
@@ -230,8 +253,11 @@
     snoop_req_ready = 1'b0;
     dir_write_ready = 1'b0;
     grant_ready = 1'b0;
-    foreach (cases[i])
-      run_context_transaction(cases[i], 1'b0, 32'hf0f0_0000 + 32'(i)*64, TXN_ID_WIDTH'(i));
+    for (int context_idx = 0; context_idx < NUM_MSHRS; context_idx++)
+      foreach (cases[i])
+        run_context_transaction(cases[i], 1'b0, 32'hf0f0_0000 + 32'(i)*64,
+                                TXN_ID_WIDTH'(i), context_idx);
+    $display("PASS: Directory bank checks permission and fault routing in all four contexts");
 
     $display("PASS: Directory bank checks permission transactions and owner forwarding");
     check_tagged_address_walk();
