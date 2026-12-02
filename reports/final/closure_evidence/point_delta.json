@@ -26,7 +26,7 @@
     }
   ],
   "open_zero_points": 11028,
-  "pending_proof_points": 1991,
+  "pending_proof_points": 3198,
   "proof_groups": [
     {
       "count": 1,
@@ -50,6 +50,12 @@
       "count": 1,
       "dataset_id": "axi_subsystem",
       "group": "l1_snoop_data_metadata_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 1,
+      "dataset_id": "axi_subsystem",
+      "group": "secondary_data_grant",
       "metric": "branch"
     },
     {
@@ -128,6 +134,18 @@
       "count": 32,
       "dataset_id": "axi_subsystem",
       "group": "primary_id_width",
+      "metric": "toggle"
+    },
+    {
+      "count": 4,
+      "dataset_id": "axi_subsystem",
+      "group": "secondary_data_grant",
+      "metric": "toggle"
+    },
+    {
+      "count": 600,
+      "dataset_id": "axi_subsystem",
+      "group": "system_line_alignment",
       "metric": "toggle"
     },
     {
@@ -233,6 +251,18 @@
       "metric": "toggle"
     },
     {
+      "count": 2,
+      "dataset_id": "main_subsystem",
+      "group": "secondary_data_grant",
+      "metric": "toggle"
+    },
+    {
+      "count": 600,
+      "dataset_id": "main_subsystem",
+      "group": "system_line_alignment",
+      "metric": "toggle"
+    },
+    {
       "count": 14,
       "dataset_id": "main_subsystem",
       "group": "transfer_enum",
@@ -276,6 +306,6 @@
     }
   ],
   "same_point_denominators": true,
-  "sampled_commit": "22c47823af8a6feca85067a9f8d0caeadf675b8e",
+  "sampled_commit": "fef31448af3934f36fe7eb23456849ca34da13c9",
   "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b"
 }

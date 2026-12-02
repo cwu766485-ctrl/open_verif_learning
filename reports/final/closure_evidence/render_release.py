@@ -137,7 +137,7 @@ def main() -> None:
               "双核全组全路扫描、脏行逐拍写回与读回、命中绕行和 APB/MMIO 事务。", "",
               "Bank 地址对齐证明以四个 Context 和同步复位为条件，使用时序归纳。"
               "MMIO 写读测试覆盖字节地址低位，地址窗口证明约束 bit 31 和固定 Size。"
-              "Secondary MSHR 错误位和非数据 Grant 分支保留 OPEN，待证明上游请求与响应配对。", "",
+              "Secondary MSHR 错误位和非数据 Grant 分支保持 OPEN，并附顶层组合归纳证明待审。SEC_SEND 等待分支待补测。", "",
               "隔离 Bank 仿真新命中 4 个 Canonical Toggle 点。冻结候选的 Raw 统计仍以登记测试源为准。"
               "[仿真结果及逐点 ID](closure_evidence/diagnostics/bank-context-backpressure.md)", "",
               "[逐点覆盖矩阵](rtl_release_point_matrix.csv.gz) · [未命中点](closure_evidence/remaining_points.csv.gz) · "

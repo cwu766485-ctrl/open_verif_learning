@@ -4,8 +4,8 @@
   "decision": "OPEN",
   "gate_command": "make COHERENCE_JOBS=2 coherence_release_gate",
   "gate_exit": null,
-  "generated_utc": "2026-12-02T12:16:54.662622+00:00",
-  "pending_proof_points": 1991,
+  "generated_utc": "2026-12-02T12:24:14.731157+00:00",
+  "pending_proof_points": 3198,
   "raw_dataset_count": 8,
   "raw_hit_attested_points": 0,
   "raw_hit_points": 69240,
@@ -40,5 +40,5 @@
   },
   "rtld_fsm_gate": "PASS",
   "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b",
-  "source_sha_tested": "22c47823af8a6feca85067a9f8d0caeadf675b8e"
+  "source_sha_tested": "fef31448af3934f36fe7eb23456849ca34da13c9"
 }

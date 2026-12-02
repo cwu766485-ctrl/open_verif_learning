@@ -1,0 +1,3 @@
+read_verilog -sv reports/final/closure_evidence/proofs/l2_victim_address_slice.sv
+prep -top l2_victim_address_slice
+sat -verify -prove alloc_victim_addr[5:0] 0

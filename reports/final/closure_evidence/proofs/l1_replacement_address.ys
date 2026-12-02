@@ -1,0 +1,4 @@
+plugin -i slang
+read_slang --top MesiL1Array -G SETS=128 -G WAYS=4 -G TAG_WIDTH=19 rtl/common/CoherenceProtocol.sv rtl/l1/MesiL1Array.sv
+prep -top MesiL1Array
+sat -ignore_unknown_cells -verify -prove replace_line_addr[5:0] 0

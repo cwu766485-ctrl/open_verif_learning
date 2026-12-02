@@ -22,5 +22,9 @@
 | single_write_issue | 集成写请求只在 VICTIM_WRITE_REQ 提供。同步复位后，上一次已接受的写请求须等响应，后续写请求才能握手。 |
 | inactive_write_slots | 对四槽 AXI adapter 使用上游单写义务。复位后仅槽 0 可分配，槽 1 至 3 的有效位、地址及 ID 保持零。该结论不用于独立 bus blocks。 |
 | gets_data_grant | 4 位 txn 的 Directory GetS 活动事务只保留 DataE 或 DataS。该证明以已经离开 IDLE 且未进入 ERROR 为条件。 |
+| system_line_alignment | 集成 4 Context 顶层以形式化 cutpoint 抽象阵列。L1 四路、128 组的实际端口经 SAT 确认低六位常量。L2 八路、512 组的唯一 victim 地址赋值抽取为组合模型，tag 和 set 任意。阵列接口义务与实际顶层一并通过时序归纳，覆盖请求、回填、写入、Grant、Snoop 及相应 monitor 地址。 |
+| secondary_data_grant | 以 4 位事务 ID、四 Context 的实际 `CoherentCacheSubsystem` 做时序归纳。L1/L2 数据阵列输出用任意值扩大输入集合。Directory 保存的 ID 前缀 01 对应 GetS，活动 Secondary ID 保持前缀 01。由实际 Bank、Grant mux 和 Secondary 状态逻辑归纳两核的 `sec_protocol_error_q` 复位后始终为零。 |
 
-Secondary MSHR 的非数据 grant 和错误位需要核对顶层的来源与 txn 配对。GetS 类型证明提供上游义务，逐点清单仍保留这些分支和翻转为 OPEN。对抗性错误输入与复位状态诊断由各自测试配置记录。
+Secondary 非数据 Grant 及错误位仍为 OPEN pending review，关联组合证明 `secondary_data_grant`。SEC_SEND 等待分支需要独立可达性判断。对抗性错误输入与复位状态诊断由各自测试配置记录。
+
+L2 抽取模型由原 RTL 的唯一地址赋值约束。先执行 `python3 reports/final/closure_evidence/proofs/check_l2_victim_address_slice.py` 比较源表达式，再执行同名 SAT 配方。组合证明日志记录两份子证明和实际 RTL 的 SHA256。

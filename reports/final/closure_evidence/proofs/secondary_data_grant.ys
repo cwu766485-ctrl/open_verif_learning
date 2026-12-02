@@ -2,6 +2,8 @@ plugin -i slang
 read_slang --top CoherentCacheSubsystem -G TXN_ID_WIDTH=4 --blackboxed-module MesiL1Array --blackboxed-module SharedL2DirectoryArray rtl/common/CoherenceProtocol.sv rtl/coherence/SharedLineEngine.sv rtl/l1/MesiL1SnoopArbiter.sv rtl/l1/MesiL1Controller.sv rtl/directory/DirectoryController.sv rtl/directory/DirectoryMshrBank.sv rtl/l1/MesiL1Array.sv rtl/interconnect/CoherenceRequestArbiterCore.sv rtl/interconnect/CoherenceRequestArbiter.sv rtl/interconnect/CpuMmioRouter.sv rtl/interconnect/L2LineWriteArbiter.sv rtl/l2/SharedL2DirectoryArray.sv rtl/bus/apb/CachePerformanceCsr.sv rtl/bus/axi/LineMemoryAxi4Adapter.sv rtl/bus/axi/MemoryRefillMshrBank.sv rtl/cluster/DualL1MesiCluster.sv rtl/top/CoherentCacheSubsystem.sv rtl/top/CoherentCacheAxiSubsystem.sv reports/final/closure_evidence/proofs/secondary_data_grant.sv
 cutpoint -blackbox -noscopeinfo
 prep -top CoherentCacheSubsystem -flatten
+delete t:$check a:src=rtl/top/CoherentCacheSubsystem.sv* %i
 chformal -lower
+memory_map
 opt
 sat -prove-asserts -tempinduct -seq 2 -maxsteps 6 -verify

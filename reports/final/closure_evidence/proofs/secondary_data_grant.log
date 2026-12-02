@@ -10137,4 +10137,824 @@ Removed 0 unused cells and 4 unused wires.
 3.16. Executing CHECK pass (checking for obvious problems).
 Checking module CoherentCacheSubsystem...
 Found and reported 0 problems.
-ERROR: Cannot lower edge triggered $check cell $213, run async2sync or clk2fflogic first.
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \directory_controller.line_addr_q in module \CoherentCacheSubsystem:
+  created 4 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 12 $mux cells.
+  write interface: 20 write mux blocks.
+Mapping memory \directory_controller.src_id_q in module \CoherentCacheSubsystem:
+  created 4 $dff cells and 0 static cells of width 1.
+  read interface: 0 $dff and 12 $mux cells.
+  write interface: 20 write mux blocks.
+Mapping memory \directory_controller.txn_id_q in module \CoherentCacheSubsystem:
+  created 4 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 12 $mux cells.
+  write interface: 20 write mux blocks.
+Mapping memory \gnt_addr_q in module \CoherentCacheSubsystem:
+  created 2 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 2 $mux cells.
+  write interface: 8 write mux blocks.
+Mapping memory \gnt_txn_q in module \CoherentCacheSubsystem:
+  created 2 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 2 $mux cells.
+  write interface: 8 write mux blocks.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CoherentCacheSubsystem.
+<suppressed ~254 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CoherentCacheSubsystem'.
+Computing hashes of 4681 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Computing hashes of 4677 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \CoherentCacheSubsystem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$42106.
+    dead port 2/2 on $mux $procmux$42106.
+    dead port 1/2 on $mux $procmux$42108.
+    dead port 2/2 on $mux $procmux$42108.
+    dead port 1/2 on $mux $procmux$42110.
+    dead port 2/2 on $mux $procmux$42110.
+    dead port 1/2 on $mux $procmux$42112.
+    dead port 2/2 on $mux $procmux$42112.
+    dead port 1/2 on $mux $procmux$42114.
+    dead port 2/2 on $mux $procmux$42114.
+    dead port 1/2 on $mux $procmux$42116.
+    dead port 2/2 on $mux $procmux$42116.
+    dead port 1/2 on $mux $procmux$42118.
+    dead port 2/2 on $mux $procmux$42118.
+Removed 14 multiplexer ports.
+<suppressed ~4968 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \CoherentCacheSubsystem.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CoherentCacheSubsystem'.
+Computing hashes of 4670 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$shared_line_engine.victim_snoop_target_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17712_Y, Q = \shared_line_engine.victim_snoop_target_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43458 ($sdff) from module CoherentCacheSubsystem (D = $procmux$16983_Y, Q = \shared_line_engine.victim_snoop_target_q).
+Adding SRST signal on $driver$shared_line_engine.victim_snoop_data_expected_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17705_Y, Q = \shared_line_engine.victim_snoop_data_expected_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43488 ($sdff) from module CoherentCacheSubsystem (D = $procmux$16958_Y, Q = \shared_line_engine.victim_snoop_data_expected_q).
+Adding SRST signal on $driver$shared_line_engine.victim_snoop_data_complete_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17698_Y, Q = \shared_line_engine.victim_snoop_data_complete_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43516 ($sdff) from module CoherentCacheSubsystem (D = $procmux$16933_Y, Q = \shared_line_engine.victim_snoop_data_complete_q).
+Adding SRST signal on $driver$shared_line_engine.victim_pending_targets_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17719_Y, Q = \shared_line_engine.victim_pending_targets_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43536 ($sdff) from module CoherentCacheSubsystem (D = $procmux$17008_Y, Q = \shared_line_engine.victim_pending_targets_q).
+Adding SRST signal on $driver$shared_line_engine.victim_expected_beat_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17733_Y, Q = \shared_line_engine.victim_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$43564 ($sdff) from module CoherentCacheSubsystem (D = $procmux$17069_Y, Q = \shared_line_engine.victim_expected_beat_q).
+Adding SRST signal on $driver$shared_line_engine.victim_dirty_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17691_Y, Q = \shared_line_engine.victim_dirty_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43586 ($sdff) from module CoherentCacheSubsystem (D = $procmux$15217_Y, Q = \shared_line_engine.victim_dirty_q).
+Adding SRST signal on $driver$shared_line_engine.victim_addr_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17726_Y, Q = \shared_line_engine.victim_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43598 ($sdff) from module CoherentCacheSubsystem (D = \shared_line_engine.l2_alloc_victim_addr, Q = \shared_line_engine.victim_addr_q).
+Adding SRST signal on $driver$shared_line_engine.memory_adapter_protocol_error ($dff) from module CoherentCacheSubsystem (D = $procmux$17649_Y, Q = \shared_line_engine.memory_adapter_protocol_error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43610 ($sdff) from module CoherentCacheSubsystem (D = $procmux$17649_Y, Q = \shared_line_engine.memory_adapter_protocol_error).
+Adding SRST signal on $driver$shared_line_engine.memory_adapter_error ($dff) from module CoherentCacheSubsystem (D = $procmux$17663_Y, Q = \shared_line_engine.memory_adapter_error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43648 ($sdff) from module CoherentCacheSubsystem (D = $procmux$17469_Y, Q = \shared_line_engine.memory_adapter_error).
+Adding SRST signal on $driver$shared_line_engine.mem_expected_beat_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17740_Y, Q = \shared_line_engine.mem_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$43664 ($sdff) from module CoherentCacheSubsystem (D = $procmux$17091_Y, Q = \shared_line_engine.mem_expected_beat_q).
+Adding SRST signal on $driver$shared_line_engine.engine_txn_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17761_Y, Q = \shared_line_engine.engine_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$43688 ($sdff) from module CoherentCacheSubsystem (D = \shared_line_engine.dir_xfer_txn_id, Q = \shared_line_engine.engine_txn_q).
+Adding SRST signal on $driver$shared_line_engine.engine_state_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17656_Y [3:0], Q = \shared_line_engine.engine_state_q [3:0], rval = 4'0000).
+Adding SRST signal on $driver$shared_line_engine.engine_state_q ($dff) from module CoherentCacheSubsystem (D = $procmux$13767_Y [4], Q = \shared_line_engine.engine_state_q [4], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43699 ($sdff) from module CoherentCacheSubsystem (D = $procmux$13767_Y [4], Q = \shared_line_engine.engine_state_q [4]).
+Adding EN signal on $auto$ff.cc:337:slice$43698 ($sdff) from module CoherentCacheSubsystem (D = $procmux$17656_Y [3:0], Q = \shared_line_engine.engine_state_q [3:0]).
+Adding SRST signal on $driver$shared_line_engine.engine_src_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17747_Y, Q = \shared_line_engine.engine_src_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43780 ($sdff) from module CoherentCacheSubsystem (D = \dir_xfer_src, Q = \shared_line_engine.engine_src_q).
+Adding SRST signal on $driver$shared_line_engine.engine_context_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17754_Y, Q = \shared_line_engine.engine_context_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43792 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.xfer_sel, Q = \shared_line_engine.engine_context_q).
+Adding SRST signal on $driver$shared_line_engine.engine_addr_q ($dff) from module CoherentCacheSubsystem (D = $procmux$17768_Y, Q = \shared_line_engine.engine_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43802 ($sdff) from module CoherentCacheSubsystem (D = $6536y, Q = \shared_line_engine.engine_addr_q).
+Adding SRST signal on $driver$perf_l2_refill_miss_event ($dff) from module CoherentCacheSubsystem (D = $44y, Q = \perf_l2_refill_miss_event, rval = 1'0).
+Adding SRST signal on $driver$perf_l2_refill_hit_event ($dff) from module CoherentCacheSubsystem (D = $39y, Q = \perf_l2_refill_hit_event, rval = 1'0).
+Adding SRST signal on $driver$perf_inflight_q ($dff) from module CoherentCacheSubsystem (D = $perf_inflight_q[0]$6519, Q = \perf_inflight_q [0], rval = 1'0).
+Adding SRST signal on $driver$perf_inflight_q ($dff) from module CoherentCacheSubsystem (D = $perf_inflight_q[1]$6524, Q = \perf_inflight_q [1], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43817 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \perf_inflight_q [1]).
+Adding EN signal on $auto$ff.cc:337:slice$43814 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \perf_inflight_q [0]).
+Adding SRST signal on $driver$owner_stream_line_q ($dff) from module CoherentCacheSubsystem (D = $owner_stream_line_q$569, Q = \owner_stream_line_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43822 ($sdff) from module CoherentCacheSubsystem (D = $553y, Q = \owner_stream_line_q).
+Adding SRST signal on $driver$owner_stream_active_q ($dff) from module CoherentCacheSubsystem (D = $owner_stream_active_q$568, Q = \owner_stream_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43824 ($sdff) from module CoherentCacheSubsystem (D = $567y, Q = \owner_stream_active_q).
+Adding SRST signal on $driver$owner_beats_q ($dff) from module CoherentCacheSubsystem (D = $owner_beats_q$570, Q = \owner_beats_q, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$43826 ($sdff) from module CoherentCacheSubsystem (D = $561y, Q = \owner_beats_q).
+Adding SRST signal on $driver$mmio_router.protocol_error ($dff) from module CoherentCacheSubsystem (D = $mmio_router.protocol_error$830, Q = \mmio_router.protocol_error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43828 ($sdff) from module CoherentCacheSubsystem (D = $mmio_router.protocol_error$830, Q = \mmio_router.protocol_error).
+Adding SRST signal on $driver$mmio_router.mmio_write_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_write_q$835, Q = \mmio_router.mmio_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43832 ($sdff) from module CoherentCacheSubsystem (D = $805y, Q = \mmio_router.mmio_write_q).
+Adding SRST signal on $driver$mmio_router.mmio_wmask_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_wmask_q$836, Q = \mmio_router.mmio_wmask_q, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$43836 ($sdff) from module CoherentCacheSubsystem (D = $810y, Q = \mmio_router.mmio_wmask_q).
+Adding SRST signal on $driver$mmio_router.mmio_wdata_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_wdata_q$837, Q = \mmio_router.mmio_wdata_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$43840 ($sdff) from module CoherentCacheSubsystem (D = $815y, Q = \mmio_router.mmio_wdata_q).
+Adding SRST signal on $driver$mmio_router.mmio_txn_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_txn_q$833, Q = \mmio_router.mmio_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$43844 ($sdff) from module CoherentCacheSubsystem (D = \mmio_router.mmio_txn_counter_q, Q = \mmio_router.mmio_txn_q).
+Adding SRST signal on $driver$mmio_router.mmio_txn_counter_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_txn_counter_q$832, Q = \mmio_router.mmio_txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$43848 ($sdff) from module CoherentCacheSubsystem (D = $795y, Q = \mmio_router.mmio_txn_counter_q).
+Adding SRST signal on $driver$mmio_router.mmio_state_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_state_q$831, Q = \mmio_router.mmio_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43852 ($sdff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_state_q$831, Q = \mmio_router.mmio_state_q).
+Adding SRST signal on $driver$mmio_router.mmio_prefer_core1_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_prefer_core1_q$839, Q = \mmio_router.mmio_prefer_core1_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43862 ($sdff) from module CoherentCacheSubsystem (D = $662y, Q = \mmio_router.mmio_prefer_core1_q).
+Adding SRST signal on $driver$mmio_router.mmio_owner_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_owner_q$838, Q = \mmio_router.mmio_owner_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43866 ($sdff) from module CoherentCacheSubsystem (D = \mmio_router.mmio_select_core, Q = \mmio_router.mmio_owner_q).
+Adding SRST signal on $driver$mmio_router.mmio_addr_q ($dff) from module CoherentCacheSubsystem (D = $mmio_router.mmio_addr_q$834, Q = \mmio_router.mmio_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43870 ($sdff) from module CoherentCacheSubsystem (D = $800y, Q = \mmio_router.mmio_addr_q).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_written_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_written_q$6435, Q = \memory_refill_mshr_bank.mem_mshr_written_q, rval = 4'0000).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_valid_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_valid_q$6433, Q = \memory_refill_mshr_bank.mem_mshr_valid_q, rval = 4'0000).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_full_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_full_q$6434, Q = \memory_refill_mshr_bank.mem_mshr_full_q, rval = 4'0000).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_fill_rr_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_fill_rr_q$6419, Q = \memory_refill_mshr_bank.mem_mshr_fill_rr_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43877 ($sdff) from module CoherentCacheSubsystem (D = $6405y, Q = \memory_refill_mshr_bank.mem_mshr_fill_rr_q).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_expected_q[3] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_expected_q$6393 [2:0], Q = \memory_refill_mshr_bank.mem_mshr_expected_q [2:0], rval = 3'000).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_expected_q[2] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_expected_q$6393 [5:3], Q = \memory_refill_mshr_bank.mem_mshr_expected_q [5:3], rval = 3'000).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_expected_q[1] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_expected_q$6393 [8:6], Q = \memory_refill_mshr_bank.mem_mshr_expected_q [8:6], rval = 3'000).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_expected_q[0] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_expected_q$6393 [11:9], Q = \memory_refill_mshr_bank.mem_mshr_expected_q [11:9], rval = 3'000).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_done_rr_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_done_rr_q$6436, Q = \memory_refill_mshr_bank.mem_mshr_done_rr_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43887 ($sdff) from module CoherentCacheSubsystem (D = $6432y, Q = \memory_refill_mshr_bank.mem_mshr_done_rr_q).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_context_q[3] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_context_q$6345 [1:0], Q = \memory_refill_mshr_bank.mem_mshr_context_q [1:0], rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43889 ($sdff) from module CoherentCacheSubsystem (D = $6333y [1:0], Q = \memory_refill_mshr_bank.mem_mshr_context_q [1:0]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_context_q[2] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_context_q$6345 [3:2], Q = \memory_refill_mshr_bank.mem_mshr_context_q [3:2], rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43891 ($sdff) from module CoherentCacheSubsystem (D = $6333y [3:2], Q = \memory_refill_mshr_bank.mem_mshr_context_q [3:2]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_context_q[1] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_context_q$6345 [5:4], Q = \memory_refill_mshr_bank.mem_mshr_context_q [5:4], rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43893 ($sdff) from module CoherentCacheSubsystem (D = $6333y [5:4], Q = \memory_refill_mshr_bank.mem_mshr_context_q [5:4]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_context_q[0] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_context_q$6345 [7:6], Q = \memory_refill_mshr_bank.mem_mshr_context_q [7:6], rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43895 ($sdff) from module CoherentCacheSubsystem (D = $6333y [7:6], Q = \memory_refill_mshr_bank.mem_mshr_context_q [7:6]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_addr_q[3] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_addr_q$6344 [31:0], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [31:0], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43897 ($sdff) from module CoherentCacheSubsystem (D = $6326y [31:0], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [31:0]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_addr_q[2] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_addr_q$6344 [63:32], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [63:32], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43899 ($sdff) from module CoherentCacheSubsystem (D = $6326y [63:32], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [63:32]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_addr_q[1] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_addr_q$6344 [95:64], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [95:64], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43901 ($sdff) from module CoherentCacheSubsystem (D = $6326y [95:64], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [95:64]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_mshr_addr_q[0] ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_mshr_addr_q$6344 [127:96], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [127:96], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43903 ($sdff) from module CoherentCacheSubsystem (D = $6326y [127:96], Q = \memory_refill_mshr_bank.mem_mshr_addr_q [127:96]).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_fill_writer_sel_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_fill_writer_sel_q$6417, Q = \memory_refill_mshr_bank.mem_fill_writer_sel_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$43905 ($sdff) from module CoherentCacheSubsystem (D = \memory_refill_mshr_bank.mem_mshr_fill_sel, Q = \memory_refill_mshr_bank.mem_fill_writer_sel_q).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_fill_writer_beat_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_fill_writer_beat_q$6413, Q = \memory_refill_mshr_bank.mem_fill_writer_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$43907 ($sdff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_fill_writer_beat_q$6409, Q = \memory_refill_mshr_bank.mem_fill_writer_beat_q).
+Adding SRST signal on $driver$memory_refill_mshr_bank.mem_fill_writer_active_q ($dff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_fill_writer_active_q$6416, Q = \memory_refill_mshr_bank.mem_fill_writer_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43911 ($sdff) from module CoherentCacheSubsystem (D = $memory_refill_mshr_bank.mem_fill_writer_active_q$6416, Q = \memory_refill_mshr_bank.mem_fill_writer_active_q).
+Adding SRST signal on $driver$l1_cluster.request_arbiter.core.prefer_core1_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.request_arbiter.core.prefer_core1_q$2969, Q = \l1_cluster.request_arbiter.core.prefer_core1_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43919 ($sdff) from module CoherentCacheSubsystem (D = $2964y, Q = \l1_cluster.request_arbiter.core.prefer_core1_q).
+Adding SRST signal on $driver$l1_cluster.request_arbiter.core.locked_src_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.request_arbiter.core.locked_src_q$2971, Q = \l1_cluster.request_arbiter.core.locked_src_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43921 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_src_id, Q = \l1_cluster.request_arbiter.core.locked_src_q).
+Adding SRST signal on $driver$l1_cluster.request_arbiter.core.locked_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.request_arbiter.core.locked_q$2967, Q = \l1_cluster.request_arbiter.core.locked_q, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[1].snoop_active_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].snoop_active_q$2404, Q = \l1_cluster.cores[1].snoop_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43930 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].snoop_active_q$2318, Q = \l1_cluster.cores[1].snoop_active_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_txn_toggle_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_txn_toggle_q$2485, Q = \l1_cluster.cores[1].sec_txn_toggle_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43940 ($sdff) from module CoherentCacheSubsystem (D = $2450y, Q = \l1_cluster.cores[1].sec_txn_toggle_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_txn_q$2484, Q = \l1_cluster.cores[1].sec_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$43944 ($sdff) from module CoherentCacheSubsystem (D = { 3'010 \l1_cluster.cores[1].sec_txn_toggle_q }, Q = \l1_cluster.cores[1].sec_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_state_q$2481, Q = \l1_cluster.cores[1].sec_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$43948 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_state_q$2481, Q = \l1_cluster.cores[1].sec_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_resp_valid_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_resp_valid_q$2487, Q = \l1_cluster.cores[1].sec_resp_valid_q, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_resp_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_resp_data_q$2488, Q = \l1_cluster.cores[1].sec_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$43969 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.grant_data [63:0], Q = \l1_cluster.cores[1].sec_resp_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_protocol_error_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_protocol_error_q$2489, Q = \l1_cluster.cores[1].sec_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$43973 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \l1_cluster.cores[1].sec_protocol_error_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_grant_opcode_q$2486, Q = \l1_cluster.cores[1].sec_grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$43979 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.grant_opcode, Q = \l1_cluster.cores[1].sec_grant_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].sec_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].sec_addr_q$2482, Q = \l1_cluster.cores[1].sec_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$43983 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_addr [31:0], Q = \l1_cluster.cores[1].sec_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].replay_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replay_pending_q$2393, Q = \l1_cluster.cores[1].replay_pending_q, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[1].replace_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_txn_q$2401, Q = \l1_cluster.cores[1].replace_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$43988 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_txn_q$2401, Q = \l1_cluster.cores[1].replace_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].replace_txn_counter_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_txn_counter_q$2402, Q = \l1_cluster.cores[1].replace_txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$43996 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_txn_counter_q$2402, Q = \l1_cluster.cores[1].replace_txn_counter_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].replace_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_state_q$2396, Q = \l1_cluster.cores[1].replace_state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44004 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_state_q$2396, Q = \l1_cluster.cores[1].replace_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].replace_protocol_error_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_protocol_error_q$2403, Q = \l1_cluster.cores[1].replace_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44028 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_protocol_error_q$2403, Q = \l1_cluster.cores[1].replace_protocol_error_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].replace_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_opcode_q$2397, Q = \l1_cluster.cores[1].replace_opcode_q, rval = 3'011).
+Adding EN signal on $auto$ff.cc:337:slice$44036 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_opcode_q$2397, Q = \l1_cluster.cores[1].replace_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].replace_line_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_line_addr_q$2398, Q = \l1_cluster.cores[1].replace_line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44052 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].replace_line_addr_q$2398, Q = \l1_cluster.cores[1].replace_line_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].pending_cpu_write_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].pending_cpu_write_q$2400, Q = \l1_cluster.cores[1].pending_cpu_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44060 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_write [0], Q = \l1_cluster.cores[1].pending_cpu_write_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].pending_cpu_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].pending_cpu_addr_q$2399, Q = \l1_cluster.cores[1].pending_cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44062 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_addr [31:0], Q = \l1_cluster.cores[1].pending_cpu_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.txn_counter_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.txn_counter_q$2697, Q = \l1_cluster.cores[1].l1_controller.txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44064 ($sdff) from module CoherentCacheSubsystem (D = { 2'00 $2571y }, Q = \l1_cluster.cores[1].l1_controller.txn_counter_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_txn_q$2812, Q = \l1_cluster.cores[1].l1_controller.snoop_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44068 ($sdff) from module CoherentCacheSubsystem (D = \monitor_snoop_accept_txn_id [3:0], Q = \l1_cluster.cores[1].l1_controller.snoop_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_state_q$2811, Q = \l1_cluster.cores[1].l1_controller.snoop_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44072 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_state_q$2811, Q = \l1_cluster.cores[1].l1_controller.snoop_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_state_change_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_state_change_q$2820, Q = \l1_cluster.cores[1].l1_controller.snoop_state_change_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44090 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_state_change_q$2820, Q = \l1_cluster.cores[1].l1_controller.snoop_state_change_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_rsp_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_rsp_opcode_q$2815, Q = \l1_cluster.cores[1].l1_controller.snoop_rsp_opcode_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44100 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_rsp_opcode_q$2815, Q = \l1_cluster.cores[1].l1_controller.snoop_rsp_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_rsp_has_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_rsp_has_data_q$2816, Q = \l1_cluster.cores[1].l1_controller.snoop_rsp_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44114 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_rsp_has_data_q$2816, Q = \l1_cluster.cores[1].l1_controller.snoop_rsp_has_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_meta_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_meta_state_q$2814, Q = \l1_cluster.cores[1].l1_controller.snoop_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44126 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_meta_state_q$2751, Q = \l1_cluster.cores[1].l1_controller.snoop_meta_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_meta_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_meta_pending_q$2819, Q = \l1_cluster.cores[1].l1_controller.snoop_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44130 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_meta_pending_q$2819, Q = \l1_cluster.cores[1].l1_controller.snoop_meta_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_expected_beat_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_expected_beat_q$2818, Q = \l1_cluster.cores[1].l1_controller.snoop_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44150 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_expected_beat_q$2818, Q = \l1_cluster.cores[1].l1_controller.snoop_expected_beat_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_count_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_count_q$2817, Q = \l1_cluster.cores[1].l1_controller.snoop_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44164 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_count_q$2817, Q = \l1_cluster.cores[1].l1_controller.snoop_count_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.snoop_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.snoop_addr_q$2813, Q = \l1_cluster.cores[1].l1_controller.snoop_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44178 ($sdff) from module CoherentCacheSubsystem (D = $2182y, Q = \l1_cluster.cores[1].l1_controller.snoop_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.resp_write_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.resp_write_q$2702, Q = \l1_cluster.cores[1].l1_controller.resp_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44182 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].l1_controller.cpu_req_write, Q = \l1_cluster.cores[1].l1_controller.resp_write_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.resp_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.resp_addr_q$2701, Q = \l1_cluster.cores[1].l1_controller.resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44186 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].l1_controller.cpu_req_addr, Q = \l1_cluster.cores[1].l1_controller.resp_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.req_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.req_opcode_q$2703, Q = \l1_cluster.cores[1].l1_controller.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44190 ($sdff) from module CoherentCacheSubsystem (D = { 1'0 $auto$wreduce.cc:514:run$42702 [1:0] }, Q = \l1_cluster.cores[1].l1_controller.req_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.refill_expected_beat_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.refill_expected_beat_q$2705, Q = \l1_cluster.cores[1].l1_controller.refill_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44202 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.refill_expected_beat_q$2705, Q = \l1_cluster.cores[1].l1_controller.refill_expected_beat_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.refill_count_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.refill_count_q$2706, Q = \l1_cluster.cores[1].l1_controller.refill_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44220 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.refill_count_q$2706, Q = \l1_cluster.cores[1].l1_controller.refill_count_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.protocol_error ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.protocol_error$2810, Q = \l1_cluster.cores[1].l1_controller.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.grant_opcode_q$2699, Q = \l1_cluster.cores[1].l1_controller.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44239 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.grant_opcode, Q = \l1_cluster.cores[1].l1_controller.grant_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.grant_commit_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.grant_commit_pending_q$2708, Q = \l1_cluster.cores[1].l1_controller.grant_commit_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44245 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.grant_commit_pending_q$2708, Q = \l1_cluster.cores[1].l1_controller.grant_commit_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.cpu_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_txn_q$2698, Q = \l1_cluster.cores[1].l1_controller.cpu_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44257 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].l1_controller.txn_counter_q, Q = \l1_cluster.cores[1].l1_controller.cpu_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.cpu_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_state_q$2696, Q = \l1_cluster.cores[1].l1_controller.cpu_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44261 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_state_q$2696, Q = \l1_cluster.cores[1].l1_controller.cpu_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.cpu_resp_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_resp_pending_q$2707, Q = \l1_cluster.cores[1].l1_controller.cpu_resp_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44279 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_resp_pending_q$2707, Q = \l1_cluster.cores[1].l1_controller.cpu_resp_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.cpu_meta_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_meta_state_q$2704, Q = \l1_cluster.cores[1].l1_controller.cpu_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44289 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_meta_state_q$2704, Q = \l1_cluster.cores[1].l1_controller.cpu_meta_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.cpu_meta_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_meta_pending_q$2709, Q = \l1_cluster.cores[1].l1_controller.cpu_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44317 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_meta_pending_q$2709, Q = \l1_cluster.cores[1].l1_controller.cpu_meta_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].l1_controller.cpu_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].l1_controller.cpu_addr_q$2700, Q = \l1_cluster.cores[1].l1_controller.cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44337 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].l1_controller.cpu_req_addr, Q = \l1_cluster.cores[1].l1_controller.cpu_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].inv_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].inv_pending_q$2392, Q = \l1_cluster.cores[1].inv_pending_q, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[1].hit_resp_valid_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].hit_resp_valid_q$2285, Q = \l1_cluster.cores[1].hit_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44342 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].hit_resp_valid_q$2285, Q = \l1_cluster.cores[1].hit_resp_valid_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].hit_resp_txn_id_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].hit_resp_txn_id_q$2288, Q = \l1_cluster.cores[1].hit_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44346 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].hit_alloc_txn_id_safe, Q = \l1_cluster.cores[1].hit_resp_txn_id_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].hit_resp_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].hit_resp_data_q$2287, Q = \l1_cluster.cores[1].hit_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$44348 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].lookup_word, Q = \l1_cluster.cores[1].hit_resp_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].hit_resp_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].hit_resp_addr_q$2286, Q = \l1_cluster.cores[1].hit_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44350 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_addr [31:0], Q = \l1_cluster.cores[1].hit_resp_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].hit_next_txn_id_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].hit_next_txn_id_q$2290, Q = \l1_cluster.cores[1].hit_next_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44352 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].hit_next_txn_id_safe, Q = \l1_cluster.cores[1].hit_next_txn_id_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].hit_bypass_started_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].hit_bypass_started_q$2289, Q = \l1_cluster.cores[1].hit_bypass_started_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44354 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \l1_cluster.cores[1].hit_bypass_started_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].early_resp_valid_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_resp_valid_q$2275, Q = \l1_cluster.cores[1].early_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44358 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_resp_valid_q$2275, Q = \l1_cluster.cores[1].early_resp_valid_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].early_resp_txn_id_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_resp_txn_id_q$2279, Q = \l1_cluster.cores[1].early_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44362 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].l1_controller.cpu_txn_q, Q = \l1_cluster.cores[1].early_resp_txn_id_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].early_resp_done_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_resp_done_q$2276, Q = \l1_cluster.cores[1].early_resp_done_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44364 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \l1_cluster.cores[1].early_resp_done_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].early_resp_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_resp_data_q$2278, Q = \l1_cluster.cores[1].early_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$44368 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.grant_data [63:0], Q = \l1_cluster.cores[1].early_resp_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].early_resp_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_resp_addr_q$2277, Q = \l1_cluster.cores[1].early_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44370 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].l1_controller.resp_addr_q, Q = \l1_cluster.cores[1].early_resp_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].early_inv_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_inv_q$2391, Q = \l1_cluster.cores[1].early_inv_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44372 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].early_inv_q$2391, Q = \l1_cluster.cores[1].early_inv_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].array_rd_owner_evict_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].array_rd_owner_evict_q$2395, Q = \l1_cluster.cores[1].array_rd_owner_evict_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44386 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[1].array_rd_select_evict, Q = \l1_cluster.cores[1].array_rd_owner_evict_q).
+Adding SRST signal on $driver$l1_cluster.cores[1].array_rd_active_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].array_rd_active_q$2394, Q = \l1_cluster.cores[1].array_rd_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44394 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[1].array_rd_active_q$2326, Q = \l1_cluster.cores[1].array_rd_active_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].snoop_active_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].snoop_active_q$1375, Q = \l1_cluster.cores[0].snoop_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44404 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].snoop_active_q$1289, Q = \l1_cluster.cores[0].snoop_active_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_txn_toggle_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_txn_toggle_q$1456, Q = \l1_cluster.cores[0].sec_txn_toggle_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44414 ($sdff) from module CoherentCacheSubsystem (D = $1421y, Q = \l1_cluster.cores[0].sec_txn_toggle_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_txn_q$1455, Q = \l1_cluster.cores[0].sec_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44418 ($sdff) from module CoherentCacheSubsystem (D = { 3'010 \l1_cluster.cores[0].sec_txn_toggle_q }, Q = \l1_cluster.cores[0].sec_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_state_q$1452, Q = \l1_cluster.cores[0].sec_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44422 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_state_q$1452, Q = \l1_cluster.cores[0].sec_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_resp_valid_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_resp_valid_q$1458, Q = \l1_cluster.cores[0].sec_resp_valid_q, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_resp_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_resp_data_q$1459, Q = \l1_cluster.cores[0].sec_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$44443 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.grant_data [127:64], Q = \l1_cluster.cores[0].sec_resp_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_protocol_error_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_protocol_error_q$1460, Q = \l1_cluster.cores[0].sec_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44447 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \l1_cluster.cores[0].sec_protocol_error_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_grant_opcode_q$1457, Q = \l1_cluster.cores[0].sec_grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44453 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.grant_opcode, Q = \l1_cluster.cores[0].sec_grant_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].sec_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].sec_addr_q$1453, Q = \l1_cluster.cores[0].sec_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44457 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_addr [63:32], Q = \l1_cluster.cores[0].sec_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].replay_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replay_pending_q$1364, Q = \l1_cluster.cores[0].replay_pending_q, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[0].replace_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_txn_q$1372, Q = \l1_cluster.cores[0].replace_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44462 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_txn_q$1372, Q = \l1_cluster.cores[0].replace_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].replace_txn_counter_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_txn_counter_q$1373, Q = \l1_cluster.cores[0].replace_txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44470 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_txn_counter_q$1373, Q = \l1_cluster.cores[0].replace_txn_counter_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].replace_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_state_q$1367, Q = \l1_cluster.cores[0].replace_state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44478 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_state_q$1367, Q = \l1_cluster.cores[0].replace_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].replace_protocol_error_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_protocol_error_q$1374, Q = \l1_cluster.cores[0].replace_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44502 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_protocol_error_q$1374, Q = \l1_cluster.cores[0].replace_protocol_error_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].replace_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_opcode_q$1368, Q = \l1_cluster.cores[0].replace_opcode_q, rval = 3'011).
+Adding EN signal on $auto$ff.cc:337:slice$44510 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_opcode_q$1368, Q = \l1_cluster.cores[0].replace_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].replace_line_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_line_addr_q$1369, Q = \l1_cluster.cores[0].replace_line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44526 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].replace_line_addr_q$1369, Q = \l1_cluster.cores[0].replace_line_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].pending_cpu_write_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].pending_cpu_write_q$1371, Q = \l1_cluster.cores[0].pending_cpu_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44534 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_write [1], Q = \l1_cluster.cores[0].pending_cpu_write_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].pending_cpu_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].pending_cpu_addr_q$1370, Q = \l1_cluster.cores[0].pending_cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44536 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_addr [63:32], Q = \l1_cluster.cores[0].pending_cpu_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.txn_counter_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.txn_counter_q$1668, Q = \l1_cluster.cores[0].l1_controller.txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44538 ($sdff) from module CoherentCacheSubsystem (D = { 2'00 $1542y }, Q = \l1_cluster.cores[0].l1_controller.txn_counter_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_txn_q$1783, Q = \l1_cluster.cores[0].l1_controller.snoop_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44542 ($sdff) from module CoherentCacheSubsystem (D = \monitor_snoop_accept_txn_id [7:4], Q = \l1_cluster.cores[0].l1_controller.snoop_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_state_q$1782, Q = \l1_cluster.cores[0].l1_controller.snoop_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44546 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_state_q$1782, Q = \l1_cluster.cores[0].l1_controller.snoop_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_state_change_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_state_change_q$1791, Q = \l1_cluster.cores[0].l1_controller.snoop_state_change_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44564 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_state_change_q$1791, Q = \l1_cluster.cores[0].l1_controller.snoop_state_change_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_rsp_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_rsp_opcode_q$1786, Q = \l1_cluster.cores[0].l1_controller.snoop_rsp_opcode_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44574 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_rsp_opcode_q$1786, Q = \l1_cluster.cores[0].l1_controller.snoop_rsp_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_rsp_has_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_rsp_has_data_q$1787, Q = \l1_cluster.cores[0].l1_controller.snoop_rsp_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44588 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_rsp_has_data_q$1787, Q = \l1_cluster.cores[0].l1_controller.snoop_rsp_has_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_meta_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_meta_state_q$1785, Q = \l1_cluster.cores[0].l1_controller.snoop_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44600 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_meta_state_q$1722, Q = \l1_cluster.cores[0].l1_controller.snoop_meta_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_meta_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_meta_pending_q$1790, Q = \l1_cluster.cores[0].l1_controller.snoop_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44604 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_meta_pending_q$1790, Q = \l1_cluster.cores[0].l1_controller.snoop_meta_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_expected_beat_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_expected_beat_q$1789, Q = \l1_cluster.cores[0].l1_controller.snoop_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44624 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_expected_beat_q$1789, Q = \l1_cluster.cores[0].l1_controller.snoop_expected_beat_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_count_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_count_q$1788, Q = \l1_cluster.cores[0].l1_controller.snoop_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44638 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_count_q$1788, Q = \l1_cluster.cores[0].l1_controller.snoop_count_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.snoop_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.snoop_addr_q$1784, Q = \l1_cluster.cores[0].l1_controller.snoop_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44652 ($sdff) from module CoherentCacheSubsystem (D = $1153y, Q = \l1_cluster.cores[0].l1_controller.snoop_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.resp_write_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.resp_write_q$1673, Q = \l1_cluster.cores[0].l1_controller.resp_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44656 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.cpu_req_write, Q = \l1_cluster.cores[0].l1_controller.resp_write_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.resp_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.resp_addr_q$1672, Q = \l1_cluster.cores[0].l1_controller.resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44660 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.cpu_req_addr, Q = \l1_cluster.cores[0].l1_controller.resp_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.req_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.req_opcode_q$1674, Q = \l1_cluster.cores[0].l1_controller.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44664 ($sdff) from module CoherentCacheSubsystem (D = { 1'0 $auto$wreduce.cc:514:run$42710 [1:0] }, Q = \l1_cluster.cores[0].l1_controller.req_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.refill_expected_beat_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.refill_expected_beat_q$1676, Q = \l1_cluster.cores[0].l1_controller.refill_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44676 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.refill_expected_beat_q$1676, Q = \l1_cluster.cores[0].l1_controller.refill_expected_beat_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.refill_count_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.refill_count_q$1677, Q = \l1_cluster.cores[0].l1_controller.refill_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44694 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.refill_count_q$1677, Q = \l1_cluster.cores[0].l1_controller.refill_count_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.protocol_error ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.protocol_error$1781, Q = \l1_cluster.cores[0].l1_controller.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.grant_opcode_q$1670, Q = \l1_cluster.cores[0].l1_controller.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44713 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.grant_opcode, Q = \l1_cluster.cores[0].l1_controller.grant_opcode_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.grant_commit_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.grant_commit_pending_q$1679, Q = \l1_cluster.cores[0].l1_controller.grant_commit_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44719 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.grant_commit_pending_q$1679, Q = \l1_cluster.cores[0].l1_controller.grant_commit_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.cpu_txn_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_txn_q$1669, Q = \l1_cluster.cores[0].l1_controller.cpu_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44731 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.txn_counter_q, Q = \l1_cluster.cores[0].l1_controller.cpu_txn_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.cpu_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_state_q$1667, Q = \l1_cluster.cores[0].l1_controller.cpu_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$44735 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_state_q$1667, Q = \l1_cluster.cores[0].l1_controller.cpu_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.cpu_resp_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_resp_pending_q$1678, Q = \l1_cluster.cores[0].l1_controller.cpu_resp_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44753 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_resp_pending_q$1678, Q = \l1_cluster.cores[0].l1_controller.cpu_resp_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.cpu_meta_state_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_meta_state_q$1675, Q = \l1_cluster.cores[0].l1_controller.cpu_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44763 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_meta_state_q$1675, Q = \l1_cluster.cores[0].l1_controller.cpu_meta_state_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.cpu_meta_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_meta_pending_q$1680, Q = \l1_cluster.cores[0].l1_controller.cpu_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44791 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_meta_pending_q$1680, Q = \l1_cluster.cores[0].l1_controller.cpu_meta_pending_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].l1_controller.cpu_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].l1_controller.cpu_addr_q$1671, Q = \l1_cluster.cores[0].l1_controller.cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44811 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.cpu_req_addr, Q = \l1_cluster.cores[0].l1_controller.cpu_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].inv_pending_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].inv_pending_q$1363, Q = \l1_cluster.cores[0].inv_pending_q, rval = 1'0).
+Adding SRST signal on $driver$l1_cluster.cores[0].hit_resp_valid_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].hit_resp_valid_q$1256, Q = \l1_cluster.cores[0].hit_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44816 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].hit_resp_valid_q$1256, Q = \l1_cluster.cores[0].hit_resp_valid_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].hit_resp_txn_id_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].hit_resp_txn_id_q$1259, Q = \l1_cluster.cores[0].hit_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44820 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].hit_alloc_txn_id_safe, Q = \l1_cluster.cores[0].hit_resp_txn_id_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].hit_resp_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].hit_resp_data_q$1258, Q = \l1_cluster.cores[0].hit_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$44822 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].lookup_word, Q = \l1_cluster.cores[0].hit_resp_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].hit_resp_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].hit_resp_addr_q$1257, Q = \l1_cluster.cores[0].hit_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44824 ($sdff) from module CoherentCacheSubsystem (D = \cpu_req_addr [63:32], Q = \l1_cluster.cores[0].hit_resp_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].hit_next_txn_id_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].hit_next_txn_id_q$1261, Q = \l1_cluster.cores[0].hit_next_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44826 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].hit_next_txn_id_safe, Q = \l1_cluster.cores[0].hit_next_txn_id_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].hit_bypass_started_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].hit_bypass_started_q$1260, Q = \l1_cluster.cores[0].hit_bypass_started_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44828 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \l1_cluster.cores[0].hit_bypass_started_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].early_resp_valid_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_resp_valid_q$1246, Q = \l1_cluster.cores[0].early_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44832 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_resp_valid_q$1246, Q = \l1_cluster.cores[0].early_resp_valid_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].early_resp_txn_id_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_resp_txn_id_q$1250, Q = \l1_cluster.cores[0].early_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44836 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.cpu_txn_q, Q = \l1_cluster.cores[0].early_resp_txn_id_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].early_resp_done_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_resp_done_q$1247, Q = \l1_cluster.cores[0].early_resp_done_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44838 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \l1_cluster.cores[0].early_resp_done_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].early_resp_data_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_resp_data_q$1249, Q = \l1_cluster.cores[0].early_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$44842 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.grant_data [127:64], Q = \l1_cluster.cores[0].early_resp_data_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].early_resp_addr_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_resp_addr_q$1248, Q = \l1_cluster.cores[0].early_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$44844 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].l1_controller.resp_addr_q, Q = \l1_cluster.cores[0].early_resp_addr_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].early_inv_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_inv_q$1362, Q = \l1_cluster.cores[0].early_inv_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44846 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].early_inv_q$1362, Q = \l1_cluster.cores[0].early_inv_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].array_rd_owner_evict_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].array_rd_owner_evict_q$1366, Q = \l1_cluster.cores[0].array_rd_owner_evict_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44860 ($sdff) from module CoherentCacheSubsystem (D = \l1_cluster.cores[0].array_rd_select_evict, Q = \l1_cluster.cores[0].array_rd_owner_evict_q).
+Adding SRST signal on $driver$l1_cluster.cores[0].array_rd_active_q ($dff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].array_rd_active_q$1365, Q = \l1_cluster.cores[0].array_rd_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44868 ($sdff) from module CoherentCacheSubsystem (D = $l1_cluster.cores[0].array_rd_active_q$1297, Q = \l1_cluster.cores[0].array_rd_active_q).
+Adding EN signal on $driver$l1_cluster.check_secondary_cluster_grant.reset_seen ($dff) from module CoherentCacheSubsystem (D = 1'1, Q = \l1_cluster.check_secondary_cluster_grant.reset_seen).
+Adding SRST signal on $driver$directory_controller.xfer_rr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.xfer_rr_q$3788, Q = \directory_controller.xfer_rr_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44879 ($sdff) from module CoherentCacheSubsystem (D = $3785y, Q = \directory_controller.xfer_rr_q).
+Adding SRST signal on $driver$directory_controller.xfer_offer_lock_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.xfer_offer_lock_q$3789, Q = \directory_controller.xfer_offer_lock_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44885 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.xfer_offer_lock_q$3789, Q = \directory_controller.xfer_offer_lock_q).
+Adding SRST signal on $driver$directory_controller.xfer_offer_idx_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.xfer_offer_idx_q$3790, Q = \directory_controller.xfer_offer_idx_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44889 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.xfer_sel, Q = \directory_controller.xfer_offer_idx_q).
+Adding SRST signal on $driver$directory_controller.write_rr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.write_rr_q$3756, Q = \directory_controller.write_rr_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44891 ($sdff) from module CoherentCacheSubsystem (D = $3753y, Q = \directory_controller.write_rr_q).
+Adding SRST signal on $driver$directory_controller.write_offer_lock_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.write_offer_lock_q$3757, Q = \directory_controller.write_offer_lock_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44897 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.write_offer_lock_q$3757, Q = \directory_controller.write_offer_lock_q).
+Adding SRST signal on $driver$directory_controller.write_offer_idx_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.write_offer_idx_q$3758, Q = \directory_controller.write_offer_idx_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44901 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.write_sel, Q = \directory_controller.write_offer_idx_q).
+Adding SRST signal on $driver$directory_controller.snoop_rr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.snoop_rr_q$3776, Q = \directory_controller.snoop_rr_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44903 ($sdff) from module CoherentCacheSubsystem (D = $3775y, Q = \directory_controller.snoop_rr_q).
+Adding SRST signal on $driver$directory_controller.snoop_offer_lock_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.snoop_offer_lock_q$3767, Q = \directory_controller.snoop_offer_lock_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44905 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.snoop_offer_lock_q$3767, Q = \directory_controller.snoop_offer_lock_q).
+Adding SRST signal on $driver$directory_controller.snoop_offer_idx_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.snoop_offer_idx_q$3768, Q = \directory_controller.snoop_offer_idx_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44909 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.snoop_sel, Q = \directory_controller.snoop_offer_idx_q).
+Adding SRST signal on $driver$directory_controller.snoop_active_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.snoop_active_q$3769, Q = \directory_controller.snoop_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44911 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \directory_controller.snoop_active_q).
+Adding SRST signal on $driver$directory_controller.snoop_active_idx_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.snoop_active_idx_q$3770, Q = \directory_controller.snoop_active_idx_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44919 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.snoop_sel, Q = \directory_controller.snoop_active_idx_q).
+Adding SRST signal on $driver$directory_controller.grant_rr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.grant_rr_q$3801, Q = \directory_controller.grant_rr_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44925 ($sdff) from module CoherentCacheSubsystem (D = $3798y, Q = \directory_controller.grant_rr_q).
+Adding SRST signal on $driver$directory_controller.grant_offer_lock_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.grant_offer_lock_q$3802, Q = \directory_controller.grant_offer_lock_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44931 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.grant_offer_lock_q$3802, Q = \directory_controller.grant_offer_lock_q).
+Adding SRST signal on $driver$directory_controller.grant_offer_idx_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.grant_offer_idx_q$3803, Q = \directory_controller.grant_offer_idx_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$44935 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.grant_sel, Q = \directory_controller.grant_offer_idx_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.txn_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.txn_id_q$5643, Q = \directory_controller.contexts[3].context_i.txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44937 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_txn_id, Q = \directory_controller.contexts[3].context_i.txn_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.state_q$5629, Q = \directory_controller.contexts[3].context_i.state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$44941 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.state_q$5629, Q = \directory_controller.contexts[3].context_i.state_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.src_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.src_id_q$5640, Q = \directory_controller.contexts[3].context_i.src_id_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44961 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_src_id, Q = \directory_controller.contexts[3].context_i.src_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.snoop_resume_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.snoop_resume_q$5630, Q = \directory_controller.contexts[3].context_i.snoop_resume_q, rval = 4'0101).
+Adding EN signal on $auto$ff.cc:337:slice$44965 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.snoop_resume_q$5630, Q = \directory_controller.contexts[3].context_i.snoop_resume_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.snoop_response_must_be_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.snoop_response_must_be_data_q$5645, Q = \directory_controller.contexts[3].context_i.snoop_response_must_be_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44979 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.snoop_response_must_be_data_q$5645, Q = \directory_controller.contexts[3].context_i.snoop_response_must_be_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.snoop_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.snoop_opcode_q$5631, Q = \directory_controller.contexts[3].context_i.snoop_opcode_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$44993 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.snoop_opcode_q$5487, Q = \directory_controller.contexts[3].context_i.snoop_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.req_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.req_opcode_q$5641, Q = \directory_controller.contexts[3].context_i.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45011 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_opcode, Q = \directory_controller.contexts[3].context_i.req_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.protocol_error_code ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.protocol_error_code$5628, Q = \directory_controller.contexts[3].context_i.protocol_error_code, rval = 4'0000).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.protocol_error ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.protocol_error$5627, Q = \directory_controller.contexts[3].context_i.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.pending_targets_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.pending_targets_q$5637, Q = \directory_controller.contexts[3].context_i.pending_targets_q, rval = 2'00).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.next_sharers_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.next_sharers_q$5635, Q = \directory_controller.contexts[3].context_i.next_sharers_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45018 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.next_sharers_q$5635, Q = \directory_controller.contexts[3].context_i.next_sharers_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.next_owner_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.next_owner_q$5636, Q = \directory_controller.contexts[3].context_i.next_owner_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45032 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.next_owner_q$5636, Q = \directory_controller.contexts[3].context_i.next_owner_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.next_dir_state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.next_dir_state_q$5634, Q = \directory_controller.contexts[3].context_i.next_dir_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45046 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.next_dir_state_q$5634, Q = \directory_controller.contexts[3].context_i.next_dir_state_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.line_xfer_kind_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.line_xfer_kind_q$5632, Q = \directory_controller.contexts[3].context_i.line_xfer_kind_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45060 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.line_xfer_kind_q$5632, Q = \directory_controller.contexts[3].context_i.line_xfer_kind_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.line_addr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.line_addr_q$5642, Q = \directory_controller.contexts[3].context_i.line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$45086 ($sdff) from module CoherentCacheSubsystem (D = $3127y, Q = \directory_controller.contexts[3].context_i.line_addr_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.late_rsp_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.late_rsp_q$5639, Q = \directory_controller.contexts[3].context_i.late_rsp_q, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.grant_opcode_q$5633, Q = \directory_controller.contexts[3].context_i.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45091 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.grant_opcode_q$5633, Q = \directory_controller.contexts[3].context_i.grant_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.grant_has_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.grant_has_data_q$5644, Q = \directory_controller.contexts[3].context_i.grant_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45111 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.grant_has_data_q$5644, Q = \directory_controller.contexts[3].context_i.grant_has_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[3].context_i.current_target_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[3].context_i.current_target_q$5638, Q = \directory_controller.contexts[3].context_i.current_target_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45125 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[3].context_i.snoop_target_id, Q = \directory_controller.contexts[3].context_i.current_target_q).
+Adding EN signal on $driver$directory_controller.contexts[3].context_i.check_secondary_directory_grant.reset_seen ($dff) from module CoherentCacheSubsystem (D = 1'1, Q = \directory_controller.contexts[3].context_i.check_secondary_directory_grant.reset_seen).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.txn_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.txn_id_q$5157, Q = \directory_controller.contexts[2].context_i.txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$45130 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_txn_id, Q = \directory_controller.contexts[2].context_i.txn_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.state_q$5143, Q = \directory_controller.contexts[2].context_i.state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$45134 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.state_q$5143, Q = \directory_controller.contexts[2].context_i.state_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.src_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.src_id_q$5154, Q = \directory_controller.contexts[2].context_i.src_id_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45154 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_src_id, Q = \directory_controller.contexts[2].context_i.src_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.snoop_resume_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.snoop_resume_q$5144, Q = \directory_controller.contexts[2].context_i.snoop_resume_q, rval = 4'0101).
+Adding EN signal on $auto$ff.cc:337:slice$45158 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.snoop_resume_q$5144, Q = \directory_controller.contexts[2].context_i.snoop_resume_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.snoop_response_must_be_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.snoop_response_must_be_data_q$5159, Q = \directory_controller.contexts[2].context_i.snoop_response_must_be_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45172 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.snoop_response_must_be_data_q$5159, Q = \directory_controller.contexts[2].context_i.snoop_response_must_be_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.snoop_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.snoop_opcode_q$5145, Q = \directory_controller.contexts[2].context_i.snoop_opcode_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45186 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.snoop_opcode_q$5001, Q = \directory_controller.contexts[2].context_i.snoop_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.req_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.req_opcode_q$5155, Q = \directory_controller.contexts[2].context_i.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45204 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_opcode, Q = \directory_controller.contexts[2].context_i.req_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.protocol_error_code ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.protocol_error_code$5142, Q = \directory_controller.contexts[2].context_i.protocol_error_code, rval = 4'0000).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.protocol_error ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.protocol_error$5141, Q = \directory_controller.contexts[2].context_i.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.pending_targets_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.pending_targets_q$5151, Q = \directory_controller.contexts[2].context_i.pending_targets_q, rval = 2'00).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.next_sharers_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.next_sharers_q$5149, Q = \directory_controller.contexts[2].context_i.next_sharers_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45211 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.next_sharers_q$5149, Q = \directory_controller.contexts[2].context_i.next_sharers_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.next_owner_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.next_owner_q$5150, Q = \directory_controller.contexts[2].context_i.next_owner_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45225 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.next_owner_q$5150, Q = \directory_controller.contexts[2].context_i.next_owner_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.next_dir_state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.next_dir_state_q$5148, Q = \directory_controller.contexts[2].context_i.next_dir_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45239 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.next_dir_state_q$5148, Q = \directory_controller.contexts[2].context_i.next_dir_state_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.line_xfer_kind_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.line_xfer_kind_q$5146, Q = \directory_controller.contexts[2].context_i.line_xfer_kind_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45253 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.line_xfer_kind_q$5146, Q = \directory_controller.contexts[2].context_i.line_xfer_kind_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.line_addr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.line_addr_q$5156, Q = \directory_controller.contexts[2].context_i.line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$45279 ($sdff) from module CoherentCacheSubsystem (D = $3127y, Q = \directory_controller.contexts[2].context_i.line_addr_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.late_rsp_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.late_rsp_q$5153, Q = \directory_controller.contexts[2].context_i.late_rsp_q, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.grant_opcode_q$5147, Q = \directory_controller.contexts[2].context_i.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45284 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.grant_opcode_q$5147, Q = \directory_controller.contexts[2].context_i.grant_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.grant_has_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.grant_has_data_q$5158, Q = \directory_controller.contexts[2].context_i.grant_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45304 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.grant_has_data_q$5158, Q = \directory_controller.contexts[2].context_i.grant_has_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[2].context_i.current_target_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[2].context_i.current_target_q$5152, Q = \directory_controller.contexts[2].context_i.current_target_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45318 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[2].context_i.snoop_target_id, Q = \directory_controller.contexts[2].context_i.current_target_q).
+Adding EN signal on $driver$directory_controller.contexts[2].context_i.check_secondary_directory_grant.reset_seen ($dff) from module CoherentCacheSubsystem (D = 1'1, Q = \directory_controller.contexts[2].context_i.check_secondary_directory_grant.reset_seen).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.txn_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.txn_id_q$4671, Q = \directory_controller.contexts[1].context_i.txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$45323 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_txn_id, Q = \directory_controller.contexts[1].context_i.txn_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.state_q$4657, Q = \directory_controller.contexts[1].context_i.state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$45327 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.state_q$4657, Q = \directory_controller.contexts[1].context_i.state_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.src_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.src_id_q$4668, Q = \directory_controller.contexts[1].context_i.src_id_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45347 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_src_id, Q = \directory_controller.contexts[1].context_i.src_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.snoop_resume_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.snoop_resume_q$4658, Q = \directory_controller.contexts[1].context_i.snoop_resume_q, rval = 4'0101).
+Adding EN signal on $auto$ff.cc:337:slice$45351 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.snoop_resume_q$4658, Q = \directory_controller.contexts[1].context_i.snoop_resume_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.snoop_response_must_be_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.snoop_response_must_be_data_q$4673, Q = \directory_controller.contexts[1].context_i.snoop_response_must_be_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45365 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.snoop_response_must_be_data_q$4673, Q = \directory_controller.contexts[1].context_i.snoop_response_must_be_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.snoop_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.snoop_opcode_q$4659, Q = \directory_controller.contexts[1].context_i.snoop_opcode_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45379 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.snoop_opcode_q$4515, Q = \directory_controller.contexts[1].context_i.snoop_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.req_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.req_opcode_q$4669, Q = \directory_controller.contexts[1].context_i.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45397 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_opcode, Q = \directory_controller.contexts[1].context_i.req_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.protocol_error_code ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.protocol_error_code$4656, Q = \directory_controller.contexts[1].context_i.protocol_error_code, rval = 4'0000).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.protocol_error ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.protocol_error$4655, Q = \directory_controller.contexts[1].context_i.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.pending_targets_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.pending_targets_q$4665, Q = \directory_controller.contexts[1].context_i.pending_targets_q, rval = 2'00).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.next_sharers_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.next_sharers_q$4663, Q = \directory_controller.contexts[1].context_i.next_sharers_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45404 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.next_sharers_q$4663, Q = \directory_controller.contexts[1].context_i.next_sharers_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.next_owner_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.next_owner_q$4664, Q = \directory_controller.contexts[1].context_i.next_owner_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45418 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.next_owner_q$4664, Q = \directory_controller.contexts[1].context_i.next_owner_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.next_dir_state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.next_dir_state_q$4662, Q = \directory_controller.contexts[1].context_i.next_dir_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45432 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.next_dir_state_q$4662, Q = \directory_controller.contexts[1].context_i.next_dir_state_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.line_xfer_kind_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.line_xfer_kind_q$4660, Q = \directory_controller.contexts[1].context_i.line_xfer_kind_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45446 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.line_xfer_kind_q$4660, Q = \directory_controller.contexts[1].context_i.line_xfer_kind_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.line_addr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.line_addr_q$4670, Q = \directory_controller.contexts[1].context_i.line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$45472 ($sdff) from module CoherentCacheSubsystem (D = $3127y, Q = \directory_controller.contexts[1].context_i.line_addr_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.late_rsp_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.late_rsp_q$4667, Q = \directory_controller.contexts[1].context_i.late_rsp_q, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.grant_opcode_q$4661, Q = \directory_controller.contexts[1].context_i.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45477 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.grant_opcode_q$4661, Q = \directory_controller.contexts[1].context_i.grant_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.grant_has_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.grant_has_data_q$4672, Q = \directory_controller.contexts[1].context_i.grant_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45497 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.grant_has_data_q$4672, Q = \directory_controller.contexts[1].context_i.grant_has_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[1].context_i.current_target_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[1].context_i.current_target_q$4666, Q = \directory_controller.contexts[1].context_i.current_target_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45511 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[1].context_i.snoop_target_id, Q = \directory_controller.contexts[1].context_i.current_target_q).
+Adding EN signal on $driver$directory_controller.contexts[1].context_i.check_secondary_directory_grant.reset_seen ($dff) from module CoherentCacheSubsystem (D = 1'1, Q = \directory_controller.contexts[1].context_i.check_secondary_directory_grant.reset_seen).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.txn_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.txn_id_q$4185, Q = \directory_controller.contexts[0].context_i.txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$45516 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_txn_id, Q = \directory_controller.contexts[0].context_i.txn_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.state_q$4171, Q = \directory_controller.contexts[0].context_i.state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$45520 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.state_q$4171, Q = \directory_controller.contexts[0].context_i.state_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.src_id_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.src_id_q$4182, Q = \directory_controller.contexts[0].context_i.src_id_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45540 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_src_id, Q = \directory_controller.contexts[0].context_i.src_id_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.snoop_resume_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.snoop_resume_q$4172, Q = \directory_controller.contexts[0].context_i.snoop_resume_q, rval = 4'0101).
+Adding EN signal on $auto$ff.cc:337:slice$45544 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.snoop_resume_q$4172, Q = \directory_controller.contexts[0].context_i.snoop_resume_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.snoop_response_must_be_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.snoop_response_must_be_data_q$4187, Q = \directory_controller.contexts[0].context_i.snoop_response_must_be_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45558 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.snoop_response_must_be_data_q$4187, Q = \directory_controller.contexts[0].context_i.snoop_response_must_be_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.snoop_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.snoop_opcode_q$4173, Q = \directory_controller.contexts[0].context_i.snoop_opcode_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45572 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.snoop_opcode_q$4029, Q = \directory_controller.contexts[0].context_i.snoop_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.req_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.req_opcode_q$4183, Q = \directory_controller.contexts[0].context_i.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45590 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.req_opcode, Q = \directory_controller.contexts[0].context_i.req_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.protocol_error_code ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.protocol_error_code$4170, Q = \directory_controller.contexts[0].context_i.protocol_error_code, rval = 4'0000).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.protocol_error ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.protocol_error$4169, Q = \directory_controller.contexts[0].context_i.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.pending_targets_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.pending_targets_q$4179, Q = \directory_controller.contexts[0].context_i.pending_targets_q, rval = 2'00).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.next_sharers_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.next_sharers_q$4177, Q = \directory_controller.contexts[0].context_i.next_sharers_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45597 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.next_sharers_q$4177, Q = \directory_controller.contexts[0].context_i.next_sharers_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.next_owner_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.next_owner_q$4178, Q = \directory_controller.contexts[0].context_i.next_owner_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45611 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.next_owner_q$4178, Q = \directory_controller.contexts[0].context_i.next_owner_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.next_dir_state_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.next_dir_state_q$4176, Q = \directory_controller.contexts[0].context_i.next_dir_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45625 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.next_dir_state_q$4176, Q = \directory_controller.contexts[0].context_i.next_dir_state_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.line_xfer_kind_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.line_xfer_kind_q$4174, Q = \directory_controller.contexts[0].context_i.line_xfer_kind_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$45639 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.line_xfer_kind_q$4174, Q = \directory_controller.contexts[0].context_i.line_xfer_kind_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.line_addr_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.line_addr_q$4184, Q = \directory_controller.contexts[0].context_i.line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$45665 ($sdff) from module CoherentCacheSubsystem (D = $3127y, Q = \directory_controller.contexts[0].context_i.line_addr_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.late_rsp_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.late_rsp_q$4181, Q = \directory_controller.contexts[0].context_i.late_rsp_q, rval = 1'0).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.grant_opcode_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.grant_opcode_q$4175, Q = \directory_controller.contexts[0].context_i.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$45670 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.grant_opcode_q$4175, Q = \directory_controller.contexts[0].context_i.grant_opcode_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.grant_has_data_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.grant_has_data_q$4186, Q = \directory_controller.contexts[0].context_i.grant_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45690 ($sdff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.grant_has_data_q$4186, Q = \directory_controller.contexts[0].context_i.grant_has_data_q).
+Adding SRST signal on $driver$directory_controller.contexts[0].context_i.current_target_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.contexts[0].context_i.current_target_q$4180, Q = \directory_controller.contexts[0].context_i.current_target_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45704 ($sdff) from module CoherentCacheSubsystem (D = \directory_controller.contexts[0].context_i.snoop_target_id, Q = \directory_controller.contexts[0].context_i.current_target_q).
+Adding EN signal on $driver$directory_controller.contexts[0].context_i.check_secondary_directory_grant.reset_seen ($dff) from module CoherentCacheSubsystem (D = 1'1, Q = \directory_controller.contexts[0].context_i.check_secondary_directory_grant.reset_seen).
+Adding SRST signal on $driver$directory_controller.clean_put_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.clean_put_q$3741, Q = \directory_controller.clean_put_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$45709 ($sdff) from module CoherentCacheSubsystem (D = $3739y, Q = \directory_controller.clean_put_q).
+Adding SRST signal on $driver$directory_controller.active_q ($dff) from module CoherentCacheSubsystem (D = $directory_controller.active_q$3745, Q = \directory_controller.active_q, rval = 4'0000).
+Adding SRST signal on $driver$dir_snoop_inflight_q ($dff) from module CoherentCacheSubsystem (D = $dir_snoop_inflight_q$49, Q = \dir_snoop_inflight_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$45712 ($sdff) from module CoherentCacheSubsystem (D = 1'1, Q = \dir_snoop_inflight_q).
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44665 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44539 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$44539 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$44419 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$44419 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44191 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44065 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$44065 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$43945 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$43945 ($sdffe) from module CoherentCacheSubsystem.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CoherentCacheSubsystem..
+Removed 634 unused cells and 949 unused wires.
+<suppressed ~666 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CoherentCacheSubsystem.
+<suppressed ~139 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \CoherentCacheSubsystem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4272 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \CoherentCacheSubsystem.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CoherentCacheSubsystem'.
+Computing hashes of 4849 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Computing hashes of 4411 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Computing hashes of 4352 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Computing hashes of 4337 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Computing hashes of 4334 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+<suppressed ~1545 debug messages>
+Removed a total of 515 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\directory_controller.txn_id_q[0]$43130 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.txn_id_q$wrmux[0][4][0]$y$43193, Q = \directory_controller.txn_id_q[0]).
+Adding EN signal on $memory\gnt_txn_q[1]$43298 ($dff) from module CoherentCacheSubsystem (D = $memory\gnt_txn_q$wrmux[1][3][0]$y$43337, Q = \gnt_txn_q[1]).
+Adding EN signal on $memory\gnt_txn_q[0]$43296 ($dff) from module CoherentCacheSubsystem (D = $memory\gnt_txn_q$wrmux[0][1][0]$y$43313, Q = \gnt_txn_q[0]).
+Adding EN signal on $memory\directory_controller.txn_id_q[1]$43132 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.txn_id_q$wrmux[1][4][0]$y$43213, Q = \directory_controller.txn_id_q[1]).
+Adding EN signal on $memory\directory_controller.line_addr_q[0]$42826 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.line_addr_q$wrmux[0][4][0]$y$42907, Q = \directory_controller.line_addr_q[0]).
+Adding EN signal on $memory\directory_controller.line_addr_q[1]$42828 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.line_addr_q$wrmux[1][4][0]$y$42943, Q = \directory_controller.line_addr_q[1]).
+Adding EN signal on $memory\directory_controller.line_addr_q[2]$42830 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.line_addr_q$wrmux[2][4][0]$y$42975, Q = \directory_controller.line_addr_q[2]).
+Adding EN signal on $memory\directory_controller.line_addr_q[3]$42832 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.line_addr_q$wrmux[3][4][0]$y$43005, Q = \directory_controller.line_addr_q[3]).
+Adding EN signal on $memory\gnt_addr_q[0]$43254 ($dff) from module CoherentCacheSubsystem (D = $memory\gnt_addr_q$wrmux[0][1][0]$y$43271, Q = \gnt_addr_q[0]).
+Adding EN signal on $memory\directory_controller.src_id_q[2]$43010 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.src_id_q$wrmux[2][4][0]$y$43109, Q = \directory_controller.src_id_q[2]).
+Adding EN signal on $memory\directory_controller.src_id_q[1]$43008 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.src_id_q$wrmux[1][4][0]$y$43089, Q = \directory_controller.src_id_q[1]).
+Adding EN signal on $memory\directory_controller.src_id_q[0]$43006 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.src_id_q$wrmux[0][4][0]$y$43069, Q = \directory_controller.src_id_q[0]).
+Adding EN signal on $memory\directory_controller.txn_id_q[2]$43134 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.txn_id_q$wrmux[2][4][0]$y$43233, Q = \directory_controller.txn_id_q[2]).
+Adding EN signal on $memory\directory_controller.txn_id_q[3]$43136 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.txn_id_q$wrmux[3][4][0]$y$43253, Q = \directory_controller.txn_id_q[3]).
+Adding EN signal on $memory\directory_controller.src_id_q[3]$43012 ($dff) from module CoherentCacheSubsystem (D = $memory\directory_controller.src_id_q$wrmux[3][4][0]$y$43129, Q = \directory_controller.src_id_q[3]).
+Adding EN signal on $memory\gnt_addr_q[1]$43256 ($dff) from module CoherentCacheSubsystem (D = $memory\gnt_addr_q$wrmux[1][3][0]$y$43295, Q = \gnt_addr_q[1]).
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44732 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$44732 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44258 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$44258 ($sdffe) from module CoherentCacheSubsystem.
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CoherentCacheSubsystem..
+Removed 0 unused cells and 547 unused wires.
+<suppressed ~1 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CoherentCacheSubsystem.
+<suppressed ~20 debug messages>
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \CoherentCacheSubsystem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4311 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \CoherentCacheSubsystem.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CoherentCacheSubsystem'.
+Computing hashes of 4346 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Computing hashes of 4326 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+<suppressed ~59 debug messages>
+Removed a total of 20 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44837 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$44837 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$44363 ($sdffe) from module CoherentCacheSubsystem.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$44363 ($sdffe) from module CoherentCacheSubsystem.
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CoherentCacheSubsystem..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CoherentCacheSubsystem.
+
+5.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \CoherentCacheSubsystem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4317 debug messages>
+
+5.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \CoherentCacheSubsystem.
+Performed a total of 0 changes.
+
+5.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CoherentCacheSubsystem'.
+Computing hashes of 4326 cells of `\CoherentCacheSubsystem'.
+Finding duplicate cells in `\CoherentCacheSubsystem'.
+Removed a total of 0 cells.
+
+5.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CoherentCacheSubsystem..
+
+5.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CoherentCacheSubsystem.
+
+5.30. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 4326 cells to SAT database.
+Import set-constraint from init attribute: \directory_controller.contexts[0].context_i.check_secondary_directory_grant.reset_seen = 1'0
+Final init constraint equation: \directory_controller.contexts[0].context_i.check_secondary_directory_grant.reset_seen = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 4326 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 4326 cells to SAT database.
+Import proof for assert: 1'1 when $3005.
+Import proof for assert: $3009y when $3005.
+Import proof for assert: \l1_cluster.cores[0].sec_txn_q [2] when $3011.
+Import proof for assert: $3017y when $3016.
+Import proof for assert: $3024y when $3005.
+Import proof for assert: \l1_cluster.cores[1].sec_txn_q [2] when $3026.
+Import proof for assert: $3032y when $3031.
+Import proof for assert: $4098y when $4217.
+Import proof for assert: $4224y when $4221.
+Import proof for assert: $4233y when $4228.
+Import proof for assert: $4584y when $4703.
+Import proof for assert: $4710y when $4707.
+Import proof for assert: $4719y when $4714.
+Import proof for assert: $5070y when $5189.
+Import proof for assert: $5196y when $5193.
+Import proof for assert: $5205y when $5200.
+Import proof for assert: $5556y when $5675.
+Import proof for assert: $5682y when $5679.
+Import proof for assert: $5691y when $5686.
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 4326 cells to SAT database.
+Import proof for assert: 1'1 when $3005.
+Import proof for assert: $3009y when $3005.
+Import proof for assert: \l1_cluster.cores[0].sec_txn_q [2] when $3011.
+Import proof for assert: $3017y when $3016.
+Import proof for assert: $3024y when $3005.
+Import proof for assert: \l1_cluster.cores[1].sec_txn_q [2] when $3026.
+Import proof for assert: $3032y when $3031.
+Import proof for assert: $4098y when $4217.
+Import proof for assert: $4224y when $4221.
+Import proof for assert: $4233y when $4228.
+Import proof for assert: $4584y when $4703.
+Import proof for assert: $4710y when $4707.
+Import proof for assert: $4719y when $4714.
+Import proof for assert: $5070y when $5189.
+Import proof for assert: $5196y when $5193.
+Import proof for assert: $5205y when $5200.
+Import proof for assert: $5556y when $5675.
+Import proof for assert: $5682y when $5679.
+Import proof for assert: $5691y when $5686.
+
+[base case 1] Solving problem with 279642 variables and 751836 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 4326 cells to SAT database.
+Import proof for assert: 1'1 when $3005.
+Import proof for assert: $3009y when $3005.
+Import proof for assert: \l1_cluster.cores[0].sec_txn_q [2] when $3011.
+Import proof for assert: $3017y when $3016.
+Import proof for assert: $3024y when $3005.
+Import proof for assert: \l1_cluster.cores[1].sec_txn_q [2] when $3026.
+Import proof for assert: $3032y when $3031.
+Import proof for assert: $4098y when $4217.
+Import proof for assert: $4224y when $4221.
+Import proof for assert: $4233y when $4228.
+Import proof for assert: $4584y when $4703.
+Import proof for assert: $4710y when $4707.
+Import proof for assert: $4719y when $4714.
+Import proof for assert: $5070y when $5189.
+Import proof for assert: $5196y when $5193.
+Import proof for assert: $5205y when $5200.
+Import proof for assert: $5556y when $5675.
+Import proof for assert: $5682y when $5679.
+Import proof for assert: $5691y when $5686.
+
+[induction step 1] Solving problem with 181340 variables and 485478 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: a7d8d6c339, time: 20.95s, user: 13.58s, system: 8.69s, MEM: 372.73 MB peak
+Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 56% 1x sat (12 sec), 9% 13x opt_expr (2 sec), ...

@@ -1,0 +1,179 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv reports/coherence/closure-final/line-alignment-composition/l2_victim_address_slice.sv; prep -top l2_victim_address_slice; sat -verify -prove alloc_victim_addr[5:0] 0' --
+
+1. Executing Verilog-2005 frontend: reports/coherence/closure-final/line-alignment-composition/l2_victim_address_slice.sv
+Parsing SystemVerilog input from `reports/coherence/closure-final/line-alignment-composition/l2_victim_address_slice.sv' to AST representation.
+Generating RTLIL representation for module `\l2_victim_address_slice'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \l2_victim_address_slice
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \l2_victim_address_slice
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module l2_victim_address_slice.
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module l2_victim_address_slice.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module l2_victim_address_slice...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \l2_victim_address_slice..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module l2_victim_address_slice.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\l2_victim_address_slice'.
+Computing hashes of 1 cells of `\l2_victim_address_slice'.
+Finding duplicate cells in `\l2_victim_address_slice'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \l2_victim_address_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \l2_victim_address_slice.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\l2_victim_address_slice'.
+Computing hashes of 1 cells of `\l2_victim_address_slice'.
+Finding duplicate cells in `\l2_victim_address_slice'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \l2_victim_address_slice..
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module l2_victim_address_slice.
+
+2.7.8. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \l2_victim_address_slice..
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module l2_victim_address_slice.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\l2_victim_address_slice'.
+Computing hashes of 1 cells of `\l2_victim_address_slice'.
+Finding duplicate cells in `\l2_victim_address_slice'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \l2_victim_address_slice..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== l2_victim_address_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       59 wire bits
+        4 public wires
+       59 public wire bits
+        4 ports
+       59 port bits
+        1 cells
+        1   $mux
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module l2_victim_address_slice...
+Found and reported 0 problems.
+
+3. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 1 cells to SAT database.
+Import proof-constraint: \alloc_victim_addr [5:0] = 6'000000
+Final proof equation: \alloc_victim_addr [5:0] = 6'000000
+
+Solving problem with 225 variables and 532 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: fa055c577c, time: 0.01s, user: 0.01s, system: 0.00s, MEM: 19.12 MB peak
+Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 26% 2x read_verilog (0 sec), 20% 1x sat (0 sec), ...

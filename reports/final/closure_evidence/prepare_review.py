@@ -28,6 +28,40 @@ BANK_ALIGNED = {"line_addr_q", "write_addr_ctx", "snoop_addr_ctx", "xfer_addr_ct
 DIRECTORY_ALIGNED = {"line_addr_q", "dir_write_line_addr", "snoop_req_line_addr",
                      "line_xfer_addr", "grant_line_addr"}
 
+SYSTEM_ALIGNED = {
+    "cluster_dir_req_addr",
+    "dir_write_addr",
+    "gnt_addr_q",
+    "gnt_rd_addr",
+    "l1_victim_addr",
+    "l2_dir_write_addr",
+    "l2_line_wr_addr",
+    "mem_mshr_addr_q",
+    "mem_rd_req_addr",
+    "mem_wr_req_addr",
+    "metadata_commit_line_addr",
+    "monitor_dir_commit_addr",
+    "monitor_dir_grant_accept_addr",
+    "monitor_dir_lookup_conflict_active_addr",
+    "monitor_dir_lookup_conflict_incoming_addr",
+    "monitor_dir_req_accept_addr",
+    "monitor_dir_req_live_addr",
+    "monitor_dir_transfer_grant_conflict_grant_addr",
+    "monitor_dir_transfer_grant_conflict_lookup_addr",
+    "monitor_engine_addr",
+    "monitor_l2_line_wr_addr",
+    "monitor_l2_lookup_addr",
+    "monitor_snoop_accept_addr",
+    "monitor_victim_addr",
+    "monitor_victim_snoop_accept_addr",
+    "owner_stream_line_q",
+    "put_xfer_addr_core",
+    "snoop_addr_core",
+    "victim_addr_q",
+    "engine_addr_q",
+    "l2_alloc_victim_addr",
+}
+
 
 def evidence_digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
@@ -47,6 +81,9 @@ def proof_group(point: dict) -> str:
         if file in {"LineMemoryAxi4Adapter.sv", "CoherentCacheAxiSubsystem.sv"}:
             if name in AXI_FIXED or (name in AXI_ADDR and bit is not None and bit < 6):
                 return "axi_constants"
+        if integrated and file == "DualL1MesiCluster.sv":
+            if re.fullmatch(r"cores\[[01]\]\.sec_protocol_error_q", signal):
+                return "secondary_data_grant"
         if dataset == "axi_subsystem" and file == "LineMemoryAxi4Adapter.sv":
             if name in {"wr_valid_q", "wr_id_q", "wr_addr_q"} and indices and int(indices[0]) > 0:
                 return "inactive_write_slots"
@@ -57,6 +94,14 @@ def proof_group(point: dict) -> str:
             if (file == "DirectoryMshrBank.sv" and name in BANK_ALIGNED or
                     file == "DirectoryController.sv" and name in DIRECTORY_ALIGNED):
                 return "bank_alignment_proof"
+        if integrated and bit is not None and bit < 6:
+            if file == "CoherentCacheSubsystem.sv" and name in SYSTEM_ALIGNED:
+                return "system_line_alignment"
+            if file == "DualL1MesiCluster.sv" and (
+                name in {"metadata_commit_line_addr", "replace_line_addr", "dir_req_line_addr"} or
+                re.fullmatch(r"cores\[[01]\]\.(replace_line_addr_int|replace_line_addr_q)", signal.rsplit("[", 1)[0])
+            ):
+                return "system_line_alignment"
         if file == "DirectoryController.sv" and name == "snoop_resume_q":
             if bit in {1, 3} or (bit == 0 and identity.split("|")[2].endswith(":1->0")):
                 return "directory_resume_bits"
@@ -92,6 +137,8 @@ def proof_group(point: dict) -> str:
             return "engine_grant_tieoff"
     elif kind == "branch":
         branch = identity.split("|")[2]
+        if integrated and file == "DualL1MesiCluster.sv" and line == 774 and branch == "else":
+            return "secondary_data_grant"
         if file == "DirectoryController.sv" and line == 535 and branch == "cond_then":
             return "directory_snoop_target_proof"
         if file == "MesiL1Controller.sv" and line == 446 and branch == "else":
