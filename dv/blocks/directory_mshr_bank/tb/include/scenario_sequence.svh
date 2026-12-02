@@ -49,4 +49,6 @@
 
 `include "include/owner_retry.svh"
 
+`include "include/clean_put_parallel_hit.svh"
+
 `include "include/reset_cancellation.svh"

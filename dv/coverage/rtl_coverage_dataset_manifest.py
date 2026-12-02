@@ -50,13 +50,13 @@ DATASET_META = {
         "verification_contract": {
             "test_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh", "markers": ["PASS: AXI memory-model end-to-end MESI read/write stress"]},
-                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["PASS: AXI four outstanding refills", "PASS: AXI owner-missing ACK retries from L2", "PASS: AXI R SLVERR", "PASS: AXI B SLVERR", "PASS: AXI address walk"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["PASS: AXI four outstanding refills", "PASS: AXI owner-missing ACK retries from L2", "PASS: AXI R SLVERR", "PASS: AXI B SLVERR", "PASS: AXI address walk", "PASS: AXI shared victim invalidates both sharers", "PASS: AXI unknown BID", "PASS: AXI hit under refill"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["PASS: AXI wrapper arbitrates and backpressures MMIO", "PASS: AXI early RLAST and unknown RID"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh", "markers": ["initial begin : axi_response_backpressure_injection", "AXI R response changed during forced backpressure"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh", "markers": ["task automatic cpu_access", "returned %016x expected %016x"]},
-                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["Owner-missing ACK retry did not hit L2", "An AXI request or response escaped from before reset", "AXI SLVERR was not classified as a memory error"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["Owner-missing ACK retry did not hit L2", "An AXI request or response escaped from before reset", "AXI SLVERR was not classified as a memory error", "Shared victim did not complete exactly one AXI writeback", "Unknown AXI BID was not classified", "Resident hit changed under backpressure or reused the pending miss ID"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["Backpressured MMIO response lost its owner or payload", "APB failed to reject", "Early RLAST or unknown RID was not rejected"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh", "markers": ["$fatal"]},
             ],
@@ -71,9 +71,11 @@ DATASET_META = {
         "verification_contract": {
             "test_sources": [
                 {"path": "dv/blocks/directory_controller/tb/include/test_sequence.svh", "markers": ["PASS DirectoryController_tb", "PASS: DIR_I Upgrade reports protocol error", "PASS: Directory shared lookup"]},
+                {"path": "dv/blocks/directory_controller/tb/include/coverage_cases.svh", "markers": ["PASS: Directory malformed metadata", "PASS: Directory late owner response checked"]},
             ],
             "checker_sources": [
-                {"path": "dv/blocks/directory_controller/tb/include/directory_agents.svh", "markers": ["task automatic finish_commit", "task automatic finish_grant", "$fatal"]},
+                {"path": "dv/blocks/directory_controller/tb/include/directory_agents.svh", "markers": ["task automatic finish_commit", "task automatic finish_grant", "Wrong-ID line transfer completion accepted", "$fatal"]},
+                {"path": "dv/blocks/directory_controller/tb/include/coverage_cases.svh", "markers": ["Directory expected sticky fault", "Wrong source retired a late owner response"]},
             ],
         },
     },
@@ -88,10 +90,12 @@ DATASET_META = {
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh", "markers": ["PASS: refill-start address/ID/context/source remain stable"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/context_allocation_and_routing.svh", "markers": ["routes four distinct contexts and out-of-order fills"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/owner_retry.svh", "markers": ["PASS: Four Directory owner ACKs"]},
+                {"path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh", "markers": ["PASS: Directory clean Put allows same-set hit"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh", "markers": ["task automatic complete_xfer", "task automatic accept_directory_writes", "task automatic accept_grants"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh", "markers": ["refill start payload changed during five-cycle backpressure", "complete_xfer(held_context)"]},
+                {"path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh", "markers": ["Same-set miss bypassed an active clean Put", "Parallel hit disturbed the held clean Put metadata"]},
             ],
         },
     },
@@ -105,10 +109,12 @@ DATASET_META = {
             "test_sources": [
                 {"path": "dv/blocks/shared_line_engine/tb/include/engine_grant_cases.svh", "markers": ["test_grant_read_backpressure", "PASS: grant read backpressure"]},
                 {"path": "dv/blocks/shared_line_engine/tb/include/engine_xfer_cases.svh", "markers": ["task automatic test_refill_hit_and_cold_miss", "one ordered eight-beat line"]},
+                {"path": "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh", "markers": ["PASS: dirty unowned victim waits for L2", "PASS: dirty owner data is collected"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/shared_line_engine/tb/include/engine_xfer_cases.svh", "markers": ["task automatic complete_xfer", "accepted transfer completion did not return engine to idle"]},
                 {"path": "dv/blocks/shared_line_engine/tb/include/engine_fault_cases.svh", "markers": ["task automatic expect_engine_protocol_error"]},
+                {"path": "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh", "markers": ["Writeback consumed a data beat while memory was stalled", "Writeback released refill before invalidation was accepted"]},
             ],
         },
     },
@@ -122,10 +128,12 @@ DATASET_META = {
             "test_sources": [
                 {"path": "dv/blocks/mesi_l1_controller/tb/include/cold_refill_and_local_write.svh", "markers": ["read miss Directory request mismatch", "refill completion did not request metadata update"]},
                 {"path": "dv/blocks/mesi_l1_controller/tb/include/snoop_cases.svh", "markers": ["M SnoopInvalidate not accepted", "SnoopData first beat was not held under backpressure"]},
+                {"path": "dv/blocks/mesi_l1_controller/tb/include/coverage_cases.svh", "markers": ["PASS: L1 invalid hit and PutAck fail closed", "PASS: L1 shared read", "PASS: L1 reset cancels stalled CPU request", "PASS: L1 local shared read and modified write hits"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/mesi_l1_controller/tb/include/reset_and_protocol_error_cases.svh", "markers": ["$fatal", "protocol_error"]},
                 {"path": "dv/blocks/mesi_l1_controller/tb/include/remote_owner_and_upgrade.svh", "markers": ["$fatal"]},
+                {"path": "dv/blocks/mesi_l1_controller/tb/include/coverage_cases.svh", "markers": ["Primary miss accepted PutAck as a successful grant", "L1 returned incorrect no-data snoop response"]},
             ],
         },
     },
@@ -152,12 +160,12 @@ DATASET_META = {
         "regression_gate": "coherence_coverage_audit",
         "verification_contract": {
             "test_sources": [
-                {"path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh", "markers": ["PASS: AXI4 burst adapter and APB performance CSR"]},
+                {"path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh", "markers": ["PASS: AXI4 burst adapter and APB performance CSR", "PASS: standalone AXI drains", "PASS: standalone AXI catches unmatched"]},
                 {"path": "dv/blocks/bus_blocks/tb/include/outstanding_id_cases.svh", "markers": ["read adapter accepted more than four outstanding requests", "write adapter accepted more than four outstanding requests"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/bus_blocks/tb/include/bus_agents.svh", "markers": ["task automatic apb_read", "task automatic send_interleaved_r", "$fatal"]},
-                {"path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh", "markers": ["adapter_protocol_error"]},
+                {"path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh", "markers": ["adapter_protocol_error", "Early RLAST was not forwarded", "Malformed line write launched AXI data"]},
             ],
         },
     },

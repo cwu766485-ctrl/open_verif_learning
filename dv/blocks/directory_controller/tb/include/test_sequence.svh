@@ -186,6 +186,10 @@
     if (protocol_error || protocol_error_code != 4'd0 || !req_ready)
       $fatal(1, "reset did not recover Directory after invalid Upgrade");
     $display("PASS: DIR_I Upgrade reports protocol error and fail-stops without Grant/refill");
+    test_directory_retirements();
+    test_directory_faults();
+    test_late_owner_response(SNOOP_RSP_DATA);
+    test_late_owner_response(SNOOP_RSP_ACK);
     $display("PASS DirectoryController_tb");
     $finish;
   end

@@ -39,6 +39,6 @@
   logic snoop_data_to_l2, protocol_error;
   logic [3:0] protocol_error_code;
 
-  // Owner-to-requester early continue is exercised at subsystem level.
+  // Pulse when the first owner beat reaches L2.
   logic owner_data_first_beat = 1'b0;
   DirectoryController dut (.*);

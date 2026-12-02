@@ -23,6 +23,7 @@
   logic inject_write_slverr = 1'b0;
   logic inject_early_rlast = 1'b0;
   logic inject_wrong_rid = 1'b0;
+  logic inject_wrong_bid = 1'b0;
 
   logic rd_active_q [0:MODEL_SLOTS-1];
   logic [TXN_ID_WIDTH-1:0] rd_id_q [0:MODEL_SLOTS-1];
@@ -73,7 +74,7 @@
     axi_rresp = (inject_read_slverr && r_hold_beat_q == 3'd2) ? 2'b10 : 2'b00;
     axi_rlast = (r_hold_beat_q == 3'd7) || (inject_early_rlast && r_hold_beat_q == 3'd2);
     axi_bvalid = b_hold_valid_q;
-    axi_bid = b_hold_id_q;
+    axi_bid = b_hold_id_q ^ (inject_wrong_bid ? (TXN_ID_WIDTH'(1) << (TXN_ID_WIDTH-1)) : '0);
     axi_bresp = inject_write_slverr ? 2'b10 : 2'b00;
   end
 

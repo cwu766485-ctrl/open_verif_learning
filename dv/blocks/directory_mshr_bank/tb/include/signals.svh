@@ -39,6 +39,7 @@
   logic grant_commit_valid, grant_commit_src_id, grant_commit_ready;
   logic [TXN_ID_WIDTH-1:0] grant_commit_txn_id;
   logic snoop_data_to_l2, protocol_error;
+  logic lookup_hit = 1'b0;
   logic [3:0] protocol_error_code;
   logic [NUM_MSHRS-1:0] monitor_active_contexts;
 
@@ -81,7 +82,7 @@
     .grant_commit_src_id(grant_commit_src_id),
     .grant_commit_ready(grant_commit_ready), .grant_commit_txn_id(grant_commit_txn_id),
     .snoop_data_to_l2(snoop_data_to_l2), .owner_data_first_beat(1'b0),
-    .lookup_hit(1'b0),
+    .lookup_hit(lookup_hit),
     .monitor_active_contexts(monitor_active_contexts),
     .protocol_error(protocol_error),
     .protocol_error_code(protocol_error_code)

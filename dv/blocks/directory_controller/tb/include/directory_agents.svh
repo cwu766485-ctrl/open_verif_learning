@@ -31,6 +31,15 @@
     @(negedge clock);
     line_xfer_start_ready = 1; tick(); @(negedge clock);
     line_xfer_start_ready = 0; line_xfer_done_valid = 1;
+    line_xfer_done_txn_id = txn ^ TXN_ID_WIDTH'(1);
+    #1;
+    if (line_xfer_done_ready) $fatal(1, "Wrong-ID line transfer completion accepted");
+    repeat (2) begin
+      tick();
+      if (dir_write_valid || grant_valid || req_ready)
+        $fatal(1, "Directory advanced without the matching transfer completion");
+    end
+    @(negedge clock);
     line_xfer_done_txn_id = txn; #1;
     if (!line_xfer_done_ready) $fatal(1, "matching line transfer completion rejected");
     tick(); @(negedge clock); line_xfer_done_valid = 0;

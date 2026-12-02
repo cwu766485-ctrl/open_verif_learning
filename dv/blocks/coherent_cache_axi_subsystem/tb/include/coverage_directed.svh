@@ -6,6 +6,7 @@
     inject_write_slverr = 1'b0;
     inject_early_rlast = 1'b0;
     inject_wrong_rid = 1'b0;
+    inject_wrong_bid = 1'b0;
     repeat (3) @(posedge clock);
     @(negedge clock);
     if (fatal_error || axi_adapter_protocol_error || memory_adapter_error ||
@@ -189,6 +190,85 @@
            owner, dirty);
   endtask
 
+  task automatic check_hit_during_axi_refill(input int core);
+    localparam logic [31:0] MISS_ADDR = 32'h0040_4008;
+    localparam logic [31:0] HIT_ADDR = 32'h0040_4088;
+    logic [TXN_ID_WIDTH-1:0] miss_id, hit_id, previous_id;
+    bit wrapped;
+    reset_axi_case();
+    cpu_access(core, 1'b0, HIT_ADDR, '0, 1'b1, cold_word(HIT_ADDR));
+    for (int cycle = 0; cycle < 200 && returned_r_beat_count_q != 8; cycle++)
+      @(negedge clock);
+    if (returned_r_beat_count_q != 8 || accepted_ar_count_q != 1 || fatal_error)
+      $fatal(1, "Resident-hit setup did not retire the warm-up AXI burst");
+    @(negedge clock);
+    hold_read_responses = 1'b1;
+    fork
+      begin
+        issue_cpu_request(core, 1'b0, MISS_ADDR, '0);
+      end
+      begin
+        bit directory_seen, axi_seen;
+        directory_seen = 1'b0;
+        axi_seen = 1'b0;
+        for (int cycle = 0; cycle < 200 && !axi_seen; cycle++) begin
+          @(posedge clock);
+          if (dut.cache_core.monitor_dir_req_accept_valid &&
+              dut.cache_core.monitor_dir_req_accept_addr == (MISS_ADDR & 32'hffff_ffc0)) begin
+            miss_id = dut.cache_core.monitor_dir_req_accept_txn_id;
+            directory_seen = 1'b1;
+          end
+          if (axi_arvalid && axi_arready) begin
+            if (axi_araddr != (MISS_ADDR & 32'hffff_ffc0))
+              $fatal(1, "Pending miss issued the wrong AXI address");
+            axi_seen = 1'b1;
+          end
+        end
+        if (!axi_seen || !directory_seen)
+          $fatal(1, "Resident-hit setup did not issue the pending Directory refill and AXI read");
+      end
+    join
+    @(negedge clock);
+    cpu_resp_ready[core] = 1'b0;
+    wrapped = 1'b0;
+    previous_id = '0;
+    for (int request = 0; request < (1 << TXN_ID_WIDTH) + 1; request++) begin
+      issue_cpu_request(core, 1'b0, HIT_ADDR, '0);
+      for (int cycle = 0; cycle < 60 && !cpu_resp_valid[core]; cycle++)
+        @(negedge clock);
+      hit_id = cpu_resp_txn_id[core];
+      for (int stall = 0; stall < 4; stall++) begin
+        if (!cpu_resp_valid[core] || cpu_resp_write[core] ||
+            cpu_resp_addr[core] !== HIT_ADDR || cpu_resp_rdata[core] !== cold_word(HIT_ADDR) ||
+            cpu_resp_txn_id[core] !== hit_id || hit_id == miss_id)
+          $fatal(1, "Resident hit changed under backpressure or reused the pending miss ID");
+        @(negedge clock);
+      end
+      if (request != 0 && hit_id < previous_id) wrapped = 1'b1;
+      previous_id = hit_id;
+      cpu_resp_ready[core] = 1'b1;
+      @(negedge clock);
+      cpu_resp_ready[core] = 1'b0;
+    end
+    if (!wrapped || accepted_ar_count_q != 2 || returned_r_beat_count_q != 8 || fatal_error)
+      $fatal(1, "Resident hit wrap or pending refill failed: wrap=%b AR=%0d R=%0d err=%b",
+             wrapped, accepted_ar_count_q, returned_r_beat_count_q, fatal_error);
+    cpu_resp_ready[core] = 1'b1;
+    hold_read_responses = 1'b0;
+    for (int cycle = 0; cycle < 200; cycle++) begin
+      @(posedge clock);
+      if (cpu_resp_valid[core]) begin
+        if (cpu_resp_write[core] || cpu_resp_addr[core] !== MISS_ADDR ||
+            cpu_resp_rdata[core] !== cold_word(MISS_ADDR) || cpu_resp_txn_id[core] !== miss_id ||
+            fatal_error)
+          $fatal(1, "Pending miss lost its address, data or ID after resident hits");
+        $display("PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=%0d", core);
+        return;
+      end
+    end
+    $fatal(1, "Pending miss did not retire after resident hits");
+  endtask
+
   task automatic check_data_and_address_patterns;
     logic [31:0] line;
     logic [63:0] expected;
@@ -219,11 +299,97 @@
     $display("PASS: AXI address walk and bidirectional masked data checked across cores");
   endtask
 
+  task automatic check_shared_victim;
+    localparam logic [31:0] BASE = 32'h0040_0018;
+    localparam logic [31:0] STRIDE = 32'h8000;
+    localparam logic [31:0] VICTIM = BASE + 6*STRIDE;
+    localparam logic [31:0] REPLACEMENT = BASE + 8*STRIDE;
+    logic [1:0] invalidated;
+    logic wrote_victim;
+    reset_axi_case();
+    invalidated = '0;
+    wrote_victim = 1'b0;
+    for (int way = 0; way < 7; way++)
+      cpu_access(0, 1'b0, BASE + 32'(way)*STRIDE, '0,
+                 1'b1, cold_word(BASE + 32'(way)*STRIDE));
+    cpu_access(1, 1'b0, VICTIM, '0, 1'b1, cold_word(VICTIM));
+    cpu_access(0, 1'b0, BASE + 7*STRIDE, '0, 1'b1, cold_word(BASE + 7*STRIDE));
+    fork
+      begin
+        cpu_access(1, 1'b0, REPLACEMENT, '0, 1'b1, cold_word(REPLACEMENT));
+      end
+      begin
+        for (int cycle = 0; cycle < 300 && !wrote_victim; cycle++) begin
+          @(posedge clock);
+          if (dut.cache_core.monitor_victim_snoop_accept_valid &&
+              dut.cache_core.monitor_victim_snoop_accept_addr == (VICTIM & 32'hffff_ffc0)) begin
+            if (invalidated[dut.cache_core.monitor_victim_snoop_accept_core])
+              $fatal(1, "Shared victim invalidated one core twice");
+            invalidated[dut.cache_core.monitor_victim_snoop_accept_core] = 1'b1;
+          end
+          if (axi_awvalid && axi_awready) begin
+            if (axi_awaddr != (VICTIM & 32'hffff_ffc0) || invalidated != '1)
+              $fatal(1, "Shared victim writeback had the wrong address or preceded invalidation");
+            wrote_victim = 1'b1;
+          end
+        end
+        if (invalidated != '1)
+          $fatal(1, "Shared victim did not invalidate both sharers: %b", invalidated);
+      end
+    join
+    // The owner-to-shared downgrade streams data into L2 and marks it dirty.
+    if (!wrote_victim || accepted_aw_count_q != 1 || accepted_w_beat_count_q != 8 ||
+        returned_b_count_q != 1 || fatal_error)
+      $fatal(1, "Shared victim did not complete exactly one AXI writeback");
+    for (int beat = 0; beat < 8; beat++) begin
+      logic [31:0] address;
+      address = (VICTIM & 32'hffff_ffc0) + 32'(beat)*8;
+      if (memory_read_word(address) !== cold_word(address))
+        $fatal(1, "Shared victim writeback changed data at %08x", address);
+    end
+    $display("PASS: AXI shared victim invalidates both sharers before one checked writeback");
+  endtask
+
 `include "include/external_port_cases.svh"
+
+  task automatic check_axi_write_fault(input bit wrong_id);
+    localparam logic [31:0] VICTIM_BASE = 32'h0003_8000;
+    reset_axi_case();
+    inject_write_slverr = !wrong_id;
+    inject_wrong_bid = wrong_id;
+    for (int line_idx = 0; line_idx < 8; line_idx++)
+      cpu_access(line_idx & 1, 1'b1, VICTIM_BASE + 32'(line_idx)*32'h8000,
+                 64'h0456_789a_bcde_f123 ^ 64'(line_idx), 1'b0, '0);
+    issue_cpu_request(0, 1'b1, VICTIM_BASE + 32'h4_0000, 64'h0456_789a_bcde_f124);
+    if (wrong_id) begin
+      bit fault_seen;
+      fault_seen = 1'b0;
+      for (int cycle = 0; cycle < 500; cycle++) begin
+        @(posedge clock);
+        if (cpu_resp_valid[0] || cpu_resp_valid[1])
+          $fatal(1, "Unknown AXI BID produced a CPU success");
+        if (axi_bvalid && axi_bready && axi_bid != b_hold_id_q && axi_bresp == 2'b00)
+          fault_seen = 1'b1;
+        @(negedge clock);
+        if (fatal_error) break;
+      end
+      if (!fault_seen || !fatal_error || !axi_adapter_protocol_error || memory_adapter_error)
+        $fatal(1, "Unknown AXI BID was not classified as an adapter protocol error");
+    end else begin
+      expect_memory_slverr(1'b1);
+    end
+    if (accepted_aw_count_q != 1 || accepted_w_beat_count_q != 8 || returned_b_count_q != 1)
+      $fatal(1, "Faulted victim writeback did not deliver one complete AW/W/B transaction");
+    reset_axi_case();
+    cpu_access(1, 1'b0, VICTIM_BASE, '0, 1'b1, cold_word(VICTIM_BASE));
+    if (wrong_id)
+      $display("PASS: AXI unknown BID fails closed and recovers after reset");
+    else
+      $display("PASS: AXI B SLVERR fails closed and recovers after reset");
+  endtask
 
   task automatic run_axi_coverage_cases;
     localparam logic [31:0] COLD_LINE = 32'h0002_4018;
-    localparam logic [31:0] VICTIM_BASE = 32'h0003_8000;
     check_parallel_refills_and_reset();
     for (int core = 0; core < 2; core++)
       for (int dirty = 0; dirty < 2; dirty++)
@@ -244,18 +410,11 @@
     cpu_access(0, 1'b0, COLD_LINE, '0, 1'b1, cold_word(COLD_LINE));
     $display("PASS: AXI R SLVERR fails closed, drains the burst and recovers after reset");
 
-    reset_axi_case();
-    inject_write_slverr = 1'b1;
-    for (int line_idx = 0; line_idx < 8; line_idx++)
-      cpu_access(line_idx & 1, 1'b1, VICTIM_BASE + 32'(line_idx)*32'h8000,
-                 64'h0456_789a_bcde_f123 ^ 64'(line_idx), 1'b0, '0);
-    issue_cpu_request(0, 1'b1, VICTIM_BASE + 32'h4_0000, 64'h0456_789a_bcde_f124);
-    expect_memory_slverr(1'b1);
-    if (accepted_aw_count_q != 1 || accepted_w_beat_count_q != 8 || returned_b_count_q != 1)
-      $fatal(1, "Faulted victim writeback did not deliver one complete AW/W/B transaction");
-    reset_axi_case();
-    cpu_access(1, 1'b0, VICTIM_BASE, '0, 1'b1, cold_word(VICTIM_BASE));
-    $display("PASS: AXI B SLVERR fails closed and recovers after reset");
+    check_axi_write_fault(1'b0);
+    check_axi_write_fault(1'b1);
+    check_shared_victim();
+    for (int core = 0; core < 2; core++)
+      check_hit_during_axi_refill(core);
     check_data_and_address_patterns();
     check_external_mmio_and_apb();
     check_malformed_axi_reads();

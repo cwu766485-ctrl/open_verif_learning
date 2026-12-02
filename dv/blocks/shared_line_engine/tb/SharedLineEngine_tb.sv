@@ -163,12 +163,8 @@ module SharedLineEngine_tb;
     reset_dut();
     test_putm_malformed_beat();
     reset_dut();
-`ifdef COHERENCE_RTL_FSM_MONITOR
-    start_refill_with_victim(DIR_I, 2'b00, 1'b0, 1'b1, TXN_ID_WIDTH'(3));
-    if (engine_state_q !== ENGINE_VICTIM_READ || memory_adapter_protocol_error)
-      $fatal(1, "A dirty unowned victim did not start writeback");
+    test_dirty_unowned_victim_missed_read();
     reset_dut();
-`endif
     test_clean_invalid_victim();
     reset_dut();
     test_clean_shared_victim_reclaim();
