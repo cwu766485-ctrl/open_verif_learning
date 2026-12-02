@@ -1027,7 +1027,7 @@
     "release_dataset": "White-box + fault injection"
   },
   "merge_policy": "Raw coverage is measured in each independent elaborated top.",
-  "repository_head": "d3c0a336c8855cd9f637e9069924685b04653c41",
+  "repository_head": "22c47823af8a6feca85067a9f8d0caeadf675b8e",
   "schema_version": 2,
   "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b"
 }

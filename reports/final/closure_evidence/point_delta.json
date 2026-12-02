@@ -26,7 +26,7 @@
     }
   ],
   "open_zero_points": 11028,
-  "pending_proof_points": 1959,
+  "pending_proof_points": 1991,
   "proof_groups": [
     {
       "count": 1,
@@ -65,9 +65,21 @@
       "metric": "line"
     },
     {
+      "count": 9,
+      "dataset_id": "axi_subsystem",
+      "group": "l1_cluster_state_encoding",
+      "metric": "line"
+    },
+    {
       "count": 6,
       "dataset_id": "axi_subsystem",
       "group": "l1_snoop_data_metadata_proof",
+      "metric": "line"
+    },
+    {
+      "count": 3,
+      "dataset_id": "axi_subsystem",
+      "group": "mmio_state_encoding",
       "metric": "line"
     },
     {
@@ -86,6 +98,12 @@
       "count": 348,
       "dataset_id": "axi_subsystem",
       "group": "bank_alignment_proof",
+      "metric": "toggle"
+    },
+    {
+      "count": 5,
+      "dataset_id": "axi_subsystem",
+      "group": "directory_resume_bits",
       "metric": "toggle"
     },
     {
@@ -143,6 +161,12 @@
       "metric": "line"
     },
     {
+      "count": 5,
+      "dataset_id": "directory_controller",
+      "group": "directory_resume_bits",
+      "metric": "toggle"
+    },
+    {
       "count": 4,
       "dataset_id": "directory_controller",
       "group": "transfer_enum",
@@ -167,6 +191,12 @@
       "metric": "toggle"
     },
     {
+      "count": 5,
+      "dataset_id": "directory_mshr_bank",
+      "group": "directory_resume_bits",
+      "metric": "toggle"
+    },
+    {
       "count": 14,
       "dataset_id": "directory_mshr_bank",
       "group": "transfer_enum",
@@ -176,6 +206,12 @@
       "count": 348,
       "dataset_id": "main_subsystem",
       "group": "bank_alignment_proof",
+      "metric": "toggle"
+    },
+    {
+      "count": 5,
+      "dataset_id": "main_subsystem",
+      "group": "directory_resume_bits",
       "metric": "toggle"
     },
     {
@@ -240,6 +276,6 @@
     }
   ],
   "same_point_denominators": true,
-  "sampled_commit": "d3c0a336c8855cd9f637e9069924685b04653c41",
+  "sampled_commit": "22c47823af8a6feca85067a9f8d0caeadf675b8e",
   "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b"
 }

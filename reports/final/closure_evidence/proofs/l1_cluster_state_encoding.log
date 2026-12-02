@@ -1,0 +1,1370 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Executing script file `reports/final/closure_evidence/proofs/l1_cluster_state_encoding.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    DualL1MesiCluster
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1214'.
+Removing empty process `DualL1MesiCluster.$1195'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1136'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$955'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$935'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$902'.
+Removing empty process `DualL1MesiCluster.$897'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$873'.
+Removing empty process `DualL1MesiCluster.$818'.
+Removing empty process `DualL1MesiCluster.$588'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$529'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$348'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$328'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$295'.
+Removing empty process `DualL1MesiCluster.$290'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$266'.
+Removing empty process `DualL1MesiCluster.$211'.
+Cleaned up 11 empty switches.
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $902 in module DualL1MesiCluster.
+Marked 14 switch rules as full_case in process $1136 in module DualL1MesiCluster.
+Marked 14 switch rules as full_case in process $529 in module DualL1MesiCluster.
+Marked 41 switch rules as full_case in process $348 in module DualL1MesiCluster.
+Marked 3 switch rules as full_case in process $328 in module DualL1MesiCluster.
+Marked 1 switch rules as full_case in process $295 in module DualL1MesiCluster.
+Marked 41 switch rules as full_case in process $955 in module DualL1MesiCluster.
+Marked 3 switch rules as full_case in process $935 in module DualL1MesiCluster.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 118 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~184 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\DualL1MesiCluster.$902'.
+     1/1: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$901
+Creating decoders for process `\DualL1MesiCluster.$1214'.
+     1/1: $check_cluster_state.reset_seen$1215
+Creating decoders for process `\DualL1MesiCluster.$873'.
+     1/1: $cores[1].replacement_snoop_available$877
+Creating decoders for process `\DualL1MesiCluster.$1216'.
+     1/4: $1231
+     2/4: $1228
+     3/4: $1223
+     4/4: $1218
+Creating decoders for process `\DualL1MesiCluster.$1136'.
+     1/38: $cores[1].sec_state_q$1173
+     2/38: $cores[1].sec_state_q$1171
+     3/38: $cores[1].sec_state_q$1166
+     4/38: $cores[1].sec_resp_data_q$1165
+     5/38: $cores[1].sec_resp_valid_q$1164
+     6/38: $cores[1].sec_resp_data_q$1169
+     7/38: $cores[1].sec_resp_valid_q$1168
+     8/38: $cores[1].sec_state_q$1167
+     9/38: $cores[1].sec_protocol_error_q$1157
+    10/38: $cores[1].sec_state_q$1156
+    11/38: $cores[1].sec_protocol_error_q$1160
+    12/38: $cores[1].sec_grant_opcode_q$1159
+    13/38: $cores[1].sec_state_q$1158
+    14/38: $cores[1].sec_state_q$1149
+    15/38: $cores[1].sec_state_q$1174
+    16/38: $cores[1].sec_txn_toggle_q$1148
+    17/38: $cores[1].sec_txn_q$1147
+    18/38: $cores[1].sec_way_q$1146
+    19/38: $cores[1].sec_addr_q$1145
+    20/38: $cores[1].sec_state_q$1144
+    21/38: $cores[1].sec_protocol_error_q$1182
+    22/38: $cores[1].sec_resp_data_q$1181
+    23/38: $cores[1].sec_resp_valid_q$1180
+    24/38: $cores[1].sec_grant_opcode_q$1179
+    25/38: $cores[1].sec_txn_toggle_q$1178
+    26/38: $cores[1].sec_txn_q$1177
+    27/38: $cores[1].sec_way_q$1176
+    28/38: $cores[1].sec_addr_q$1175
+    29/38: $cores[1].sec_resp_valid_q$1142
+    30/38: $cores[1].sec_protocol_error_q$1191
+    31/38: $cores[1].sec_resp_data_q$1190
+    32/38: $cores[1].sec_resp_valid_q$1189
+    33/38: $cores[1].sec_grant_opcode_q$1188
+    34/38: $cores[1].sec_txn_toggle_q$1187
+    35/38: $cores[1].sec_txn_q$1186
+    36/38: $cores[1].sec_way_q$1185
+    37/38: $cores[1].sec_addr_q$1184
+    38/38: $cores[1].sec_state_q$1183
+Creating decoders for process `\DualL1MesiCluster.$529'.
+     1/38: $cores[0].sec_state_q$566
+     2/38: $cores[0].sec_state_q$564
+     3/38: $cores[0].sec_state_q$559
+     4/38: $cores[0].sec_resp_data_q$558
+     5/38: $cores[0].sec_resp_valid_q$557
+     6/38: $cores[0].sec_resp_data_q$562
+     7/38: $cores[0].sec_resp_valid_q$561
+     8/38: $cores[0].sec_state_q$560
+     9/38: $cores[0].sec_protocol_error_q$550
+    10/38: $cores[0].sec_state_q$549
+    11/38: $cores[0].sec_protocol_error_q$553
+    12/38: $cores[0].sec_grant_opcode_q$552
+    13/38: $cores[0].sec_state_q$551
+    14/38: $cores[0].sec_state_q$542
+    15/38: $cores[0].sec_state_q$567
+    16/38: $cores[0].sec_txn_toggle_q$541
+    17/38: $cores[0].sec_txn_q$540
+    18/38: $cores[0].sec_way_q$539
+    19/38: $cores[0].sec_addr_q$538
+    20/38: $cores[0].sec_state_q$537
+    21/38: $cores[0].sec_protocol_error_q$575
+    22/38: $cores[0].sec_resp_data_q$574
+    23/38: $cores[0].sec_resp_valid_q$573
+    24/38: $cores[0].sec_grant_opcode_q$572
+    25/38: $cores[0].sec_txn_toggle_q$571
+    26/38: $cores[0].sec_txn_q$570
+    27/38: $cores[0].sec_way_q$569
+    28/38: $cores[0].sec_addr_q$568
+    29/38: $cores[0].sec_resp_valid_q$535
+    30/38: $cores[0].sec_protocol_error_q$584
+    31/38: $cores[0].sec_resp_data_q$583
+    32/38: $cores[0].sec_resp_valid_q$582
+    33/38: $cores[0].sec_grant_opcode_q$581
+    34/38: $cores[0].sec_txn_toggle_q$580
+    35/38: $cores[0].sec_txn_q$579
+    36/38: $cores[0].sec_way_q$578
+    37/38: $cores[0].sec_addr_q$577
+    38/38: $cores[0].sec_state_q$576
+Creating decoders for process `\DualL1MesiCluster.$348'.
+     1/127: $cores[0].replace_state_q$451
+     2/127: $cores[0].replace_state_q$449
+     3/127: $cores[0].replace_state_q$445
+     4/127: $cores[0].early_inv_q$444
+     5/127: $cores[0].replace_state_q$447
+     6/127: $cores[0].early_inv_q$446
+     7/127: $cores[0].replace_state_q$442
+     8/127: $cores[0].replace_state_q$439
+     9/127: $cores[0].replace_state_q$436
+    10/127: $cores[0].replace_state_q$434
+    11/127: $cores[0].replay_pending_q$427
+    12/127: $cores[0].replace_state_q$426
+    13/127: $cores[0].replace_state_q$429
+    14/127: $cores[0].replay_pending_q$428
+    15/127: $cores[0].replace_state_q$418
+    16/127: $cores[0].replace_state_q$415
+    17/127: $cores[0].replace_protocol_error_q$417
+    18/127: $cores[0].replace_opcode_q$416
+    19/127: $cores[0].replace_protocol_error_q$423
+    20/127: $cores[0].replace_txn_counter_q$422
+    21/127: $cores[0].replace_txn_q$421
+    22/127: $cores[0].replace_line_addr_q$420
+    23/127: $cores[0].replace_opcode_q$419
+    24/127: $cores[0].replace_protocol_error_q$460
+    25/127: $cores[0].replace_txn_counter_q$459
+    26/127: $cores[0].replace_txn_q$458
+    27/127: $cores[0].replace_line_addr_q$457
+    28/127: $cores[0].replace_opcode_q$456
+    29/127: $cores[0].replace_state_q$455
+    30/127: $cores[0].replay_pending_q$454
+    31/127: $cores[0].early_inv_q$453
+    32/127: $cores[0].allocation_way_q$452
+    33/127: $cores[0].array_rd_active_q$411
+    34/127: $cores[0].array_rd_active_q$412
+    35/127: $cores[0].array_rd_owner_evict_q$413
+    36/127: $cores[0].snoop_active_q$404
+    37/127: $cores[0].snoop_active_q$402
+    38/127: $cores[0].snoop_active_q$472
+    39/127: $cores[0].replace_protocol_error_q$471
+    40/127: $cores[0].replace_txn_counter_q$470
+    41/127: $cores[0].replace_txn_q$469
+    42/127: $cores[0].replace_line_addr_q$468
+    43/127: $cores[0].replace_opcode_q$467
+    44/127: $cores[0].replace_state_q$466
+    45/127: $cores[0].array_rd_owner_evict_q$465
+    46/127: $cores[0].array_rd_active_q$464
+    47/127: $cores[0].replay_pending_q$463
+    48/127: $cores[0].early_inv_q$462
+    49/127: $cores[0].allocation_way_q$461
+    50/127: $cores[0].replace_protocol_error_q$489
+    51/127: $cores[0].replace_txn_counter_q$488
+    52/127: $cores[0].replace_txn_q$487
+    53/127: $cores[0].replace_line_addr_q$484
+    54/127: $cores[0].replace_opcode_q$483
+    55/127: $cores[0].replace_state_q$482
+    56/127: $cores[0].early_inv_q$477
+    57/127: $cores[0].allocation_way_q$473
+    58/127: $cores[0].replace_state_q$394
+    59/127: $cores[0].allocation_way_q$391
+    60/127: $cores[0].replace_state_q$387
+    61/127: $cores[0].replace_protocol_error_q$389
+    62/127: $cores[0].replace_opcode_q$388
+    63/127: $cores[0].inv_pending_q$386
+    64/127: $cores[0].early_inv_q$385
+    65/127: $cores[0].replace_protocol_error_q$399
+    66/127: $cores[0].replace_txn_counter_q$398
+    67/127: $cores[0].replace_txn_q$397
+    68/127: $cores[0].replace_line_addr_q$396
+    69/127: $cores[0].replace_opcode_q$395
+    70/127: $cores[0].inv_pending_q$393
+    71/127: $cores[0].early_inv_q$392
+    72/127: $cores[0].snoop_active_q$490
+    73/127: $cores[0].pending_cpu_write_q$486
+    74/127: $cores[0].pending_cpu_addr_q$485
+    75/127: $cores[0].array_rd_owner_evict_q$481
+    76/127: $cores[0].array_rd_active_q$480
+    77/127: $cores[0].replay_pending_q$479
+    78/127: $cores[0].inv_pending_q$478
+    79/127: $cores[0].hit_bypass_started_q$476
+    80/127: $cores[0].store_wdata_q$475
+    81/127: $cores[0].store_wmask_q$474
+    82/127: $cores[0].hit_resp_valid_q$370
+    83/127: $cores[0].hit_resp_valid_q$371
+    84/127: $cores[0].hit_next_txn_id_q$376
+    85/127: $cores[0].hit_bypass_started_q$375
+    86/127: $cores[0].hit_resp_txn_id_q$374
+    87/127: $cores[0].hit_resp_data_q$373
+    88/127: $cores[0].hit_resp_addr_q$372
+    89/127: $cores[0].early_resp_done_q$368
+    90/127: $cores[0].early_resp_valid_q$360
+    91/127: $cores[0].early_resp_valid_q$361
+    92/127: $cores[0].early_resp_txn_id_q$365
+    93/127: $cores[0].early_resp_data_q$364
+    94/127: $cores[0].early_resp_addr_q$363
+    95/127: $cores[0].early_resp_done_q$362
+    96/127: $cores[0].inv_pending_q$356
+    97/127: $cores[0].snoop_start_beat_q$353
+    98/127: $cores[0].replay_pending_q$351
+    99/127: $cores[0].snoop_active_q$519
+   100/127: $cores[0].replace_protocol_error_q$518
+   101/127: $cores[0].replace_txn_counter_q$517
+   102/127: $cores[0].replace_txn_q$516
+   103/127: $cores[0].pending_cpu_write_q$515
+   104/127: $cores[0].pending_cpu_addr_q$514
+   105/127: $cores[0].replace_line_addr_q$513
+   106/127: $cores[0].replace_opcode_q$512
+   107/127: $cores[0].replace_state_q$511
+   108/127: $cores[0].array_rd_owner_evict_q$510
+   109/127: $cores[0].array_rd_active_q$509
+   110/127: $cores[0].early_resp_txn_id_q$508
+   111/127: $cores[0].early_resp_data_q$507
+   112/127: $cores[0].early_resp_addr_q$506
+   113/127: $cores[0].early_resp_done_q$505
+   114/127: $cores[0].early_resp_valid_q$504
+   115/127: $cores[0].snoop_start_beat_q$503
+   116/127: $cores[0].replay_pending_q$502
+   117/127: $cores[0].inv_pending_q$501
+   118/127: $cores[0].early_inv_q$500
+   119/127: $cores[0].hit_next_txn_id_q$499
+   120/127: $cores[0].hit_bypass_started_q$498
+   121/127: $cores[0].hit_resp_txn_id_q$497
+   122/127: $cores[0].hit_resp_data_q$496
+   123/127: $cores[0].hit_resp_addr_q$495
+   124/127: $cores[0].hit_resp_valid_q$494
+   125/127: $cores[0].store_wdata_q$493
+   126/127: $cores[0].store_wmask_q$492
+   127/127: $cores[0].allocation_way_q$491
+Creating decoders for process `\DualL1MesiCluster.$328'.
+     1/9: $cores[0].array_rd_select_evict$332
+     2/9: $cores[0].array_line_rd_addr$331
+     3/9: $cores[0].array_line_rd_valid$330
+     4/9: $cores[0].array_line_rd_valid$333
+     5/9: $cores[0].array_rd_select_evict$335
+     6/9: $cores[0].array_line_rd_addr$334
+     7/9: $cores[0].array_rd_select_evict$338
+     8/9: $cores[0].array_line_rd_addr$337
+     9/9: $cores[0].array_line_rd_valid$336
+Creating decoders for process `\DualL1MesiCluster.$295'.
+     1/1: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$294
+Creating decoders for process `\DualL1MesiCluster.$955'.
+     1/127: $cores[1].replace_state_q$1058
+     2/127: $cores[1].replace_state_q$1056
+     3/127: $cores[1].replace_state_q$1052
+     4/127: $cores[1].early_inv_q$1051
+     5/127: $cores[1].replace_state_q$1054
+     6/127: $cores[1].early_inv_q$1053
+     7/127: $cores[1].replace_state_q$1049
+     8/127: $cores[1].replace_state_q$1046
+     9/127: $cores[1].replace_state_q$1043
+    10/127: $cores[1].replace_state_q$1041
+    11/127: $cores[1].replay_pending_q$1034
+    12/127: $cores[1].replace_state_q$1033
+    13/127: $cores[1].replace_state_q$1036
+    14/127: $cores[1].replay_pending_q$1035
+    15/127: $cores[1].replace_state_q$1025
+    16/127: $cores[1].replace_state_q$1022
+    17/127: $cores[1].replace_protocol_error_q$1024
+    18/127: $cores[1].replace_opcode_q$1023
+    19/127: $cores[1].replace_protocol_error_q$1030
+    20/127: $cores[1].replace_txn_counter_q$1029
+    21/127: $cores[1].replace_txn_q$1028
+    22/127: $cores[1].replace_line_addr_q$1027
+    23/127: $cores[1].replace_opcode_q$1026
+    24/127: $cores[1].replace_protocol_error_q$1067
+    25/127: $cores[1].replace_txn_counter_q$1066
+    26/127: $cores[1].replace_txn_q$1065
+    27/127: $cores[1].replace_line_addr_q$1064
+    28/127: $cores[1].replace_opcode_q$1063
+    29/127: $cores[1].replace_state_q$1062
+    30/127: $cores[1].replay_pending_q$1061
+    31/127: $cores[1].early_inv_q$1060
+    32/127: $cores[1].allocation_way_q$1059
+    33/127: $cores[1].array_rd_active_q$1018
+    34/127: $cores[1].array_rd_active_q$1019
+    35/127: $cores[1].array_rd_owner_evict_q$1020
+    36/127: $cores[1].snoop_active_q$1011
+    37/127: $cores[1].snoop_active_q$1009
+    38/127: $cores[1].snoop_active_q$1079
+    39/127: $cores[1].replace_protocol_error_q$1078
+    40/127: $cores[1].replace_txn_counter_q$1077
+    41/127: $cores[1].replace_txn_q$1076
+    42/127: $cores[1].replace_line_addr_q$1075
+    43/127: $cores[1].replace_opcode_q$1074
+    44/127: $cores[1].replace_state_q$1073
+    45/127: $cores[1].array_rd_owner_evict_q$1072
+    46/127: $cores[1].array_rd_active_q$1071
+    47/127: $cores[1].replay_pending_q$1070
+    48/127: $cores[1].early_inv_q$1069
+    49/127: $cores[1].allocation_way_q$1068
+    50/127: $cores[1].replace_protocol_error_q$1096
+    51/127: $cores[1].replace_txn_counter_q$1095
+    52/127: $cores[1].replace_txn_q$1094
+    53/127: $cores[1].replace_line_addr_q$1091
+    54/127: $cores[1].replace_opcode_q$1090
+    55/127: $cores[1].replace_state_q$1089
+    56/127: $cores[1].early_inv_q$1084
+    57/127: $cores[1].allocation_way_q$1080
+    58/127: $cores[1].replace_state_q$1001
+    59/127: $cores[1].allocation_way_q$998
+    60/127: $cores[1].replace_state_q$994
+    61/127: $cores[1].replace_protocol_error_q$996
+    62/127: $cores[1].replace_opcode_q$995
+    63/127: $cores[1].inv_pending_q$993
+    64/127: $cores[1].early_inv_q$992
+    65/127: $cores[1].replace_protocol_error_q$1006
+    66/127: $cores[1].replace_txn_counter_q$1005
+    67/127: $cores[1].replace_txn_q$1004
+    68/127: $cores[1].replace_line_addr_q$1003
+    69/127: $cores[1].replace_opcode_q$1002
+    70/127: $cores[1].inv_pending_q$1000
+    71/127: $cores[1].early_inv_q$999
+    72/127: $cores[1].snoop_active_q$1097
+    73/127: $cores[1].pending_cpu_write_q$1093
+    74/127: $cores[1].pending_cpu_addr_q$1092
+    75/127: $cores[1].array_rd_owner_evict_q$1088
+    76/127: $cores[1].array_rd_active_q$1087
+    77/127: $cores[1].replay_pending_q$1086
+    78/127: $cores[1].inv_pending_q$1085
+    79/127: $cores[1].hit_bypass_started_q$1083
+    80/127: $cores[1].store_wdata_q$1082
+    81/127: $cores[1].store_wmask_q$1081
+    82/127: $cores[1].hit_resp_valid_q$977
+    83/127: $cores[1].hit_resp_valid_q$978
+    84/127: $cores[1].hit_next_txn_id_q$983
+    85/127: $cores[1].hit_bypass_started_q$982
+    86/127: $cores[1].hit_resp_txn_id_q$981
+    87/127: $cores[1].hit_resp_data_q$980
+    88/127: $cores[1].hit_resp_addr_q$979
+    89/127: $cores[1].early_resp_done_q$975
+    90/127: $cores[1].early_resp_valid_q$967
+    91/127: $cores[1].early_resp_valid_q$968
+    92/127: $cores[1].early_resp_txn_id_q$972
+    93/127: $cores[1].early_resp_data_q$971
+    94/127: $cores[1].early_resp_addr_q$970
+    95/127: $cores[1].early_resp_done_q$969
+    96/127: $cores[1].inv_pending_q$963
+    97/127: $cores[1].snoop_start_beat_q$960
+    98/127: $cores[1].replay_pending_q$958
+    99/127: $cores[1].snoop_active_q$1126
+   100/127: $cores[1].replace_protocol_error_q$1125
+   101/127: $cores[1].replace_txn_counter_q$1124
+   102/127: $cores[1].replace_txn_q$1123
+   103/127: $cores[1].pending_cpu_write_q$1122
+   104/127: $cores[1].pending_cpu_addr_q$1121
+   105/127: $cores[1].replace_line_addr_q$1120
+   106/127: $cores[1].replace_opcode_q$1119
+   107/127: $cores[1].replace_state_q$1118
+   108/127: $cores[1].array_rd_owner_evict_q$1117
+   109/127: $cores[1].array_rd_active_q$1116
+   110/127: $cores[1].early_resp_txn_id_q$1115
+   111/127: $cores[1].early_resp_data_q$1114
+   112/127: $cores[1].early_resp_addr_q$1113
+   113/127: $cores[1].early_resp_done_q$1112
+   114/127: $cores[1].early_resp_valid_q$1111
+   115/127: $cores[1].snoop_start_beat_q$1110
+   116/127: $cores[1].replay_pending_q$1109
+   117/127: $cores[1].inv_pending_q$1108
+   118/127: $cores[1].early_inv_q$1107
+   119/127: $cores[1].hit_next_txn_id_q$1106
+   120/127: $cores[1].hit_bypass_started_q$1105
+   121/127: $cores[1].hit_resp_txn_id_q$1104
+   122/127: $cores[1].hit_resp_data_q$1103
+   123/127: $cores[1].hit_resp_addr_q$1102
+   124/127: $cores[1].hit_resp_valid_q$1101
+   125/127: $cores[1].store_wdata_q$1100
+   126/127: $cores[1].store_wmask_q$1099
+   127/127: $cores[1].allocation_way_q$1098
+Creating decoders for process `\DualL1MesiCluster.$266'.
+     1/1: $cores[0].replacement_snoop_available$270
+Creating decoders for process `\DualL1MesiCluster.$935'.
+     1/9: $cores[1].array_rd_select_evict$939
+     2/9: $cores[1].array_line_rd_addr$938
+     3/9: $cores[1].array_line_rd_valid$937
+     4/9: $cores[1].array_line_rd_valid$940
+     5/9: $cores[1].array_rd_select_evict$942
+     6/9: $cores[1].array_line_rd_addr$941
+     7/9: $cores[1].array_rd_select_evict$945
+     8/9: $cores[1].array_line_rd_addr$944
+     9/9: $cores[1].array_line_rd_valid$943
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$902'.
+Removing empty process `DualL1MesiCluster.$902'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1214'.
+Removing empty process `DualL1MesiCluster.$1214'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$873'.
+Removing empty process `DualL1MesiCluster.$873'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1216'.
+Removing empty process `DualL1MesiCluster.$1216'.
+Found and cleaned up 23 empty switches in `\DualL1MesiCluster.$1136'.
+Removing empty process `DualL1MesiCluster.$1136'.
+Found and cleaned up 23 empty switches in `\DualL1MesiCluster.$529'.
+Removing empty process `DualL1MesiCluster.$529'.
+Found and cleaned up 61 empty switches in `\DualL1MesiCluster.$348'.
+Removing empty process `DualL1MesiCluster.$348'.
+Found and cleaned up 5 empty switches in `\DualL1MesiCluster.$328'.
+Removing empty process `DualL1MesiCluster.$328'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$295'.
+Removing empty process `DualL1MesiCluster.$295'.
+Found and cleaned up 61 empty switches in `\DualL1MesiCluster.$955'.
+Removing empty process `DualL1MesiCluster.$955'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$266'.
+Removing empty process `DualL1MesiCluster.$266'.
+Found and cleaned up 5 empty switches in `\DualL1MesiCluster.$935'.
+Removing empty process `DualL1MesiCluster.$935'.
+Cleaned up 184 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+<suppressed ~152 debug messages>
+
+2. Executing CUTPOINT pass.
+Removing cell DualL1MesiCluster.request_arbiter, making all cell outputs cutpoints.
+Removing cell DualL1MesiCluster.cores[1].l1_array, making all cell outputs cutpoints.
+Removing cell DualL1MesiCluster.cores[1].l1_controller, making all cell outputs cutpoints.
+Removing cell DualL1MesiCluster.cores[0].l1_array, making all cell outputs cutpoints.
+Removing cell DualL1MesiCluster.cores[0].l1_controller, making all cell outputs cutpoints.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \DualL1MesiCluster
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \DualL1MesiCluster
+Removed 0 unused modules.
+Module DualL1MesiCluster directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module DualL1MesiCluster...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module DualL1MesiCluster...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 208 unused cells and 1644 unused wires.
+<suppressed ~434 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1864 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1605 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1585 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1579 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1577 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1575 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+<suppressed ~867 debug messages>
+Removed a total of 289 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$824: \cores[0].early_inv_q -> 1'0
+      Replacing known input bits on port A of cell $procmux$2204: \cores[1].early_inv_q -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2941.
+    dead port 1/2 on $mux $procmux$2944.
+    dead port 1/2 on $mux $procmux$1856.
+    dead port 1/2 on $mux $procmux$1848.
+    dead port 1/2 on $mux $procmux$1840.
+    dead port 1/2 on $mux $procmux$1832.
+    dead port 1/2 on $mux $procmux$1824.
+    dead port 1/2 on $mux $procmux$1816.
+    dead port 1/2 on $mux $procmux$1808.
+    dead port 1/2 on $mux $procmux$1800.
+    dead port 1/2 on $mux $procmux$1792.
+    dead port 2/2 on $mux $procmux$1789.
+    dead port 1/2 on $mux $procmux$1782.
+    dead port 2/2 on $mux $procmux$1779.
+    dead port 1/2 on $mux $procmux$1772.
+    dead port 2/2 on $mux $procmux$1769.
+    dead port 1/2 on $mux $procmux$1762.
+    dead port 2/2 on $mux $procmux$1759.
+    dead port 1/2 on $mux $procmux$1752.
+    dead port 2/2 on $mux $procmux$1749.
+    dead port 1/2 on $mux $procmux$1742.
+    dead port 2/2 on $mux $procmux$1739.
+    dead port 1/2 on $mux $procmux$1732.
+    dead port 2/2 on $mux $procmux$1729.
+    dead port 1/2 on $mux $procmux$1722.
+    dead port 2/2 on $mux $procmux$1719.
+    dead port 2/2 on $mux $procmux$1717.
+    dead port 1/2 on $mux $procmux$1709.
+    dead port 2/2 on $mux $procmux$1706.
+    dead port 2/2 on $mux $procmux$1704.
+    dead port 1/2 on $mux $procmux$1964.
+    dead port 1/2 on $mux $procmux$2640.
+    dead port 1/2 on $mux $procmux$1696.
+    dead port 2/2 on $mux $procmux$1693.
+    dead port 2/2 on $mux $procmux$1691.
+    dead port 1/2 on $mux $procmux$2626.
+    dead port 1/2 on $mux $procmux$1683.
+    dead port 2/2 on $mux $procmux$1680.
+    dead port 2/2 on $mux $procmux$1678.
+    dead port 1/2 on $mux $procmux$1957.
+    dead port 1/2 on $mux $procmux$2623.
+    dead port 1/2 on $mux $procmux$2620.
+    dead port 1/2 on $mux $procmux$1670.
+    dead port 2/2 on $mux $procmux$1667.
+    dead port 2/2 on $mux $procmux$1665.
+    dead port 1/2 on $mux $procmux$2734.
+    dead port 1/2 on $mux $procmux$2606.
+    dead port 1/2 on $mux $procmux$2603.
+    dead port 1/2 on $mux $procmux$2881.
+    dead port 1/2 on $mux $procmux$2878.
+    dead port 1/2 on $mux $procmux$1647.
+    dead port 2/2 on $mux $procmux$1644.
+    dead port 1/2 on $mux $procmux$2961.
+    dead port 1/2 on $mux $procmux$1629.
+    dead port 1/2 on $mux $procmux$1621.
+    dead port 1/2 on $mux $procmux$1613.
+    dead port 1/2 on $mux $procmux$1605.
+    dead port 1/2 on $mux $procmux$1597.
+    dead port 1/2 on $mux $procmux$1589.
+    dead port 1/2 on $mux $procmux$1581.
+    dead port 1/2 on $mux $procmux$2969.
+    dead port 1/2 on $mux $procmux$1564.
+    dead port 1/2 on $mux $procmux$1561.
+    dead port 1/2 on $mux $procmux$1555.
+    dead port 1/2 on $mux $procmux$1552.
+    dead port 1/2 on $mux $procmux$1546.
+    dead port 1/2 on $mux $procmux$1543.
+    dead port 1/2 on $mux $procmux$1537.
+    dead port 1/2 on $mux $procmux$1534.
+    dead port 1/2 on $mux $procmux$1528.
+    dead port 1/2 on $mux $procmux$1525.
+    dead port 1/2 on $mux $procmux$1519.
+    dead port 1/2 on $mux $procmux$1516.
+    dead port 1/2 on $mux $procmux$1510.
+    dead port 1/2 on $mux $procmux$1507.
+    dead port 1/2 on $mux $procmux$1501.
+    dead port 1/2 on $mux $procmux$1498.
+    dead port 1/2 on $mux $procmux$1492.
+    dead port 1/2 on $mux $procmux$1489.
+    dead port 1/2 on $mux $procmux$1483.
+    dead port 1/2 on $mux $procmux$1480.
+    dead port 1/2 on $mux $procmux$1474.
+    dead port 1/2 on $mux $procmux$1471.
+    dead port 1/2 on $mux $procmux$1465.
+    dead port 1/2 on $mux $procmux$1462.
+    dead port 1/2 on $mux $procmux$1459.
+    dead port 1/2 on $mux $procmux$1455.
+    dead port 1/2 on $mux $procmux$1452.
+    dead port 1/2 on $mux $procmux$1449.
+    dead port 1/2 on $mux $procmux$1444.
+    dead port 1/2 on $mux $procmux$1441.
+    dead port 1/2 on $mux $procmux$1438.
+    dead port 1/2 on $mux $procmux$1432.
+    dead port 1/2 on $mux $procmux$1429.
+    dead port 1/2 on $mux $procmux$1426.
+    dead port 1/2 on $mux $procmux$1420.
+    dead port 1/2 on $mux $procmux$1417.
+    dead port 1/2 on $mux $procmux$1414.
+    dead port 1/2 on $mux $procmux$1412.
+    dead port 1/2 on $mux $procmux$2977.
+    dead port 1/2 on $mux $procmux$2985.
+    dead port 1/2 on $mux $procmux$2993.
+    dead port 1/2 on $mux $procmux$1387.
+    dead port 1/2 on $mux $procmux$1384.
+    dead port 1/2 on $mux $procmux$1381.
+    dead port 1/2 on $mux $procmux$1373.
+    dead port 1/2 on $mux $procmux$1370.
+    dead port 1/2 on $mux $procmux$1367.
+    dead port 1/2 on $mux $procmux$1354.
+    dead port 1/2 on $mux $procmux$1351.
+    dead port 1/2 on $mux $procmux$1348.
+    dead port 1/2 on $mux $procmux$2600.
+    dead port 2/2 on $mux $procmux$2598.
+    dead port 1/2 on $mux $procmux$1326.
+    dead port 1/2 on $mux $procmux$1323.
+    dead port 1/2 on $mux $procmux$1320.
+    dead port 1/2 on $mux $procmux$2731.
+    dead port 1/2 on $mux $procmux$1306.
+    dead port 1/2 on $mux $procmux$1303.
+    dead port 1/2 on $mux $procmux$1300.
+    dead port 1/2 on $mux $procmux$1286.
+    dead port 1/2 on $mux $procmux$1283.
+    dead port 1/2 on $mux $procmux$1280.
+    dead port 1/2 on $mux $procmux$2584.
+    dead port 1/2 on $mux $procmux$1266.
+    dead port 1/2 on $mux $procmux$1263.
+    dead port 1/2 on $mux $procmux$1260.
+    dead port 1/2 on $mux $procmux$2581.
+    dead port 1/2 on $mux $procmux$1246.
+    dead port 1/2 on $mux $procmux$1243.
+    dead port 1/2 on $mux $procmux$1240.
+    dead port 1/2 on $mux $procmux$2578.
+    dead port 1/2 on $mux $procmux$1226.
+    dead port 1/2 on $mux $procmux$1223.
+    dead port 1/2 on $mux $procmux$1220.
+    dead port 2/2 on $mux $procmux$1218.
+    dead port 2/2 on $mux $procmux$2576.
+    dead port 1/2 on $mux $procmux$1204.
+    dead port 1/2 on $mux $procmux$1201.
+    dead port 1/2 on $mux $procmux$1198.
+    dead port 2/2 on $mux $procmux$1196.
+    dead port 1/2 on $mux $procmux$2728.
+    dead port 1/2 on $mux $procmux$1182.
+    dead port 1/2 on $mux $procmux$1179.
+    dead port 1/2 on $mux $procmux$1176.
+    dead port 2/2 on $mux $procmux$1174.
+    dead port 1/2 on $mux $procmux$1160.
+    dead port 1/2 on $mux $procmux$1157.
+    dead port 1/2 on $mux $procmux$1154.
+    dead port 2/2 on $mux $procmux$1152.
+    dead port 1/2 on $mux $procmux$2562.
+    dead port 1/2 on $mux $procmux$1138.
+    dead port 1/2 on $mux $procmux$1135.
+    dead port 1/2 on $mux $procmux$1132.
+    dead port 2/2 on $mux $procmux$1130.
+    dead port 1/2 on $mux $procmux$2559.
+    dead port 1/2 on $mux $procmux$1116.
+    dead port 1/2 on $mux $procmux$1113.
+    dead port 1/2 on $mux $procmux$1110.
+    dead port 2/2 on $mux $procmux$1108.
+    dead port 1/2 on $mux $procmux$2556.
+    dead port 2/2 on $mux $procmux$1106.
+    dead port 2/2 on $mux $procmux$2554.
+    dead port 1/2 on $mux $procmux$1090.
+    dead port 1/2 on $mux $procmux$1087.
+    dead port 1/2 on $mux $procmux$1084.
+    dead port 2/2 on $mux $procmux$1082.
+    dead port 1/2 on $mux $procmux$2540.
+    dead port 2/2 on $mux $procmux$1080.
+    dead port 1/2 on $mux $procmux$2537.
+    dead port 1/2 on $mux $procmux$2534.
+    dead port 2/2 on $mux $procmux$2532.
+    dead port 1/2 on $mux $procmux$1064.
+    dead port 1/2 on $mux $procmux$1061.
+    dead port 1/2 on $mux $procmux$1058.
+    dead port 2/2 on $mux $procmux$1056.
+    dead port 2/2 on $mux $procmux$1054.
+    dead port 1/2 on $mux $procmux$2518.
+    dead port 1/2 on $mux $procmux$2515.
+    dead port 1/2 on $mux $procmux$1038.
+    dead port 1/2 on $mux $procmux$1035.
+    dead port 1/2 on $mux $procmux$1032.
+    dead port 2/2 on $mux $procmux$1030.
+    dead port 1/2 on $mux $procmux$2512.
+    dead port 1/2 on $mux $procmux$1016.
+    dead port 1/2 on $mux $procmux$1013.
+    dead port 1/2 on $mux $procmux$1010.
+    dead port 2/2 on $mux $procmux$1008.
+    dead port 2/2 on $mux $procmux$2510.
+    dead port 1/2 on $mux $procmux$996.
+    dead port 1/2 on $mux $procmux$993.
+    dead port 1/2 on $mux $procmux$990.
+    dead port 2/2 on $mux $procmux$988.
+    dead port 1/2 on $mux $procmux$976.
+    dead port 1/2 on $mux $procmux$973.
+    dead port 1/2 on $mux $procmux$970.
+    dead port 2/2 on $mux $procmux$968.
+    dead port 2/2 on $mux $procmux$966.
+    dead port 1/2 on $mux $procmux$954.
+    dead port 1/2 on $mux $procmux$951.
+    dead port 1/2 on $mux $procmux$948.
+    dead port 2/2 on $mux $procmux$946.
+    dead port 1/2 on $mux $procmux$2496.
+    dead port 2/2 on $mux $procmux$944.
+    dead port 1/2 on $mux $procmux$932.
+    dead port 1/2 on $mux $procmux$929.
+    dead port 1/2 on $mux $procmux$926.
+    dead port 2/2 on $mux $procmux$924.
+    dead port 1/2 on $mux $procmux$2493.
+    dead port 1/2 on $mux $procmux$914.
+    dead port 1/2 on $mux $procmux$911.
+    dead port 1/2 on $mux $procmux$908.
+    dead port 2/2 on $mux $procmux$906.
+    dead port 1/2 on $mux $procmux$2490.
+    dead port 1/2 on $mux $procmux$897.
+    dead port 1/2 on $mux $procmux$894.
+    dead port 1/2 on $mux $procmux$891.
+    dead port 2/2 on $mux $procmux$889.
+    dead port 2/2 on $mux $procmux$2488.
+    dead port 1/2 on $mux $procmux$881.
+    dead port 1/2 on $mux $procmux$878.
+    dead port 1/2 on $mux $procmux$875.
+    dead port 2/2 on $mux $procmux$873.
+    dead port 1/2 on $mux $procmux$866.
+    dead port 1/2 on $mux $procmux$863.
+    dead port 1/2 on $mux $procmux$860.
+    dead port 2/2 on $mux $procmux$858.
+    dead port 2/2 on $mux $procmux$2486.
+    dead port 1/2 on $mux $procmux$851.
+    dead port 1/2 on $mux $procmux$848.
+    dead port 1/2 on $mux $procmux$845.
+    dead port 2/2 on $mux $procmux$843.
+    dead port 1/2 on $mux $procmux$836.
+    dead port 1/2 on $mux $procmux$833.
+    dead port 1/2 on $mux $procmux$830.
+    dead port 2/2 on $mux $procmux$828.
+    dead port 2/2 on $mux $procmux$826.
+    dead port 1/2 on $mux $procmux$819.
+    dead port 1/2 on $mux $procmux$816.
+    dead port 1/2 on $mux $procmux$813.
+    dead port 2/2 on $mux $procmux$811.
+    dead port 2/2 on $mux $procmux$809.
+    dead port 1/2 on $mux $procmux$802.
+    dead port 1/2 on $mux $procmux$799.
+    dead port 1/2 on $mux $procmux$796.
+    dead port 2/2 on $mux $procmux$794.
+    dead port 1/2 on $mux $procmux$789.
+    dead port 1/2 on $mux $procmux$786.
+    dead port 1/2 on $mux $procmux$783.
+    dead port 2/2 on $mux $procmux$781.
+    dead port 1/2 on $mux $procmux$2470.
+    dead port 1/2 on $mux $procmux$741.
+    dead port 1/2 on $mux $procmux$736.
+    dead port 1/2 on $mux $procmux$3001.
+    dead port 1/2 on $mux $procmux$3009.
+    dead port 1/2 on $mux $procmux$710.
+    dead port 1/2 on $mux $procmux$2467.
+    dead port 1/2 on $mux $procmux$697.
+    dead port 1/2 on $mux $procmux$2464.
+    dead port 1/2 on $mux $procmux$684.
+    dead port 1/2 on $mux $procmux$673.
+    dead port 1/2 on $mux $procmux$663.
+    dead port 2/2 on $mux $procmux$2462.
+    dead port 1/2 on $mux $procmux$653.
+    dead port 1/2 on $mux $procmux$642.
+    dead port 2/2 on $mux $procmux$639.
+    dead port 2/2 on $mux $procmux$2460.
+    dead port 1/2 on $mux $procmux$629.
+    dead port 2/2 on $mux $procmux$626.
+    dead port 1/2 on $mux $procmux$2872.
+    dead port 1/2 on $mux $procmux$2869.
+    dead port 2/2 on $mux $procmux$3024.
+    dead port 1/2 on $mux $procmux$603.
+    dead port 2/2 on $mux $procmux$600.
+    dead port 1/2 on $mux $procmux$2753.
+    dead port 1/2 on $mux $procmux$590.
+    dead port 2/2 on $mux $procmux$587.
+    dead port 1/2 on $mux $procmux$577.
+    dead port 1/2 on $mux $procmux$2444.
+    dead port 1/2 on $mux $procmux$2441.
+    dead port 1/2 on $mux $procmux$560.
+    dead port 2/2 on $mux $procmux$557.
+    dead port 1/2 on $mux $procmux$2438.
+    dead port 1/2 on $mux $procmux$548.
+    dead port 2/2 on $mux $procmux$545.
+    dead port 2/2 on $mux $procmux$2436.
+    dead port 1/2 on $mux $procmux$536.
+    dead port 2/2 on $mux $procmux$533.
+    dead port 1/2 on $mux $procmux$524.
+    dead port 2/2 on $mux $procmux$521.
+    dead port 2/2 on $mux $procmux$2434.
+    dead port 1/2 on $mux $procmux$512.
+    dead port 2/2 on $mux $procmux$509.
+    dead port 2/2 on $mux $procmux$507.
+    dead port 1/2 on $mux $procmux$498.
+    dead port 2/2 on $mux $procmux$495.
+    dead port 1/2 on $mux $procmux$2706.
+    dead port 2/2 on $mux $procmux$493.
+    dead port 1/2 on $mux $procmux$484.
+    dead port 2/2 on $mux $procmux$481.
+    dead port 1/2 on $mux $procmux$473.
+    dead port 2/2 on $mux $procmux$470.
+    dead port 1/2 on $mux $procmux$2703.
+    dead port 1/2 on $mux $procmux$462.
+    dead port 2/2 on $mux $procmux$459.
+    dead port 1/2 on $mux $procmux$2418.
+    dead port 1/2 on $mux $procmux$451.
+    dead port 2/2 on $mux $procmux$448.
+    dead port 1/2 on $mux $procmux$2415.
+    dead port 2/2 on $mux $procmux$446.
+    dead port 1/2 on $mux $procmux$439.
+    dead port 2/2 on $mux $procmux$436.
+    dead port 1/2 on $mux $procmux$2412.
+    dead port 2/2 on $mux $procmux$434.
+    dead port 1/2 on $mux $procmux$427.
+    dead port 2/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$2410.
+    dead port 2/2 on $mux $procmux$422.
+    dead port 1/2 on $mux $procmux$414.
+    dead port 2/2 on $mux $procmux$411.
+    dead port 1/2 on $mux $procmux$2700.
+    dead port 1/2 on $mux $procmux$405.
+    dead port 2/2 on $mux $procmux$402.
+    dead port 1/2 on $mux $procmux$3027.
+    dead port 1/2 on $mux $procmux$361.
+    dead port 1/2 on $mux $procmux$356.
+    dead port 1/2 on $mux $procmux$2863.
+    dead port 1/2 on $mux $procmux$2860.
+    dead port 1/2 on $mux $procmux$330.
+    dead port 1/2 on $mux $procmux$2396.
+    dead port 1/2 on $mux $procmux$317.
+    dead port 1/2 on $mux $procmux$2393.
+    dead port 1/2 on $mux $procmux$304.
+    dead port 1/2 on $mux $procmux$293.
+    dead port 1/2 on $mux $procmux$283.
+    dead port 1/2 on $mux $procmux$2390.
+    dead port 1/2 on $mux $procmux$273.
+    dead port 2/2 on $mux $procmux$2388.
+    dead port 1/2 on $mux $procmux$262.
+    dead port 2/2 on $mux $procmux$259.
+    dead port 1/2 on $mux $procmux$249.
+    dead port 2/2 on $mux $procmux$246.
+    dead port 1/2 on $mux $procmux$2376.
+    dead port 1/2 on $mux $procmux$2373.
+    dead port 1/2 on $mux $procmux$2370.
+    dead port 1/2 on $mux $procmux$223.
+    dead port 2/2 on $mux $procmux$220.
+    dead port 2/2 on $mux $procmux$2368.
+    dead port 1/2 on $mux $procmux$210.
+    dead port 2/2 on $mux $procmux$207.
+    dead port 1/2 on $mux $procmux$2750.
+    dead port 1/2 on $mux $procmux$197.
+    dead port 1/2 on $mux $procmux$2356.
+    dead port 1/2 on $mux $procmux$2353.
+    dead port 1/2 on $mux $procmux$180.
+    dead port 2/2 on $mux $procmux$177.
+    dead port 1/2 on $mux $procmux$2350.
+    dead port 1/2 on $mux $procmux$168.
+    dead port 2/2 on $mux $procmux$165.
+    dead port 2/2 on $mux $procmux$2348.
+    dead port 1/2 on $mux $procmux$156.
+    dead port 2/2 on $mux $procmux$153.
+    dead port 1/2 on $mux $procmux$2686.
+    dead port 1/2 on $mux $procmux$144.
+    dead port 2/2 on $mux $procmux$141.
+    dead port 2/2 on $mux $procmux$2346.
+    dead port 1/2 on $mux $procmux$132.
+    dead port 2/2 on $mux $procmux$129.
+    dead port 2/2 on $mux $procmux$127.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 2/2 on $mux $procmux$115.
+    dead port 1/2 on $mux $procmux$2334.
+    dead port 2/2 on $mux $procmux$113.
+    dead port 1/2 on $mux $procmux$104.
+    dead port 2/2 on $mux $procmux$101.
+    dead port 1/2 on $mux $procmux$2331.
+    dead port 1/2 on $mux $procmux$93.
+    dead port 2/2 on $mux $procmux$90.
+    dead port 1/2 on $mux $procmux$2328.
+    dead port 1/2 on $mux $procmux$82.
+    dead port 2/2 on $mux $procmux$79.
+    dead port 2/2 on $mux $procmux$2326.
+    dead port 1/2 on $mux $procmux$71.
+    dead port 2/2 on $mux $procmux$68.
+    dead port 1/2 on $mux $procmux$2683.
+    dead port 2/2 on $mux $procmux$66.
+    dead port 1/2 on $mux $procmux$59.
+    dead port 2/2 on $mux $procmux$56.
+    dead port 2/2 on $mux $procmux$2324.
+    dead port 2/2 on $mux $procmux$54.
+    dead port 1/2 on $mux $procmux$47.
+    dead port 2/2 on $mux $procmux$44.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 1/2 on $mux $procmux$34.
+    dead port 2/2 on $mux $procmux$31.
+    dead port 1/2 on $mux $procmux$2312.
+    dead port 1/2 on $mux $procmux$25.
+    dead port 2/2 on $mux $procmux$22.
+    dead port 1/2 on $mux $procmux$2309.
+    dead port 1/2 on $mux $procmux$2306.
+    dead port 2/2 on $mux $procmux$2304.
+    dead port 1/2 on $mux $procmux$2680.
+    dead port 1/2 on $mux $procmux$2761.
+    dead port 1/2 on $mux $procmux$2764.
+    dead port 1/2 on $mux $procmux$2767.
+    dead port 2/2 on $mux $procmux$3045.
+    dead port 2/2 on $mux $procmux$3047.
+    dead port 1/2 on $mux $procmux$3050.
+    dead port 1/2 on $mux $procmux$2294.
+    dead port 1/2 on $mux $procmux$2291.
+    dead port 1/2 on $mux $procmux$2288.
+    dead port 1/2 on $mux $procmux$1950.
+    dead port 2/2 on $mux $procmux$3058.
+    dead port 2/2 on $mux $procmux$3060.
+    dead port 1/2 on $mux $procmux$3063.
+    dead port 2/2 on $mux $procmux$2286.
+    dead port 1/2 on $mux $procmux$2277.
+    dead port 2/2 on $mux $procmux$3071.
+    dead port 2/2 on $mux $procmux$3073.
+    dead port 1/2 on $mux $procmux$3076.
+    dead port 1/2 on $mux $procmux$2274.
+    dead port 1/2 on $mux $procmux$2271.
+    dead port 2/2 on $mux $procmux$2269.
+    dead port 1/2 on $mux $procmux$2747.
+    dead port 1/2 on $mux $procmux$2261.
+    dead port 1/2 on $mux $procmux$1943.
+    dead port 2/2 on $mux $procmux$3084.
+    dead port 1/2 on $mux $procmux$2258.
+    dead port 1/2 on $mux $procmux$2896.
+    dead port 2/2 on $mux $procmux$3086.
+    dead port 1/2 on $mux $procmux$3089.
+    dead port 1/2 on $mux $procmux$2255.
+    dead port 2/2 on $mux $procmux$2253.
+    dead port 1/2 on $mux $procmux$2666.
+    dead port 1/2 on $mux $procmux$2246.
+    dead port 1/2 on $mux $procmux$2243.
+    dead port 1/2 on $mux $procmux$2240.
+    dead port 2/2 on $mux $procmux$2238.
+    dead port 1/2 on $mux $procmux$2890.
+    dead port 1/2 on $mux $procmux$2887.
+    dead port 1/2 on $mux $procmux$2663.
+    dead port 2/2 on $mux $procmux$3097.
+    dead port 2/2 on $mux $procmux$3099.
+    dead port 1/2 on $mux $procmux$3102.
+    dead port 2/2 on $mux $procmux$3109.
+    dead port 1/2 on $mux $procmux$3112.
+    dead port 1/2 on $mux $procmux$2231.
+    dead port 2/2 on $mux $procmux$3119.
+    dead port 1/2 on $mux $procmux$3122.
+    dead port 2/2 on $mux $procmux$3129.
+    dead port 1/2 on $mux $procmux$3132.
+    dead port 2/2 on $mux $procmux$3139.
+    dead port 1/2 on $mux $procmux$3142.
+    dead port 1/2 on $mux $procmux$2228.
+    dead port 1/2 on $mux $procmux$2225.
+    dead port 2/2 on $mux $procmux$2223.
+    dead port 1/2 on $mux $procmux$2660.
+    dead port 1/2 on $mux $procmux$1936.
+    dead port 1/2 on $mux $procmux$2216.
+    dead port 1/2 on $mux $procmux$1933.
+    dead port 1/2 on $mux $procmux$2213.
+    dead port 1/2 on $mux $procmux$2792.
+    dead port 1/2 on $mux $procmux$2210.
+    dead port 1/2 on $mux $procmux$2794.
+    dead port 2/2 on $mux $procmux$2208.
+    dead port 2/2 on $mux $procmux$2206.
+    dead port 1/2 on $mux $procmux$2797.
+    dead port 1/2 on $mux $procmux$2199.
+    dead port 1/2 on $mux $procmux$2196.
+    dead port 1/2 on $mux $procmux$2193.
+    dead port 2/2 on $mux $procmux$2191.
+    dead port 2/2 on $mux $procmux$2189.
+    dead port 1/2 on $mux $procmux$2182.
+    dead port 1/2 on $mux $procmux$2179.
+    dead port 1/2 on $mux $procmux$2176.
+    dead port 2/2 on $mux $procmux$2174.
+    dead port 1/2 on $mux $procmux$2646.
+    dead port 1/2 on $mux $procmux$2169.
+    dead port 1/2 on $mux $procmux$1894.
+    dead port 1/2 on $mux $procmux$2166.
+    dead port 1/2 on $mux $procmux$1928.
+    dead port 1/2 on $mux $procmux$2163.
+    dead port 2/2 on $mux $procmux$2161.
+    dead port 1/2 on $mux $procmux$2643.
+    dead port 1/2 on $mux $procmux$2935.
+    dead port 1/2 on $mux $procmux$1877.
+    dead port 1/2 on $mux $procmux$1922.
+    dead port 1/2 on $mux $procmux$2800.
+    dead port 2/2 on $mux $procmux$3149.
+    dead port 1/2 on $mux $procmux$3152.
+    dead port 2/2 on $mux $procmux$3159.
+    dead port 1/2 on $mux $procmux$3162.
+    dead port 2/2 on $mux $procmux$3169.
+    dead port 1/2 on $mux $procmux$3172.
+    dead port 1/2 on $mux $procmux$3180.
+    dead port 1/2 on $mux $procmux$3188.
+    dead port 1/2 on $mux $procmux$3196.
+    dead port 1/2 on $mux $procmux$3204.
+    dead port 1/2 on $mux $procmux$3212.
+    dead port 1/2 on $mux $procmux$3220.
+    dead port 1/2 on $mux $procmux$3228.
+    dead port 1/2 on $mux $procmux$3236.
+    dead port 1/2 on $mux $procmux$2854.
+    dead port 1/2 on $mux $procmux$2851.
+    dead port 1/2 on $mux $procmux$3257.
+    dead port 1/2 on $mux $procmux$3260.
+    dead port 1/2 on $mux $procmux$2899.
+    dead port 1/2 on $mux $procmux$3267.
+    dead port 1/2 on $mux $procmux$3274.
+    dead port 1/2 on $mux $procmux$2806.
+    dead port 1/2 on $mux $procmux$2809.
+    dead port 1/2 on $mux $procmux$2905.
+    dead port 1/2 on $mux $procmux$3281.
+    dead port 1/2 on $mux $procmux$3288.
+    dead port 1/2 on $mux $procmux$2137.
+    dead port 1/2 on $mux $procmux$2812.
+    dead port 1/2 on $mux $procmux$3295.
+    dead port 1/2 on $mux $procmux$2131.
+    dead port 1/2 on $mux $procmux$2125.
+    dead port 1/2 on $mux $procmux$2123.
+    dead port 1/2 on $mux $procmux$2818.
+    dead port 1/2 on $mux $procmux$2821.
+    dead port 1/2 on $mux $procmux$3302.
+    dead port 1/2 on $mux $procmux$3520.
+    dead port 1/2 on $mux $procmux$3514.
+    dead port 1/2 on $mux $procmux$3308.
+    dead port 1/2 on $mux $procmux$3313.
+    dead port 1/2 on $mux $procmux$3316.
+    dead port 1/2 on $mux $procmux$2908.
+    dead port 1/2 on $mux $procmux$3508.
+    dead port 1/2 on $mux $procmux$3506.
+    dead port 1/2 on $mux $procmux$3323.
+    dead port 1/2 on $mux $procmux$2824.
+    dead port 1/2 on $mux $procmux$3330.
+    dead port 1/2 on $mux $procmux$3337.
+    dead port 1/2 on $mux $procmux$3344.
+    dead port 1/2 on $mux $procmux$2829.
+    dead port 1/2 on $mux $procmux$3351.
+    dead port 1/2 on $mux $procmux$3494.
+    dead port 1/2 on $mux $procmux$3492.
+    dead port 1/2 on $mux $procmux$2914.
+    dead port 1/2 on $mux $procmux$2111.
+    dead port 1/2 on $mux $procmux$2109.
+    dead port 1/2 on $mux $procmux$2917.
+    dead port 1/2 on $mux $procmux$2923.
+    dead port 1/2 on $mux $procmux$1915.
+    dead port 1/2 on $mux $procmux$2832.
+    dead port 1/2 on $mux $procmux$2835.
+    dead port 1/2 on $mux $procmux$1887.
+    dead port 1/2 on $mux $procmux$2926.
+    dead port 1/2 on $mux $procmux$2839.
+    dead port 1/2 on $mux $procmux$1908.
+    dead port 1/2 on $mux $procmux$1988.
+    dead port 1/2 on $mux $procmux$2932.
+    dead port 1/2 on $mux $procmux$1880.
+    dead port 1/2 on $mux $procmux$1977.
+    dead port 1/2 on $mux $procmux$1901.
+    dead port 1/2 on $mux $procmux$1971.
+    dead port 1/2 on $mux $procmux$3357.
+    dead port 1/2 on $mux $procmux$2845.
+    dead port 1/2 on $mux $procmux$2842.
+    dead port 1/2 on $mux $procmux$3368.
+Removed 562 multiplexer ports.
+<suppressed ~1100 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+    New ctrl vector for $pmux cell $procmux$1076: $auto$opt_reduce.cc:137:opt_pmux$3794
+    New ctrl vector for $pmux cell $procmux$1675: $auto$opt_reduce.cc:137:opt_pmux$3796
+    New ctrl vector for $pmux cell $procmux$1050: { $procmux$1689_CMP $auto$opt_reduce.cc:137:opt_pmux$3798 }
+    New ctrl vector for $pmux cell $procmux$3055: $auto$opt_reduce.cc:137:opt_pmux$3800
+    New ctrl vector for $pmux cell $procmux$2456: $auto$opt_reduce.cc:137:opt_pmux$3802
+    New ctrl vector for $pmux cell $procmux$1662: $auto$opt_reduce.cc:137:opt_pmux$3804
+    New ctrl vector for $pmux cell $procmux$2430: { $procmux$2483_CMP $auto$opt_reduce.cc:137:opt_pmux$3806 }
+    New ctrl vector for $pmux cell $procmux$3042: $auto$opt_reduce.cc:137:opt_pmux$3808
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3807: { $procmux$2485_CMP $procmux$2484_CMP $procmux$2483_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3795: { $procmux$1716_CMP $procmux$1689_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3799: { $procmux$2485_CMP $procmux$2484_CMP $procmux$2483_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3803: { $procmux$1716_CMP $procmux$1689_CMP }
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 14 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1019 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1002 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1000 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 998 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 0 unused cells and 858 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~530 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 998 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$895 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$874 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$288 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$267 ($mod).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$69 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$70 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$101 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$105 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$108 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$111 ($add).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$145 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$414 ($add).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$545 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$547 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$676 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$677 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$708 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$712 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$715 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$718 ($add).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$752 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1021 ($add).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$1152 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$1154 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1219 ($ne).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1224 ($ne).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$4_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$193_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$291_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$302_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$573_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$671_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$682_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell DualL1MesiCluster.$procmux$964 ($mux).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1337_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1339_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1341_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1343_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1347_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1366_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1380_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$procmux$1716_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$2156_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$2156_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$2157_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell DualL1MesiCluster.$procmux$2344 ($mux).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$procmux$2485_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$2717_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$2719_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$2721_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$2723_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$2727_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$2746_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$2760_CMP0 ($eq).
+Removed top 1 bits (of 4) from wire DualL1MesiCluster.$cores[1].replace_state_q$1033.
+Removed top 1 bits (of 4) from wire DualL1MesiCluster.$cores[0].replace_state_q$426.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 998 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== DualL1MesiCluster ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1016 wires
+     6920 wire bits
+      311 public wires
+     3295 public wire bits
+       75 ports
+     1350 port bits
+      998 cells
+       10   $add
+      110   $anyseq
+        4   $check
+       67   $dff
+       76   $eq
+        4   $le
+      222   $logic_and
+       69   $logic_not
+       40   $logic_or
+        4   $mod
+      352   $mux
+        8   $ne
+        4   $or
+       14   $pmux
+        2   $reduce_bool
+        8   $reduce_or
+        4   $sub
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module DualL1MesiCluster...
+Found and reported 0 problems.
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 1006 cells to SAT database.
+Import set-constraint from init attribute: \check_cluster_state.reset_seen = 1'0
+Final init constraint equation: \check_cluster_state.reset_seen = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 1006 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 1006 cells to SAT database.
+Import proof for assert: $1221y when $1218.
+Import proof for assert: $1226y when $1218.
+Import proof for assert: $1229y when $1218.
+Import proof for assert: $1232y when $1218.
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 1006 cells to SAT database.
+Import proof for assert: $1221y when $1218.
+Import proof for assert: $1226y when $1218.
+Import proof for assert: $1229y when $1218.
+Import proof for assert: $1232y when $1218.
+
+[base case 1] Solving problem with 194059 variables and 543187 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 1006 cells to SAT database.
+Import proof for assert: $1221y when $1218.
+Import proof for assert: $1226y when $1218.
+Import proof for assert: $1229y when $1218.
+Import proof for assert: $1232y when $1218.
+
+[induction step 1] Solving problem with 128567 variables and 359440 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 86c3856aee, time: 3.14s, user: 2.87s, system: 0.45s, MEM: 269.29 MB peak
+Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 90% 1x sat (2 sec), 2% 3x check (0 sec), ...

@@ -57,6 +57,9 @@ def proof_group(point: dict) -> str:
             if (file == "DirectoryMshrBank.sv" and name in BANK_ALIGNED or
                     file == "DirectoryController.sv" and name in DIRECTORY_ALIGNED):
                 return "bank_alignment_proof"
+        if file == "DirectoryController.sv" and name == "snoop_resume_q":
+            if bit in {1, 3} or (bit == 0 and identity.split("|")[2].endswith(":1->0")):
+                return "directory_resume_bits"
         if bit == 1 and (
             (file == "DirectoryController.sv" and name in {"line_xfer_kind", "line_xfer_kind_q"}) or
             (file == "DirectoryMshrBank.sv" and name in {"xfer_kind_ctx", "line_xfer_kind"})
@@ -73,6 +76,10 @@ def proof_group(point: dict) -> str:
             if name in {"grant_addr_q", "grant_dst_q", "grant_txn_q"}:
                 return "engine_grant_tieoff"
     elif kind == "line":
+        if file == "DualL1MesiCluster.sv" and line in {662, 663, 672, 673, 674, 675, 676, 677, 681, 792}:
+            return "l1_cluster_state_encoding"
+        if file == "CpuMmioRouter.sv" and 162 <= line <= 164:
+            return "mmio_state_encoding"
         if file == "DirectoryController.sv" and 558 <= line <= 561:
             return "directory_snoop_target_proof"
         if file == "MesiL1Controller.sv" and line in {357, 358, 359, 467, 468, 469}:
@@ -118,7 +125,7 @@ def main() -> None:
     if args.main_replay:
         label = "Full coherent subsystem regression"
         _, _, note = raw.DATASETS[label]
-        raw.DATASETS[label] = (args.main_replay / "coverage.dat", args.main_replay / "coverage.info", note)
+        raw.DATASETS[label] = (args.main_replay.resolve() / "coverage.dat", args.main_replay.resolve() / "coverage.info", note)
     manifest = manifests.build_manifest()
     assert len(manifest["datasets"]) == 8
     points = gate.current_point_inventory(manifest)
@@ -135,7 +142,8 @@ def main() -> None:
         else:
             ledger["stale_decisions"].append(row)
 
-    with args.baseline.open(encoding="utf-8") as stream:
+    open_baseline = gzip.open if args.baseline.suffix == ".gz" else open
+    with open_baseline(args.baseline, "rt", encoding="utf-8") as stream:
         baseline = {p["point_id"]: int(p["count"]) for p in csv.DictReader(stream)}
     assert baseline.keys() == point_by_id.keys(), "production coverage point denominator changed"
     delta = Counter()

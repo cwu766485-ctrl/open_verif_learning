@@ -1,0 +1,46 @@
+--- a/dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh
++++ b/dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh
+@@ -91,12 +91,13 @@
+ 
+   task automatic run_context_transaction(
+     input context_case_t scenario, input logic source,
+-    input logic [31:0] addr, input logic [TXN_ID_WIDTH-1:0] txn, input int parked
++    input logic [31:0] addr, input logic [TXN_ID_WIDTH-1:0] txn, input int parked,
++    input bit reset_before = 1
+   );
+     logic [CTX_W-1:0] context_id;
+     line_xfer_kind_t transfer_kind;
+     logic [NUM_MSHRS-1:0] background;
+-    reset_bank();
++    if (reset_before) reset_bank();
+     background = NUM_MSHRS'((1 << parked)-1);
+     lookup_hit = 1'b0;
+     park_refills(parked, addr, source, txn);
+@@ -130,6 +131,13 @@
+           line_xfer_addr !== addr || line_xfer_src_id !== source || line_xfer_txn_id !== txn ||
+           context_id != CTX_W'(parked) || !monitor_active_contexts[context_id])
+         $fatal(1, "Bank transfer route or payload mismatch for request %0d", scenario.request_op);
++      repeat (3) begin
++        @(negedge clock);
++        if (!line_xfer_start_valid || line_xfer_start_ready || dir_write_valid ||
++            line_xfer_context_id !== context_id || line_xfer_kind !== transfer_kind ||
++            line_xfer_addr !== addr || line_xfer_src_id !== source || line_xfer_txn_id !== txn)
++          $fatal(1, "Bank transfer changes during backpressure context=%0d", context_id);
++      end
+       line_xfer_start_ready = 1'b1;
+       @(posedge clock);
+       @(negedge clock);
+@@ -260,6 +268,13 @@
+     $display("PASS: Directory bank checks permission and fault routing in all four contexts");
+ 
+     $display("PASS: Directory bank checks permission transactions and owner forwarding");
++    run_context_transaction(
++      '{REQ_GETS, OWNER_1, READ_OWNER_EARLY, 0, SHARED_BOTH, GRANT_DATA_S, 0},
++      1'b0, 32'hf100_0000, TXN_ID_WIDTH'(1), 0);
++    run_context_transaction(
++      '{REQ_GETS, OWNER_0, READ_OWNER_EARLY, 0, SHARED_BOTH, GRANT_DATA_S, 0},
++      1'b1, 32'hf100_0040, TXN_ID_WIDTH'(2), 0, 0);
++    $display("PASS: retired Directory context routes consecutive owner reads to opposite peers");
+     check_tagged_address_walk();
+     reset_bank();
+     lookup_hit = 1'b0;

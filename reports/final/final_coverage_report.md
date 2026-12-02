@@ -1,6 +1,6 @@
 # NutShell Cache v1.3 覆盖收敛
 
-验证提交 **d3c0a336c8855cd9f637e9069924685b04653c41**，源码指纹 **9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b**。发布门禁为 **OPEN**。
+验证提交 **22c47823af8a6feca85067a9f8d0caeadf675b8e**，源码指纹 **9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b**。发布门禁为 **OPEN**。
 
 主子系统重放使用经过逐文件哈希核验的兼容二进制。完整发布回归将重新构建和审计。
 
@@ -32,12 +32,14 @@
 
 Bank 配置的 348 个地址对齐翻转点经过归纳证明始终固定。仅按这组常量计算，Raw Toggle 理论上限为 2572/2920 (88.08%)。
 
-必测 OPEN/BLOCKED 共 11028 点。其中 1959 点已链接证明并待独立复核。有效审批 0 条。
+必测 OPEN/BLOCKED 共 11028 点。其中 1991 点已链接证明并待独立复核。有效审批 0 条。
 
 AXI Raw 工程门槛为 Line 95%、Branch 95%、Toggle 90%。Bank Raw Toggle 工程门槛为 90%。各门槛按原始分母验收。
 
 补测覆盖四笔读饱和与反序响应、AW/W 背压、R/B 同时未完成时复位、双核全组全路扫描、脏行逐拍写回与读回、命中绕行和 APB/MMIO 事务。
 
 Bank 地址对齐证明以四个 Context 和同步复位为条件，使用时序归纳。MMIO 写读测试覆盖字节地址低位，地址窗口证明约束 bit 31 和固定 Size。Secondary MSHR 错误位和非数据 Grant 分支保留 OPEN，待证明上游请求与响应配对。
+
+隔离 Bank 仿真新命中 4 个 Canonical Toggle 点。冻结候选的 Raw 统计仍以登记测试源为准。[仿真结果及逐点 ID](closure_evidence/diagnostics/bank-context-backpressure.md)
 
 [逐点覆盖矩阵](rtl_release_point_matrix.csv.gz) · [未命中点](closure_evidence/remaining_points.csv.gz) · [待审证明](coverage_waivers.csv) · [增量](closure_evidence/point_delta.json) · [历史报告](../../docs/archive/coverage_history/v13-pre-final-74fed30/final_coverage_report.md)

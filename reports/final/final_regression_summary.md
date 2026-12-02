@@ -1,6 +1,6 @@
 # NutShell Cache v1.3 回归状态
 
-本快照对应 **d3c0a336c8855cd9f637e9069924685b04653c41**，源码指纹 **9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b**。
+本快照对应 **22c47823af8a6feca85067a9f8d0caeadf675b8e**，源码指纹 **9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b**。
 
 | 命令 | 实测状态 |
 | --- | --- |

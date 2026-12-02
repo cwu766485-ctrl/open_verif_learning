@@ -8,6 +8,9 @@
 | axi_response_ready | 子系统两个内部 ready 均连接到 !reset。组合证明集成 RREADY 与有效完成写事务的 BREADY。提前 B 不在该结论内。 |
 | bank_alignment_proof | 四 Context、2 位 Context ID。复位后 20 条内部地址总线及四条输出地址低六位为零。集成配置同为四 Context、2 位 ID 和 9 位 L2 set。 |
 | directory_snoop_target_proof | 双核 Directory 的合法状态和单播 snoop 目标。覆盖 Bank 中四个 default 行及二次目标分支。 |
+| directory_resume_bits | Directory 恢复寄存器在复位后仅取 START_XFER 或 COMMIT。编码 bit 1、3 恒为零，bit 0 在复位后恒为一。 |
+| l1_cluster_state_encoding | 双核替换 FSM 在复位后不进入已合并的 REPLACE_CHECK 或旧的 REPLACE_EARLY_INV。Secondary FSM 仅取 0 至 5。子模块的输出在证明中可任意变化，以覆盖所有合法子模块行为。 |
+| mmio_state_encoding | MMIO Router 同步复位后的三个状态保持合法，编码 3 的 default 恢复仅属于非法编码诊断。 |
 | transfer_enum | Directory 传输类型仅写入 00 或 01。已复位寄存器和直接路由的最高位为零。 |
 | engine_grant_tieoff | Integrated Shared Line Engine 的 grant-valid 接地。接线单独核对，归纳证明 grant 状态和寄存器保持不可达或清零。独立 Engine 测试不使用该约束。 |
 | primary_id_width | 4 位 txn 的 L1 primary 使用低两位。计数器、保留 ID 和对应请求、响应口的高两位为零。 |

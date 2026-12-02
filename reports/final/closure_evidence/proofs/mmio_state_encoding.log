@@ -1,0 +1,379 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Executing script file `reports/final/closure_evidence/proofs/mmio_state_encoding.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    CpuMmioRouter
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\CpuMmioRouter.$198'.
+Found and cleaned up 1 empty switch in `\CpuMmioRouter.$139'.
+Found and cleaned up 1 empty switch in `\CpuMmioRouter.$2'.
+Cleaned up 3 empty switches.
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $139 in module CpuMmioRouter.
+Marked 1 switch rules as full_case in process $2 in module CpuMmioRouter.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 12 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~14 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\CpuMmioRouter.$200'.
+     1/1: $202
+Creating decoders for process `\CpuMmioRouter.$198'.
+     1/1: $check_mmio_state.reset_seen$199
+Creating decoders for process `\CpuMmioRouter.$139'.
+     1/32: $mmio_prefer_core1_q$177
+     2/32: $mmio_state_q$176
+     3/32: $mmio_state_q$173
+     4/32: $mmio_state_q$179
+     5/32: $mmio_owner_q$171
+     6/32: $mmio_wdata_q$170
+     7/32: $mmio_wmask_q$169
+     8/32: $mmio_write_q$168
+     9/32: $mmio_addr_q$167
+    10/32: $mmio_txn_q$166
+    11/32: $mmio_txn_counter_q$165
+    12/32: $mmio_state_q$164
+    13/32: $mmio_prefer_core1_q$187
+    14/32: $mmio_owner_q$186
+    15/32: $mmio_wdata_q$185
+    16/32: $mmio_wmask_q$184
+    17/32: $mmio_write_q$183
+    18/32: $mmio_addr_q$182
+    19/32: $mmio_txn_q$181
+    20/32: $mmio_txn_counter_q$180
+    21/32: $protocol_error$178
+    22/32: $protocol_error$142
+    23/32: $mmio_prefer_core1_q$197
+    24/32: $mmio_owner_q$196
+    25/32: $mmio_wdata_q$195
+    26/32: $mmio_wmask_q$194
+    27/32: $mmio_write_q$193
+    28/32: $mmio_addr_q$192
+    29/32: $mmio_txn_q$191
+    30/32: $mmio_txn_counter_q$190
+    31/32: $mmio_state_q$189
+    32/32: $protocol_error$188
+Creating decoders for process `\CpuMmioRouter.$2'.
+     1/1: $mmio_select_core$58
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\CpuMmioRouter.$200'.
+Removing empty process `CpuMmioRouter.$200'.
+Found and cleaned up 1 empty switch in `\CpuMmioRouter.$198'.
+Removing empty process `CpuMmioRouter.$198'.
+Found and cleaned up 11 empty switches in `\CpuMmioRouter.$139'.
+Removing empty process `CpuMmioRouter.$139'.
+Found and cleaned up 1 empty switch in `\CpuMmioRouter.$2'.
+Removing empty process `CpuMmioRouter.$2'.
+Cleaned up 14 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CpuMmioRouter.
+<suppressed ~37 debug messages>
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \CpuMmioRouter
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \CpuMmioRouter
+Removed 0 unused modules.
+Module CpuMmioRouter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CpuMmioRouter.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module CpuMmioRouter...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CpuMmioRouter.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module CpuMmioRouter...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CpuMmioRouter..
+Removed 0 unused cells and 118 unused wires.
+<suppressed ~6 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CpuMmioRouter.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CpuMmioRouter'.
+Computing hashes of 258 cells of `\CpuMmioRouter'.
+Finding duplicate cells in `\CpuMmioRouter'.
+Computing hashes of 196 cells of `\CpuMmioRouter'.
+Finding duplicate cells in `\CpuMmioRouter'.
+Computing hashes of 178 cells of `\CpuMmioRouter'.
+Finding duplicate cells in `\CpuMmioRouter'.
+Computing hashes of 175 cells of `\CpuMmioRouter'.
+Finding duplicate cells in `\CpuMmioRouter'.
+<suppressed ~249 debug messages>
+Removed a total of 83 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \CpuMmioRouter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$137.
+    dead port 1/2 on $mux $procmux$197.
+    dead port 1/2 on $mux $procmux$127.
+    dead port 1/2 on $mux $procmux$28.
+    dead port 1/2 on $mux $procmux$187.
+    dead port 1/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$116.
+    dead port 2/2 on $mux $procmux$25.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 2/2 on $mux $procmux$106.
+    dead port 1/2 on $mux $procmux$147.
+    dead port 1/2 on $mux $procmux$99.
+    dead port 2/2 on $mux $procmux$96.
+    dead port 1/2 on $mux $procmux$177.
+    dead port 1/2 on $mux $procmux$19.
+    dead port 2/2 on $mux $procmux$16.
+    dead port 1/2 on $mux $procmux$89.
+    dead port 2/2 on $mux $procmux$86.
+    dead port 1/2 on $mux $procmux$79.
+    dead port 1/2 on $mux $procmux$11.
+    dead port 2/2 on $mux $procmux$76.
+    dead port 2/2 on $mux $procmux$8.
+    dead port 1/2 on $mux $procmux$69.
+    dead port 2/2 on $mux $procmux$66.
+    dead port 1/2 on $mux $procmux$167.
+    dead port 1/2 on $mux $procmux$59.
+    dead port 2/2 on $mux $procmux$56.
+    dead port 1/2 on $mux $procmux$49.
+    dead port 2/2 on $mux $procmux$46.
+    dead port 1/2 on $mux $procmux$211.
+    dead port 1/2 on $mux $procmux$39.
+    dead port 1/2 on $mux $procmux$157.
+    dead port 1/2 on $mux $procmux$206.
+Removed 33 multiplexer ports.
+<suppressed ~119 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \CpuMmioRouter.
+    New ctrl vector for $pmux cell $procmux$201: $auto$opt_reduce.cc:137:opt_pmux$257
+  Optimizing cells in module \CpuMmioRouter.
+Performed a total of 7 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CpuMmioRouter'.
+Computing hashes of 143 cells of `\CpuMmioRouter'.
+Finding duplicate cells in `\CpuMmioRouter'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CpuMmioRouter..
+Removed 0 unused cells and 116 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CpuMmioRouter.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \CpuMmioRouter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~86 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \CpuMmioRouter.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CpuMmioRouter'.
+Computing hashes of 143 cells of `\CpuMmioRouter'.
+Finding duplicate cells in `\CpuMmioRouter'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CpuMmioRouter..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CpuMmioRouter.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 32) from port B of cell CpuMmioRouter.$3 ($ge).
+Removed top 2 bits (of 32) from port B of cell CpuMmioRouter.$30 ($ge).
+Removed top 1 bits (of 2) from port A of cell CpuMmioRouter.$132 ($not).
+Removed top 3 bits (of 4) from port B of cell CpuMmioRouter.$143 ($add).
+Removed top 1 bits (of 2) from port A of cell CpuMmioRouter.$159 ($not).
+Removed top 1 bits (of 2) from port B of cell CpuMmioRouter.$procmux$203_CMP0 ($eq).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CpuMmioRouter..
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module CpuMmioRouter.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\CpuMmioRouter'.
+Computing hashes of 143 cells of `\CpuMmioRouter'.
+Finding duplicate cells in `\CpuMmioRouter'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \CpuMmioRouter..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== CpuMmioRouter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      157 wires
+     1679 wire bits
+       53 public wires
+      941 public wire bits
+       35 ports
+      812 port bits
+      143 cells
+        1   $add
+        1   $check
+       11   $dff
+        2   $eq
+        4   $ge
+       44   $logic_and
+        7   $logic_not
+        2   $logic_or
+        2   $lt
+       60   $mux
+        2   $ne
+        4   $not
+        1   $pmux
+        1   $reduce_bool
+        1   $reduce_or
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module CpuMmioRouter...
+Found and reported 0 problems.
+
+3. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 145 cells to SAT database.
+Import set-constraint from init attribute: \check_mmio_state.reset_seen = 1'0
+Final init constraint equation: \check_mmio_state.reset_seen = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 145 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 145 cells to SAT database.
+Import proof for assert: $203y when $202.
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 145 cells to SAT database.
+Import proof for assert: $203y when $202.
+
+[base case 1] Solving problem with 21802 variables and 54418 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 145 cells to SAT database.
+Import proof for assert: $203y when $202.
+
+[induction step 1] Solving problem with 14415 variables and 35879 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 11265ccdc1, time: 0.17s, user: 0.15s, system: 0.04s, MEM: 54.58 MB peak
+Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 74% 1x sat (0 sec), 10% 2x read_slang (0 sec), ...

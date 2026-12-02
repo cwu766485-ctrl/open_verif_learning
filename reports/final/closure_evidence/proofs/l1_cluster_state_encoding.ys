@@ -1,0 +1,6 @@
+plugin -i slang
+read_slang --top DualL1MesiCluster --blackboxed-module MesiL1Array --blackboxed-module MesiL1Controller --blackboxed-module CoherenceRequestArbiter -G TXN_ID_WIDTH=4 rtl/common/CoherenceProtocol.sv rtl/l1/MesiL1Array.sv rtl/l1/MesiL1SnoopArbiter.sv rtl/l1/MesiL1Controller.sv rtl/interconnect/CoherenceRequestArbiterCore.sv rtl/interconnect/CoherenceRequestArbiter.sv rtl/cluster/DualL1MesiCluster.sv reports/final/closure_evidence/proofs/l1_cluster_state_encoding.sv
+cutpoint -blackbox -noscopeinfo
+prep -top DualL1MesiCluster -flatten
+chformal -lower
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 12 -verify
