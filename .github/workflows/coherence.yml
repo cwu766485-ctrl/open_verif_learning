@@ -95,15 +95,6 @@ jobs:
       - name: Run coherence and formal regression
         run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_verify
 
-      - name: Enforce per-instance RTL FSM coverage
-        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_rtl_fsm_gate
-
-      - name: Run integrated full-system verification
-        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_coverage
-
-      - name: Enforce full-system evidence contract
-        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_evidence_gate
-
       - name: Upload verification reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -113,11 +104,54 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  full-system-stress:
-    name: Full-system stress
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+  rtl-fsm-coverage:
+    name: RTL FSM coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up RTL tools
+        uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: "2026-10-21"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install build dependencies
+        run: bash .github/scripts/install-apt-deps-with-retry.sh
+
+      - name: Enforce per-instance RTL FSM coverage
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_rtl_fsm_gate
+
+      - name: Upload FSM report and compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cache-coherence-rtl-fsm-reports
+          path: |
+            reports/coherence/rtl_fsm/*.md
+            reports/coherence/rtl_fsm/*.json
+            reports/coherence/rtl_fsm/*.csv
+            reports/coherence/rtl_fsm/*.txt
+            reports/coherence/rtl_fsm/*.log
+            reports/coherence/rtl_fsm/*.dat
+          if-no-files-found: warn
+          retention-days: 30
+
+  full-system:
+    name: Full-system ${{ matrix.campaign }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        campaign: ${{ fromJSON(github.event_name == 'push' && '["evidence"]' || '["evidence","stress"]') }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -172,14 +206,23 @@ jobs:
           make -C .tooling/sby-source install \
             PREFIX="$GITHUB_WORKSPACE/.tooling/sby-install"
 
+      - name: Run integrated full-system verification
+        if: matrix.campaign == 'evidence'
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_coverage
+
+      - name: Enforce full-system evidence contract
+        if: matrix.campaign == 'evidence'
+        run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_evidence_gate
+
       - name: Run stress regression
+        if: matrix.campaign == 'stress'
         run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_full_system_stress
 
-      - name: Upload stress reports
+      - name: Upload full-system reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cache-coherence-stress-reports
+          name: cache-coherence-${{ matrix.campaign }}-reports
           path: reports/full_system/
           if-no-files-found: warn
           retention-days: 30
