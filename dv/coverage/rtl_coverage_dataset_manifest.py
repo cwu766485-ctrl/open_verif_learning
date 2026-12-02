@@ -145,7 +145,7 @@ DATASET_META = {
         "regression_gate": "coherence_coverage_audit",
         "verification_contract": {
             "test_sources": [
-                {"path": "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv", "markers": ["PASS SharedL2DirectoryArray_tb"]},
+                {"path": "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv", "markers": ["PASS SharedL2DirectoryArray_tb", "PASS: concurrent L2 grants hold each core", "PASS: L2 rejects inconsistent metadata"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv", "markers": ["$fatal", "protocol_error"]},
