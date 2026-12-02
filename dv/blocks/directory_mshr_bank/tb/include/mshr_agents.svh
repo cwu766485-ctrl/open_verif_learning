@@ -18,7 +18,8 @@
     input logic [TXN_ID_WIDTH-1:0] txn,
     input directory_state_t state,
     input logic [1:0] sharers,
-    input logic owner
+    input logic owner,
+    input request_opcode_t op = REQ_GETS
   );
     integer cycles;
     begin
@@ -26,7 +27,7 @@
       req_line_addr = addr;
       req_src_id = src;
       req_txn_id = txn;
-      req_opcode = REQ_GETS;
+      req_opcode = op;
       lookup_dir_state = state;
       lookup_sharers = sharers;
       lookup_owner_id = owner;

@@ -75,6 +75,46 @@
     $display("PASS: AXI wrapper rejects APB write/unmapped read and unsolicited MMIO response");
   endtask
 
+  task automatic check_external_cache_counters;
+    localparam logic [31:0] ADDR = 32'h0012_8018;
+    logic [31:0] value;
+    logic [TXN_ID_WIDTH-1:0] hit_id;
+    reset_axi_case();
+    cpu_access(1, 1'b0, ADDR, '0, 1'b1, cold_word(ADDR));
+    for (int cycle = 0; cycle < 200 && returned_r_beat_count_q != 8; cycle++) @(negedge clock);
+    if (returned_r_beat_count_q != 8 || accepted_ar_count_q != 1 || fatal_error)
+      $fatal(1, "APB counter setup did not complete a single AXI refill");
+    @(negedge clock);
+    cpu_resp_ready[1] = 1'b0;
+    issue_cpu_request(1, 1'b0, ADDR, '0);
+    for (int cycle = 0; cycle < 60 && !cpu_resp_valid[1]; cycle++) @(negedge clock);
+    hit_id = cpu_resp_txn_id[1];
+
+    apb_read(32'h18, value);
+    if (value != 1) $fatal(1, "APB counted a CPU hit before the response handshook");
+    repeat (4) begin
+      @(posedge clock);
+      if (!cpu_resp_valid[1] || cpu_resp_valid[0] || cpu_resp_addr[1] !== ADDR ||
+          cpu_resp_rdata[1] !== cold_word(ADDR) || cpu_resp_txn_id[1] !== hit_id ||
+          cpu_resp_write[1] || accepted_ar_count_q != 1 || fatal_error)
+        $fatal(1, "Resident response lost payload, changed ID or reissued AXI while stalled");
+    end
+    @(negedge clock);
+    cpu_resp_ready[1] = 1'b1;
+    @(posedge clock);
+    if (!cpu_resp_valid[1]) $fatal(1, "Resident response disappeared at retirement");
+
+    apb_read(32'h00, value);
+    if (value != 1) $fatal(1, "APB hit counter disagreed with the resident access");
+    apb_read(32'h04, value);
+    if (value != 1) $fatal(1, "APB miss counter disagreed with the cold access");
+    apb_read(32'h18, value);
+    if (value != 2) $fatal(1, "APB completion counter disagreed with CPU handshakes");
+    apb_read(32'h14, value);
+    if (value <= 2) $fatal(1, "APB did not count cycles while a CPU access was pending");
+    $display("PASS: AXI APB counters correlate cold, resident and backpressured CPU accesses");
+  endtask
+
   task automatic check_malformed_axi_reads;
     localparam logic [31:0] ADDR = 32'h0090_2018;
     bit handshook_fault;

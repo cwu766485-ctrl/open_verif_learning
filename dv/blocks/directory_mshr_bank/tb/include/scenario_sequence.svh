@@ -51,4 +51,6 @@
 
 `include "include/clean_put_parallel_hit.svh"
 
+    test_context_transactions();
+
 `include "include/reset_cancellation.svh"

@@ -5,5 +5,7 @@ module DirectoryMshrBank_tb;
 
 `include "include/mshr_agents.svh"
 
+`include "include/context_transactions.svh"
+
 `include "include/scenario_sequence.svh"
 endmodule

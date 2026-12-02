@@ -50,13 +50,14 @@ DATASET_META = {
         "verification_contract": {
             "test_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh", "markers": ["PASS: AXI memory-model end-to-end MESI read/write stress"]},
-                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["PASS: AXI four outstanding refills", "PASS: AXI owner-missing ACK retries from L2", "PASS: AXI R SLVERR", "PASS: AXI B SLVERR", "PASS: AXI address walk", "PASS: AXI shared victim invalidates both sharers", "PASS: AXI unknown BID", "PASS: AXI hit under refill"]},
-                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["PASS: AXI wrapper arbitrates and backpressures MMIO", "PASS: AXI early RLAST and unknown RID"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["PASS: AXI four outstanding refills", "PASS: AXI owner-missing ACK retries from L2", "PASS: AXI R SLVERR", "PASS: AXI B SLVERR", "PASS: AXI address walk", "PASS: AXI shared victim invalidates both sharers", "PASS: AXI unknown BID", "PASS: AXI hit under refill", "PASS: AXI concurrent refills hold response payloads"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["PASS: AXI wrapper arbitrates and backpressures MMIO", "PASS: AXI early RLAST and unknown RID", "PASS: AXI APB counters correlate cold"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh", "markers": ["initial begin : axi_response_backpressure_injection", "AXI R response changed during forced backpressure"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh", "markers": ["task automatic cpu_access", "returned %016x expected %016x"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh", "markers": ["Owner-missing ACK retry did not hit L2", "An AXI request or response escaped from before reset", "AXI SLVERR was not classified as a memory error", "Shared victim did not complete exactly one AXI writeback", "Unknown AXI BID was not classified", "Resident hit changed under backpressure or reused the pending miss ID"]},
+                {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["APB counted a CPU hit before the response handshook", "Resident response lost payload"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh", "markers": ["Backpressured MMIO response lost its owner or payload", "APB failed to reject", "Early RLAST or unknown RID was not rejected"]},
                 {"path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh", "markers": ["$fatal"]},
             ],
@@ -91,11 +92,13 @@ DATASET_META = {
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/context_allocation_and_routing.svh", "markers": ["routes four distinct contexts and out-of-order fills"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/owner_retry.svh", "markers": ["PASS: Four Directory owner ACKs"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh", "markers": ["PASS: Directory clean Put allows same-set hit"]},
+                {"path": "dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh", "markers": ["PASS: Directory bank checks permission transactions", "PASS: Directory bank walks every line address bit"]},
             ],
             "checker_sources": [
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh", "markers": ["task automatic complete_xfer", "task automatic accept_directory_writes", "task automatic accept_grants"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh", "markers": ["refill start payload changed during five-cycle backpressure", "complete_xfer(held_context)"]},
                 {"path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh", "markers": ["Same-set miss bypassed an active clean Put", "Parallel hit disturbed the held clean Put metadata"]},
+                {"path": "dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh", "markers": ["Bank grant response mismatch", "Bank fault mismatch", "First owner beat did not advance the bank", "Tagged address walk did not allocate four distinct contexts"]},
             ],
         },
     },

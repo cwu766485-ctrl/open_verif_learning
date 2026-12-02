@@ -27,6 +27,39 @@
            accepted_ar_count_q, expected);
   endtask
 
+  task automatic check_stalled_refill_responses;
+    logic [1:0] observed;
+    logic [31:0] first_addr [0:1];
+    logic [TXN_ID_WIDTH-1:0] first_id [0:1];
+    observed = '0;
+    for (int cycle = 0; cycle < 200 && observed != '1; cycle++) begin
+      @(negedge clock);
+      for (int core = 0; core < 2; core++) begin
+        if (observed[core]) begin
+          if (!cpu_resp_valid[core] || cpu_resp_addr[core] !== first_addr[core] ||
+              cpu_resp_txn_id[core] !== first_id[core] || cpu_resp_write[core] ||
+              cpu_resp_rdata[core] !== cold_word(first_addr[core]))
+            $fatal(1, "Stalled refill response changed while the other core completed");
+        end else if (cpu_resp_valid[core]) begin
+          observed[core] = 1'b1;
+          first_addr[core] = cpu_resp_addr[core];
+          first_id[core] = cpu_resp_txn_id[core];
+        end
+      end
+    end
+    if (observed != '1 || fatal_error)
+      $fatal(1, "Neither CPU sink accepted data while waiting for both held refills");
+    repeat (4) begin
+      @(negedge clock);
+      for (int core = 0; core < 2; core++)
+        if (!cpu_resp_valid[core] || cpu_resp_addr[core] !== first_addr[core] ||
+            cpu_resp_txn_id[core] !== first_id[core] || cpu_resp_write[core] ||
+            cpu_resp_rdata[core] !== cold_word(first_addr[core]))
+          $fatal(1, "Backpressured CPU refill did not preserve its first visible response");
+    end
+    $display("PASS: AXI concurrent refills hold response payloads for both CPU sinks");
+  endtask
+
   task automatic check_parallel_refills_and_reset;
     logic [31:0] addresses [0:1][0:1];
     logic [3:0] completed;
@@ -43,7 +76,10 @@
     end
     if (peak_read_outstanding_q != 4 || returned_r_beat_count_q != 0)
       $fatal(1, "Both primary and secondary AXI misses did not remain outstanding");
+    cpu_resp_ready = '{default: 1'b0};
     hold_read_responses = 1'b0;
+    check_stalled_refill_responses();
+    cpu_resp_ready = '{default: 1'b1};
 
     for (int cycle = 0; cycle < 500 && completed != '1; cycle++) begin
       @(posedge clock);
@@ -417,5 +453,6 @@
       check_hit_during_axi_refill(core);
     check_data_and_address_patterns();
     check_external_mmio_and_apb();
+    check_external_cache_counters();
     check_malformed_axi_reads();
   endtask
