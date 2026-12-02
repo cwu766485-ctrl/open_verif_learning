@@ -1,0 +1,7 @@
+plugin -i slang
+read_slang --top LineMemoryAxi4Adapter -GID_WIDTH=4 -GMAX_OUTSTANDING=4 rtl/common/CoherenceProtocol.sv rtl/bus/axi/LineMemoryAxi4Adapter.sv reports/final/closure_evidence/proofs/inactive_write_slots.sv
+prep -top LineMemoryAxi4Adapter -flatten
+chformal -lower
+memory_map
+opt
+sat -set-assumes -prove-asserts -tempinduct -seq 2 -maxsteps 8 -verify

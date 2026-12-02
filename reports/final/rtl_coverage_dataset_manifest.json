@@ -1,5 +1,5 @@
 {
-  "branch": "codex/final-rtl-coverage-closure",
+  "branch": "integration/latest-cache",
   "datasets": {
     "axi_subsystem": {
       "compile_options": [
@@ -11,7 +11,7 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "61266b4c87a699880c52b902cb5772ceb573b79f37504ff9e4d629e65f1955ff",
+      "compiled_manifest_sha256": "f2416030e437176574a613d809db6c9a3ffe776b9f21fda4e2a36363d96aa51b",
       "compiled_product_sources": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
@@ -32,46 +32,157 @@
         "rtl/top/CoherentCacheAxiSubsystem.sv",
         "rtl/top/CoherentCacheSubsystem.sv"
       ],
-      "dataset_fingerprint": "049d9df2f88e8d4ba6b2ef2793af2156581b992939a3a77d59cfc81e33cf5e4b",
+      "dataset_fingerprint": "1c8dd4e5b4b35b7c0a00b43d646cfb5acbe687700538cdaa85b486f7b9b0cd71",
       "filelist": "dv/blocks/coherent_cache_axi_subsystem/filelist.f",
+      "filelist_sha256": "7a5363895d9b056bcdf919142830d802063cf0f106df303c3c573b94e8a0dc5d",
       "label": "AXI cache subsystem E2E (five fixed seeds)",
       "line_info_file": "reports/coherence/block_coverage/coherent_cache_axi_subsystem_line.info",
-      "line_info_sha256": "5f5a6538ab4f3e13f8ca15515ed87c269f9ddd9940c8a6f28572d47cc4bb513b",
+      "line_info_sha256": "02d5e28d45545f0f31b6fd4595879dbfbbb867d908adafd072db74f5e80e3a4b",
       "manifest_product_sources_missing_from_top": [],
       "metrics": {
         "branch": {
-          "hit": 509,
-          "miss": 123,
-          "total": 632
+          "hit": 626,
+          "miss": 82,
+          "total": 708
         },
         "fsm_arc": {
-          "hit": 4,
-          "miss": 44,
-          "total": 48
+          "hit": 6,
+          "miss": 6,
+          "total": 12
         },
         "fsm_state": {
-          "hit": 30,
-          "miss": 24,
-          "total": 54
+          "hit": 12,
+          "miss": 2,
+          "total": 14
         },
         "line": {
-          "hit": 901,
-          "miss": 167,
-          "total": 1068
+          "hit": 990,
+          "miss": 139,
+          "total": 1129
         },
         "toggle": {
-          "hit": 15623,
-          "miss": 16709,
-          "total": 32332
+          "hit": 30680,
+          "miss": 4016,
+          "total": 34696
         }
       },
       "raw_file": "reports/coherence/block_coverage/coherent_cache_axi_subsystem.dat",
-      "raw_sha256": "97330f3cce65d9cf83898bd9000f3ca87598f49f952c97b83a95427804542681",
-      "scope": "Five official AXI E2E seeds merged only within this identical top/build/test definition.",
+      "raw_sha256": "2bec62e07935140c8f077b1be2ed7e5ce6e530fbd429ca349ffc9dd8e09f0c84",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Five official AXI E2E seeds and checked AXI-directed coverage scenarios run under the identical top and build.",
       "tests": [
-        "seeds:6699,24301,12648430,195936478,219540062"
+        "seeds:6699,24301,12648430,195936478,219540062",
+        "+coverage_directed"
       ],
-      "top": "CoherentCacheAxiSubsystem_tb"
+      "top": "CoherentCacheAxiSubsystem_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic cpu_access",
+              "returned %016x expected %016x"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh"
+          },
+          {
+            "markers": [
+              "Owner-missing ACK retry did not hit L2",
+              "An AXI request or response escaped from before reset",
+              "AXI SLVERR was not classified as a memory error",
+              "Shared victim did not complete exactly one AXI writeback",
+              "Unknown AXI BID was not classified",
+              "Resident hit changed under backpressure or reused the pending miss ID"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh"
+          },
+          {
+            "markers": [
+              "APB counted a CPU hit before the response handshook",
+              "Resident response lost payload"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh"
+          },
+          {
+            "markers": [
+              "AXI writeback corrupted or reordered data",
+              "AXI readback did not retrieve the evicted line",
+              "Backpressured dirty writeback address tag or payload changed",
+              "First writeback data beat changed while W was stalled"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/writeback_payload_case.svh"
+          },
+          {
+            "markers": [
+              "Backpressured MMIO response lost its owner or payload",
+              "APB failed to reject",
+              "Early RLAST or unknown RID was not rejected"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh"
+          },
+          {
+            "markers": [
+              "$fatal"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS: AXI memory-model end-to-end MESI read/write stress"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI four outstanding refills",
+              "PASS: AXI owner-missing ACK retries from L2",
+              "PASS: AXI R SLVERR",
+              "PASS: AXI B SLVERR",
+              "PASS: AXI address walk",
+              "PASS: AXI shared victim invalidates both sharers",
+              "PASS: AXI unknown BID",
+              "PASS: AXI hit under refill",
+              "PASS: AXI concurrent refills hold response payloads"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI wrapper arbitrates and backpressures MMIO",
+              "PASS: AXI early RLAST and unknown RID",
+              "PASS: AXI APB counters correlate cold"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI writeback and refetch preserve all eight data words",
+              "PASS: AXI writeback/refetch scoreboard walks",
+              "PASS: AXI reset cancels an outstanding B and R together"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/writeback_payload_case.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI set and way sweep",
+              "PASS: AXI address sweep checks four saturated refills",
+              "PASS: MMIO masked writes round-trip",
+              "PASS: AXI hit bypass preserves",
+              "PASS: APB rejects each unmapped address"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/address_and_mmio_sweeps.svh"
+          },
+          {
+            "markers": [
+              "initial begin : axi_response_backpressure_injection",
+              "AXI R response changed during forced backpressure"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "007b2a01930077f5b70a1fc8e075b5c27a8697598dcbd29a54da31b6ec8713c4"
     },
     "bus_blocks": {
       "compile_options": [
@@ -83,17 +194,18 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "b87e1d2e87ce3c8cfb77b3721ba088e5e27b06b576e9a8fa32b94a88085cbcf6",
+      "compiled_manifest_sha256": "c828421f6cd983228fa253335002111455c50bc8a1c9832423367a397286fb55",
       "compiled_product_sources": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
         "rtl/common/CoherenceProtocol.sv"
       ],
-      "dataset_fingerprint": "e1fc8fc137973fc53e6f2f7321a4f68706a63b7d97ba45a147bf8f8e2beb2473",
+      "dataset_fingerprint": "697a2aec013686090cf054d97fa139ca2831648c5e0b78ee523559dff731857e",
       "filelist": "dv/blocks/bus_blocks/filelist.f",
+      "filelist_sha256": "030261883e8baa055756743fa39a4c82b385d5fe16466d69c6c5aa1bb6c6f6dd",
       "label": "Bus blocks",
       "line_info_file": "reports/coherence/block_coverage/bus_blocks_line.info",
-      "line_info_sha256": "a53ae7fa7f59d2a1576460361721fbbe033fcac2a8f6601b40e00653950fcc4a",
+      "line_info_sha256": "a9e6ffce2f761255d8472bca7679de400663565096022f84070ce6a6019a4d66",
       "manifest_product_sources_missing_from_top": [
         "rtl/bus/axi/MemoryRefillMshrBank.sv",
         "rtl/cluster/DualL1MesiCluster.sv",
@@ -113,8 +225,8 @@
       ],
       "metrics": {
         "branch": {
-          "hit": 70,
-          "miss": 6,
+          "hit": 75,
+          "miss": 1,
           "total": 76
         },
         "fsm_arc": {
@@ -128,23 +240,62 @@
           "total": 0
         },
         "line": {
-          "hit": 67,
-          "miss": 1,
+          "hit": 68,
+          "miss": 0,
           "total": 68
         },
         "toggle": {
-          "hit": 1100,
-          "miss": 1350,
+          "hit": 1110,
+          "miss": 1340,
           "total": 2450
         }
       },
       "raw_file": "reports/coherence/block_coverage/bus_blocks.dat",
-      "raw_sha256": "4ddfd4e57fb4e5f4578a494e3729f9c19da334a252894205f6ea1c61b65653bf",
+      "raw_sha256": "16b91f8b158bd0df6e201c8caca420a5720653d62d98bf2d96987703000ff239",
+      "regression_gate": "coherence_coverage_audit",
       "scope": "Standalone AXI line adapter and APB CSR tests, including malformed response and outstanding-ID cases.",
       "tests": [
         "standalone AXI adapter and APB CSR directed sequences"
       ],
-      "top": "CacheBusBlocks_tb"
+      "top": "CacheBusBlocks_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic apb_read",
+              "task automatic send_interleaved_r",
+              "$fatal"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/bus_agents.svh"
+          },
+          {
+            "markers": [
+              "adapter_protocol_error",
+              "Early RLAST was not forwarded",
+              "Malformed line write launched AXI data"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS: AXI4 burst adapter and APB performance CSR",
+              "PASS: standalone AXI drains",
+              "PASS: standalone AXI catches unmatched"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh"
+          },
+          {
+            "markers": [
+              "read adapter accepted more than four outstanding requests",
+              "write adapter accepted more than four outstanding requests"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/outstanding_id_cases.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "de67091cf4824fb4ebd692f3f65ca104fce1f9048c4a03e819f0ee1109d28dc5"
     },
     "directory_controller": {
       "compile_options": [
@@ -156,16 +307,17 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "c6335e7a5628c52241c51db8b741a2d93d2da9edccb99fc3f48eb043273032d6",
+      "compiled_manifest_sha256": "4cd123e9396c0ba5d53b17596bb9fdd2663bc6ec95186205d82adfb8a885a8cc",
       "compiled_product_sources": [
         "rtl/common/CoherenceProtocol.sv",
         "rtl/directory/DirectoryController.sv"
       ],
-      "dataset_fingerprint": "e3eaf7c266786a552e578f7cbb74b48b588f6b6f831d7b343cce33b334e1f4cd",
+      "dataset_fingerprint": "acbb0b2f9bcdffac5262d7dcb412fd21c7360994a4c34749ed93517cbd351476",
       "filelist": "dv/blocks/directory_controller/filelist.f",
+      "filelist_sha256": "ba1faeb90ec1a2b99cce410c6cfb4d284a521bb1679e3e5120d866164ae2d022",
       "label": "DirectoryController block",
       "line_info_file": "reports/coherence/block_coverage/directory_controller_line.info",
-      "line_info_sha256": "7bde28864200949dc75b110ff62316149d2ca6de110abdb5052f14538fdd2f85",
+      "line_info_sha256": "39f96d2a2a08cd1d0b172da087295bb6554b4ce8eaf17ded2352bdeb4a6130f1",
       "manifest_product_sources_missing_from_top": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
@@ -186,38 +338,77 @@
       ],
       "metrics": {
         "branch": {
-          "hit": 30,
-          "miss": 12,
-          "total": 42
+          "hit": 45,
+          "miss": 1,
+          "total": 46
         },
         "fsm_arc": {
-          "hit": 3,
-          "miss": 6,
-          "total": 9
+          "hit": 0,
+          "miss": 0,
+          "total": 0
         },
         "fsm_state": {
-          "hit": 10,
+          "hit": 0,
           "miss": 0,
-          "total": 10
+          "total": 0
         },
         "line": {
-          "hit": 122,
-          "miss": 60,
-          "total": 182
+          "hit": 182,
+          "miss": 4,
+          "total": 186
         },
         "toggle": {
-          "hit": 250,
-          "miss": 362,
-          "total": 612
+          "hit": 264,
+          "miss": 352,
+          "total": 616
         }
       },
       "raw_file": "reports/coherence/block_coverage/directory_controller.dat",
-      "raw_sha256": "77a14033b470b97f95f4b32775119fb0231405a5e8f1dc05053f5e26dfe3e6a4",
+      "raw_sha256": "74cac9f856a40b6a68595ac2207f5295e7b20df50e7b52081813cc2fb6d69e3f",
+      "regression_gate": "coherence_coverage_audit",
       "scope": "Standalone DirectoryController directed TB.",
       "tests": [
         "standalone directed block sequence"
       ],
-      "top": "DirectoryController_tb"
+      "top": "DirectoryController_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic finish_commit",
+              "task automatic finish_grant",
+              "Wrong-ID line transfer completion accepted",
+              "$fatal"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/directory_agents.svh"
+          },
+          {
+            "markers": [
+              "Directory expected sticky fault",
+              "Wrong source retired a late owner response"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/coverage_cases.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS DirectoryController_tb",
+              "PASS: DIR_I Upgrade reports protocol error",
+              "PASS: Directory shared lookup"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/test_sequence.svh"
+          },
+          {
+            "markers": [
+              "PASS: Directory malformed metadata",
+              "PASS: Directory late owner response checked"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/coverage_cases.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "41cfb6c3ea687d2bdd5ea22be80c234083dc2b6c1383abd0799ab80375d931fe"
     },
     "directory_mshr_bank": {
       "compile_options": [
@@ -229,17 +420,18 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "5030aa013d09669638b4a5176245f0c3a2f9d34f265b33e2e6e9e4ed52ed7f81",
+      "compiled_manifest_sha256": "a989fada333c0819c275f7a0d678de149956bc5972922249bb7f5a7acea26248",
       "compiled_product_sources": [
         "rtl/common/CoherenceProtocol.sv",
         "rtl/directory/DirectoryController.sv",
         "rtl/directory/DirectoryMshrBank.sv"
       ],
-      "dataset_fingerprint": "e7c850f15d17493c179e2a645f27663fafcd899fd9e963ec3aacad063d56f927",
+      "dataset_fingerprint": "f87643c03067ae35652169306c8090283ad5e45c603b7a9ea0d994558608485e",
       "filelist": "dv/blocks/directory_mshr_bank/filelist.f",
+      "filelist_sha256": "06f73bd8b5c19471e738679a54b58fa9e916c0364fb8b7902fe9d52c5f5942a4",
       "label": "DirectoryMshrBank block",
       "line_info_file": "reports/coherence/block_coverage/directory_mshr_bank_line.info",
-      "line_info_sha256": "eb5810629a58ed43e3877fa51659ff6ee9160f589654993bd40d301a629c1b8a",
+      "line_info_sha256": "4f1753aa756bb7babf133ae50d698fdbf1ccc1e7bcef4b7e5f3e6d7cbb272ec6",
       "manifest_product_sources_missing_from_top": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
@@ -259,38 +451,109 @@
       ],
       "metrics": {
         "branch": {
-          "hit": 100,
-          "miss": 28,
+          "hit": 127,
+          "miss": 1,
           "total": 128
         },
         "fsm_arc": {
-          "hit": 11,
-          "miss": 25,
-          "total": 36
+          "hit": 0,
+          "miss": 0,
+          "total": 0
         },
         "fsm_state": {
-          "hit": 31,
-          "miss": 9,
-          "total": 40
+          "hit": 0,
+          "miss": 0,
+          "total": 0
         },
         "line": {
-          "hit": 167,
-          "miss": 119,
-          "total": 286
+          "hit": 289,
+          "miss": 4,
+          "total": 293
         },
         "toggle": {
-          "hit": 1063,
-          "miss": 1841,
-          "total": 2904
+          "hit": 2525,
+          "miss": 395,
+          "total": 2920
         }
       },
       "raw_file": "reports/coherence/block_coverage/directory_mshr_bank.dat",
-      "raw_sha256": "f40ae220240d4cb06b0ecdd5226b89d799061b8372a5940f242a5f14a3e10bbe",
+      "raw_sha256": "32918dbe92fc8845b43ae0953d19964bf11dd43980132a1becb1a846a7acdab3",
+      "regression_gate": "coherence_coverage_audit",
       "scope": "Standalone four-context MSHR directed/stress TB, including transfer-start backpressure.",
       "tests": [
         "standalone directed/stress sequence including write, transfer-start and grant stalls"
       ],
-      "top": "DirectoryMshrBank_tb"
+      "top": "DirectoryMshrBank_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic complete_xfer",
+              "task automatic accept_directory_writes",
+              "task automatic accept_grants"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh"
+          },
+          {
+            "markers": [
+              "refill start payload changed during five-cycle backpressure",
+              "complete_xfer(held_context)"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh"
+          },
+          {
+            "markers": [
+              "Same-set miss bypassed an active clean Put",
+              "Parallel hit disturbed the held clean Put metadata"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh"
+          },
+          {
+            "markers": [
+              "Bank grant response mismatch",
+              "Bank fault mismatch",
+              "First owner beat did not advance the bank",
+              "Tagged address walk did not allocate four distinct contexts"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS: refill-start address/ID/context/source remain stable"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh"
+          },
+          {
+            "markers": [
+              "routes four distinct contexts and out-of-order fills"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/context_allocation_and_routing.svh"
+          },
+          {
+            "markers": [
+              "PASS: Four Directory owner ACKs"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/owner_retry.svh"
+          },
+          {
+            "markers": [
+              "PASS: Directory clean Put allows same-set hit"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh"
+          },
+          {
+            "markers": [
+              "PASS: Directory bank checks permission transactions",
+              "PASS: Directory bank walks every line address bit",
+              "PASS: Directory bank checks permission and fault routing in all four contexts"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "305db592f211aac595716489d518684bf6e8aa8b3fff64a4535fdac4ad922349"
     },
     "main_subsystem": {
       "compile_options": [
@@ -302,7 +565,7 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "1caf87daba54c81e68db872ba353805e849a9f9ad44add8d03d305a2aff589e7",
+      "compiled_manifest_sha256": "c132a338d6dd96be5cc73b137e43dde3e7b91ae815b9f17079faef38bc98f710",
       "compiled_product_sources": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
@@ -323,48 +586,95 @@
         "rtl/top/CoherentCacheAxiSubsystem.sv",
         "rtl/top/CoherentCacheSubsystem.sv"
       ],
-      "dataset_fingerprint": "088e562f0860f73adbdbdc61709aebe88e251c4f8328df56bebdfedcadaa6d26",
+      "dataset_fingerprint": "657ac6cd6bb0ce003e71dc4e554f4eba093f2d44d8d9596d95952410492ae4a2",
       "filelist": "rtl/Coherence.files.f",
+      "filelist_sha256": "06af9024a62bc60b30f2bf33550d1c3d9e0362f231377d964e6a9ce64bfcc667",
       "label": "Full coherent subsystem regression",
-      "line_info_file": "reports/coherence/coverage.info",
-      "line_info_sha256": "93a9b86c873f6ebc8698a04122df7743ecf84d02490c903f2e5b2ebb198065c3",
+      "line_info_file": "reports/coherence/closure-final/main/coverage.info",
+      "line_info_sha256": "a43f043e754772d3d6bdce8f9ccf8a22a684b7b613992046c0810eea2f943d98",
       "manifest_product_sources_missing_from_top": [],
       "metrics": {
         "branch": {
-          "hit": 468,
-          "miss": 88,
-          "total": 556
+          "hit": 632,
+          "miss": 0,
+          "total": 632
         },
         "fsm_arc": {
-          "hit": 7,
-          "miss": 41,
-          "total": 48
+          "hit": 6,
+          "miss": 6,
+          "total": 12
         },
         "fsm_state": {
-          "hit": 30,
-          "miss": 24,
-          "total": 54
+          "hit": 8,
+          "miss": 6,
+          "total": 14
         },
         "line": {
-          "hit": 850,
-          "miss": 142,
-          "total": 992
+          "hit": 1053,
+          "miss": 0,
+          "total": 1053
         },
         "toggle": {
-          "hit": 19996,
-          "miss": 7478,
-          "total": 27474
+          "hit": 27674,
+          "miss": 2164,
+          "total": 29838
         }
       },
-      "raw_file": "reports/coherence/coverage.dat",
-      "raw_sha256": "3842959397c72acb828f25f26f1d9f0cccc09340ac6ef942b98043b2307d8ba8",
+      "raw_file": "reports/coherence/closure-final/main/coverage.dat",
+      "raw_sha256": "9189c6ff31c69819452344e2132d1ce95f055874d39af3c9eabd9c786fe0ba31",
+      "regression_gate": "coherence_coverage_audit",
       "scope": "Main subsystem smoke, multisnoop and five seeded regressions, all from one common subsystem elaboration and coverage definition. The standalone Directory MSHR regression is a separate dataset and is not included here.",
       "tests": [
         "smoke",
         "l2_multisnoop_only",
         "seeds:00000001,00001234,5EEDC0DE,DEADBEEF,2468ACE0"
       ],
-      "top": "CoherentCacheSubsystem_tb"
+      "top": "CoherentCacheSubsystem_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic state_model_check_all"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/reference_protocol_model.svh"
+          },
+          {
+            "markers": [
+              "task automatic expect_word",
+              "task automatic expect_protocol_state"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/transaction_checkers.svh"
+          },
+          {
+            "markers": [
+              "always_ff @(posedge clock) begin : ready_valid_assertions",
+              "CPU%0d response changed while stalled"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/ready_valid_assertions.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "`include \"include/scenario_sequence.svh\""
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv"
+          },
+          {
+            "markers": [
+              "PASS: raw RTL Hit-under-Miss preserves both checked responses"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/hit_under_miss_coverage.svh"
+          },
+          {
+            "markers": [
+              "PASS: L2 live victim back-invalidates an M owner"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/replacement_and_l2_victims.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "44ca91eddef304521fbde30c0841e8dc22e4182487af55ad2a27a0ad6b8d5c57"
     },
     "mesi_l1_controller": {
       "compile_options": [
@@ -376,17 +686,18 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "40ce8ecd1c04df85d035e2367febf416c0000329b2eb1c374f7fd4e4b887ca15",
+      "compiled_manifest_sha256": "e3fb0772563a328d09ec5339f2f66bb706c0c539559ddda7ce5c180b3cdcd094",
       "compiled_product_sources": [
         "rtl/common/CoherenceProtocol.sv",
         "rtl/l1/MesiL1Controller.sv",
         "rtl/l1/MesiL1SnoopArbiter.sv"
       ],
-      "dataset_fingerprint": "a3a5b0e7841e5c561fbb7a5c3013a6b3b9c5a6c2d429e58062cd5188d619c3b1",
+      "dataset_fingerprint": "1d925e1df10cdf648213bc0e08a0ee131cb049c90182e87f8dfdac2ab049b8bd",
       "filelist": "dv/blocks/mesi_l1_controller/filelist.f",
+      "filelist_sha256": "8fe3750be7883e34091f358978bec943c69208fd40bd72cd55dcfe102403303e",
       "label": "MesiL1Controller block",
       "line_info_file": "reports/coherence/block_coverage/mesi_l1_controller_line.info",
-      "line_info_sha256": "846e323899763b69052c9ef1da0c4538a1d898ddead856e61a64d9ec247ad6eb",
+      "line_info_sha256": "eb2abb49f782ce757515a5cfbb4683657f04d6122d8e16de5668c06e1d552142",
       "manifest_product_sources_missing_from_top": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
@@ -407,12 +718,12 @@
       "metrics": {
         "branch": {
           "hit": 41,
-          "miss": 5,
-          "total": 46
+          "miss": 1,
+          "total": 42
         },
         "fsm_arc": {
-          "hit": 3,
-          "miss": 3,
+          "hit": 6,
+          "miss": 0,
           "total": 6
         },
         "fsm_state": {
@@ -421,23 +732,74 @@
           "total": 7
         },
         "line": {
-          "hit": 107,
-          "miss": 25,
-          "total": 132
+          "hit": 131,
+          "miss": 6,
+          "total": 137
         },
         "toggle": {
-          "hit": 688,
-          "miss": 1116,
-          "total": 1804
+          "hit": 737,
+          "miss": 1081,
+          "total": 1818
         }
       },
       "raw_file": "reports/coherence/block_coverage/mesi_l1_controller.dat",
-      "raw_sha256": "fbeea2dae027e1bb9c786e40cee33cd4a777fa016f202954cf3b669e479b399d",
+      "raw_sha256": "bb9eee3c82f7382a45305b35e2ebcca2c2ef58d1c8ea650c31586de43a974a6c",
+      "regression_gate": "coherence_coverage_audit",
       "scope": "Standalone controller refill, snoop, reset and malformed-beat tests.",
       "tests": [
         "standalone refill, snoop, reset and malformed-beat sequences"
       ],
-      "top": "MesiL1Controller_tb"
+      "top": "MesiL1Controller_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "$fatal",
+              "protocol_error"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/reset_and_protocol_error_cases.svh"
+          },
+          {
+            "markers": [
+              "$fatal"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/remote_owner_and_upgrade.svh"
+          },
+          {
+            "markers": [
+              "Primary miss accepted PutAck as a successful grant",
+              "L1 returned incorrect no-data snoop response"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/coverage_cases.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "read miss Directory request mismatch",
+              "refill completion did not request metadata update"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/cold_refill_and_local_write.svh"
+          },
+          {
+            "markers": [
+              "M SnoopInvalidate not accepted",
+              "SnoopData first beat was not held under backpressure"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/snoop_cases.svh"
+          },
+          {
+            "markers": [
+              "PASS: L1 invalid hit and PutAck fail closed",
+              "PASS: L1 shared read",
+              "PASS: L1 reset cancels stalled CPU request",
+              "PASS: L1 local shared read and modified write hits"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/coverage_cases.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "b5e7a7dc0195a2e212cdb82c8305280174ebe4015e16838b3dae9dd7c5ec3c3b"
     },
     "shared_l2_directory_array": {
       "compile_options": [
@@ -449,16 +811,17 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "5058fd3b467929b2d6bd8c1df7cecedf2a9f8768c094f024de6f5616d5483284",
+      "compiled_manifest_sha256": "96dda67c44774ef11f55b2eed41095c2f0888ec902d91c3b4b6d4360964bc039",
       "compiled_product_sources": [
         "rtl/common/CoherenceProtocol.sv",
         "rtl/l2/SharedL2DirectoryArray.sv"
       ],
-      "dataset_fingerprint": "e884ab0246796a02d49fc5f787faeea14cfea8dfd02eceb509b097b34a859c0a",
+      "dataset_fingerprint": "a9eba5bbe464b34b532c05ba833e6cc99b96187f65715036ed79be97eac8f727",
       "filelist": "dv/blocks/shared_l2_directory_array/filelist.f",
+      "filelist_sha256": "1f2df34e40d7a71f7a42d9a027a09672ac7b760a7d58b716154215a2973b3c55",
       "label": "SharedL2DirectoryArray block",
       "line_info_file": "reports/coherence/block_coverage/shared_l2_directory_array_line.info",
-      "line_info_sha256": "88745381ba32d5d1d3a4c6d6e7be849f96984ad342c99acf6b12b85b5b72bf79",
+      "line_info_sha256": "b3002083562d04b8575865bc6abfa2a078d8771ec63febe2a793694119e05606",
       "manifest_product_sources_missing_from_top": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
@@ -479,9 +842,9 @@
       ],
       "metrics": {
         "branch": {
-          "hit": 65,
-          "miss": 9,
-          "total": 74
+          "hit": 75,
+          "miss": 1,
+          "total": 76
         },
         "fsm_arc": {
           "hit": 0,
@@ -494,23 +857,46 @@
           "total": 0
         },
         "line": {
-          "hit": 75,
-          "miss": 4,
-          "total": 79
+          "hit": 105,
+          "miss": 2,
+          "total": 107
         },
         "toggle": {
-          "hit": 197,
-          "miss": 1581,
-          "total": 1778
+          "hit": 1298,
+          "miss": 1082,
+          "total": 2380
         }
       },
       "raw_file": "reports/coherence/block_coverage/shared_l2_directory_array.dat",
-      "raw_sha256": "23bc422d613c62f41a4e8a6b834523e6a596d175bc3d3f8234be51b3c99b053c",
+      "raw_sha256": "a3fc66c05259b702f6ff0ba6e2c09b92b9943197f644357f1877f9c827bf00da",
+      "regression_gate": "coherence_coverage_audit",
       "scope": "Standalone L2 array lookup, stream, victim and malformed-write tests.",
       "tests": [
         "standalone lookup, stream, victim and malformed-write sequences"
       ],
-      "top": "SharedL2DirectoryArray_tb"
+      "top": "SharedL2DirectoryArray_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "$fatal",
+              "protocol_error"
+            ],
+            "path": "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS SharedL2DirectoryArray_tb",
+              "PASS: concurrent L2 grants hold each core",
+              "PASS: L2 rejects inconsistent metadata"
+            ],
+            "path": "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv"
+          }
+        ]
+      },
+      "verification_contract_sha256": "e36592ecc44e6e65959b4be7d47614ed8681f86fd0c97b670857a10b1f0e711d"
     },
     "shared_line_engine": {
       "compile_options": [
@@ -522,16 +908,17 @@
         "-CFLAGS -O0",
         "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "compiled_manifest_sha256": "f1c150f18bf15fc4156fb9c8d25a309474031846acf355e9b9c1061bc29c6275",
+      "compiled_manifest_sha256": "fe5e44d364e5634be6100e4ba9d9c95e0959a59155294780ff1034304a1b26ee",
       "compiled_product_sources": [
         "rtl/coherence/SharedLineEngine.sv",
         "rtl/common/CoherenceProtocol.sv"
       ],
-      "dataset_fingerprint": "443dd1b654e3538f81825e3593d36366a61c5995fa32833516520e85e20afe57",
+      "dataset_fingerprint": "01c20f7d3716ed503fa1b66b05490cdf4e3d4d380832b5c03846cfc34093a042",
       "filelist": "dv/blocks/shared_line_engine/filelist.f",
+      "filelist_sha256": "a5642b38774ac5cef9ba8100d325a5e4b9e770f2f6b9b6649118fd0ee5583027",
       "label": "SharedLineEngine block",
       "line_info_file": "reports/coherence/block_coverage/shared_line_engine_line.info",
-      "line_info_sha256": "e1dc407973a643997381b79923b8ac4636c3961f51570f176cce1e4429e8d191",
+      "line_info_sha256": "1e6c2e14e3b0e8ce569b656c1af2642ead8f7da476106a98121dcef3854a3804",
       "manifest_product_sources_missing_from_top": [
         "rtl/bus/apb/CachePerformanceCsr.sv",
         "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
@@ -552,8 +939,8 @@
       ],
       "metrics": {
         "branch": {
-          "hit": 44,
-          "miss": 8,
+          "hit": 52,
+          "miss": 0,
           "total": 52
         },
         "fsm_arc": {
@@ -572,22 +959,71 @@
           "total": 104
         },
         "toggle": {
-          "hit": 304,
-          "miss": 344,
+          "hit": 315,
+          "miss": 333,
           "total": 648
         }
       },
       "raw_file": "reports/coherence/block_coverage/shared_line_engine.dat",
-      "raw_sha256": "2577449b714135d44bb4eb101d3dd26d14e7c936431dbe26af557a45c686f575",
+      "raw_sha256": "4f347ee0e568d8f8981bcd8b70ddf2b6cc18a7bb7eb156d672f6049167f5b3cc",
+      "regression_gate": "coherence_coverage_audit",
       "scope": "Standalone immediate/delayed grant read, refill, PutM, multi-sharer clean victim, dirty-owner writeback, backpressure and selected protocol fault cases.",
       "tests": [
         "standalone grant, victim, refill, writeback and fault sequences"
       ],
-      "top": "SharedLineEngine_tb"
+      "top": "SharedLineEngine_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic complete_xfer",
+              "accepted transfer completion did not return engine to idle"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_xfer_cases.svh"
+          },
+          {
+            "markers": [
+              "task automatic expect_engine_protocol_error"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_fault_cases.svh"
+          },
+          {
+            "markers": [
+              "Writeback consumed a data beat while memory was stalled",
+              "Writeback released refill before invalidation was accepted"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "test_grant_read_backpressure",
+              "PASS: grant read backpressure"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_grant_cases.svh"
+          },
+          {
+            "markers": [
+              "task automatic test_refill_hit_and_cold_miss",
+              "one ordered eight-beat line"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_xfer_cases.svh"
+          },
+          {
+            "markers": [
+              "PASS: dirty unowned victim waits for L2",
+              "PASS: dirty owner data is collected"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "4ac74860e9d62d4e1854e714e940bf95bc08d9c701942cb14670d1b2c7cd3946"
     }
   },
-  "product_rtl_fingerprint": "15798323c27cd473bf3d70a70b66b7cb39620c5abd2682a39e22512ac6794d6a",
-  "repository_head": "8e268bda19f14ff6d587ca38d2813f69b868da97",
+  "product_rtl_fingerprint": "1d67d65de10fb2430a3687a77cb1e6fcfd683e0807df2955868e881cc7b73126",
+  "repository_head": "d3c0a336c8855cd9f637e9069924685b04653c41",
   "rtl_manifest": {
     "path": "rtl/Coherence.files.f",
     "sha256": "06af9024a62bc60b30f2bf33550d1c3d9e0362f231377d964e6a9ce64bfcc667",
@@ -595,22 +1031,22 @@
     "source_sha256": {
       "rtl/bus/apb/CachePerformanceCsr.sv": "798f51129c519c7b0b20e956e71e530c8acf8f0eb867d0f7e2bc8872c4572f14",
       "rtl/bus/axi/LineMemoryAxi4Adapter.sv": "e0a274002ca3f03d2bfc7ba65acf10880d9603b1b1022d46ca2a19bfa66fc6fe",
-      "rtl/bus/axi/MemoryRefillMshrBank.sv": "c2592378db9c071c39d90fc0c174712279cc206178d48a71cb9c237cc9616778",
-      "rtl/cluster/DualL1MesiCluster.sv": "50fcbf565d76e96b8335b6063d4f1454de01e83133bc5700449f88a66492cd89",
+      "rtl/bus/axi/MemoryRefillMshrBank.sv": "974a0aff123189bb971f5a99d0ff5457c05de64f3332fe52f3ed6b2eb1e9ab4f",
+      "rtl/cluster/DualL1MesiCluster.sv": "ff9b4020482c3aec7005e915f34c8df2c5ba1414a88e98a609d6b160a4342f03",
       "rtl/coherence/SharedLineEngine.sv": "268eb16e56bce7dc99c37f13fbccdd94ce69d293847bcc2059370ac2b534d364",
       "rtl/common/CoherenceProtocol.sv": "e184896a6b35152c7f6d4b9a8470ea8aeb40891e4cb3c10973990bc46cfdd3f3",
-      "rtl/directory/DirectoryController.sv": "18febf562aed53538ff5929bb6c7e48ec6c50de0730832c5dbdcc4cfa49db81c",
-      "rtl/directory/DirectoryMshrBank.sv": "d5c370d3bab3409214e8f5775c47397bcfeb6bf280d93e01c63893c4a8c91a95",
+      "rtl/directory/DirectoryController.sv": "47007fef500397b112d63c15d3697879e02282b8f1886cded77cef48e00279b3",
+      "rtl/directory/DirectoryMshrBank.sv": "092b3ee435e3dacc9b4002b5d4e23a15da4aea5084fde4ca956a3934eb51c7ff",
       "rtl/interconnect/CoherenceRequestArbiter.sv": "cc0ea69f05d0cfe9520ba6645042849223d7ea9c7dc389e35b44f37ce3951107",
       "rtl/interconnect/CoherenceRequestArbiterCore.sv": "7b3ce2989d0c4dcaadae47b731fe2e887e7da6d98a0ee624bf38171163f1720b",
       "rtl/interconnect/CpuMmioRouter.sv": "2f3e129ba67949c8de0cbf74ee151ff8bec5e89110b706dcc8432100db4b8966",
-      "rtl/interconnect/L2LineWriteArbiter.sv": "226f6ddf8e037882ba6c1b094f9e45f91fc9170c217e68d7c343616e359611db",
-      "rtl/l1/MesiL1Array.sv": "d8262ebbc8e3d94edc89016dd6795a2f55313c8abb6e823764f0769dc13fd295",
-      "rtl/l1/MesiL1Controller.sv": "21be7f1b19a6c217827e44f1122a7ecf191ab589aa829e18268ce16de981f90f",
+      "rtl/interconnect/L2LineWriteArbiter.sv": "57e8740e44921270155a004d92976d7d60975e14d1903e667a308575e55a02f2",
+      "rtl/l1/MesiL1Array.sv": "e4da768eafded92d17e9a6661479cff808da547eabe09aea8c3afe0ad24dead1",
+      "rtl/l1/MesiL1Controller.sv": "7b09fd6d709d25d667dfbb1b90b17f9d7a685d8b6759e8302bc13054bb8f8cb1",
       "rtl/l1/MesiL1SnoopArbiter.sv": "e0c84977fd94255651adbce03ee72b1df078538f7d317bac6a6b0a44a37ba29f",
-      "rtl/l2/SharedL2DirectoryArray.sv": "7f3805013905f7ede743403c1bd6de6abf6b6d444390efb5a1319ee374133b1e",
+      "rtl/l2/SharedL2DirectoryArray.sv": "da030956c0e8906324975da27d2830c2bd31b60ade5a63ae1222e2b82d5b86d5",
       "rtl/top/CoherentCacheAxiSubsystem.sv": "8de813a432493d92069a75fbba447012cee30e793158b32f7b664291c31babb5",
-      "rtl/top/CoherentCacheSubsystem.sv": "da26c45ebeee0436b12baef5a327a5a9db46d4e77339ccc1bf2b7a9a4e7a0189"
+      "rtl/top/CoherentCacheSubsystem.sv": "bf6e36deeb6362466fcd134500e277f2a8454c146735d96b19bf3d3b9ec28298"
     },
     "sources": [
       "rtl/bus/apb/CachePerformanceCsr.sv",
@@ -635,12 +1071,12 @@
   },
   "schema_version": 1,
   "source_file_sha256": {
-    "Makefile": "e5529d5c0b4c97dcfe1c8f6b6676692e1c5bde7b4d0510595ae04dc00f6dd3e1",
-    "docs/cache.md": "4e45597da2d798d3fe3d5f825ae69f20e1638a57758f6b2681f0e0701454e9e7",
+    "Makefile": "3499c80d75aac0ec3ca9453d11912250de149d070b496f028102d1506e069ebc",
+    "docs/cache.md": "247a4270753d80181fa2dd6854822b1889535a98df9cd42cc16b2c93327cd47d",
     "dv/__init__.py": "f8b69c67ddb9019fe0dab4482d77d9950d4fdabbc90224b91de21db3a431227a",
     "dv/agents/__init__.py": "90d8565af74a74b0d9638d3b2325ab2744b378674400a3566e03c3882ceaf6e9",
     "dv/agents/apb_master_agent.py": "9e6f3477b10bd2f43dd4d786bd0907096e91cff28c72bb2ba8c9609fcd432cb3",
-    "dv/agents/axi4_backing_memory_agent.py": "fb7167b5a0fcbfa6e9cd7ed23b98754599f5dc2e0ae8b9921f9fdc75097edb8f",
+    "dv/agents/axi4_backing_memory_agent.py": "4762cc5118c3f8089befb4505a529f99655009c2f603964417af477d849254de",
     "dv/agents/axi4_memory_agent.py": "debe14c8647101e42a6b209e09a4db39d80387053e5b3bde770bebe65dbb608e",
     "dv/agents/coherence_agent.py": "19ba5094bf6a4a380ebbecf41870c12e63608d7838148d6bccaf0f2099bad459",
     "dv/agents/coherent_cpu_agent.py": "b77a56f643d3c9ecd7462799c5aefc964d799bdbc71503aaba1dd2986ce13c65",
@@ -658,11 +1094,11 @@
     "dv/blocks/bus_blocks/README.md": "099bdddcbb604b7d59cd2a000389dd396652753273e63c05d5db500c09a96d08",
     "dv/blocks/bus_blocks/filelist.f": "030261883e8baa055756743fa39a4c82b385d5fe16466d69c6c5aa1bb6c6f6dd",
     "dv/blocks/bus_blocks/tb/CacheBusBlocks_tb.sv": "633980a9fbfa28d362568f28e36cfd9c757cb26fb93438bca7aac912cc62176d",
-    "dv/blocks/bus_blocks/tb/include/apb_csr_cases.svh": "30efdbbb5dedb14320baa4fd70fae8a918fda82b8213adfd11d96ef0e393e6e8",
+    "dv/blocks/bus_blocks/tb/include/apb_csr_cases.svh": "ddf9805360116682768a46fc6981c88cc7e7fde5314a026020939523e9a5f8a9",
     "dv/blocks/bus_blocks/tb/include/axi_read_cases.svh": "9bb562eae1f6dd5ddf3755cf7f23a0ace8b642eef54f2a487640b6371b682301",
     "dv/blocks/bus_blocks/tb/include/axi_write_cases.svh": "7c20e31d23e50a6be3a259ba256064eb23136b2785b485a3c37eae2f07d49966",
     "dv/blocks/bus_blocks/tb/include/bus_agents.svh": "5c47da0d1ac1903ac7a45287288f150b63381ece544bcde6cdea9e6ca8f76349",
-    "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh": "aee7e955860263cd59b7e4297301587662bfcd9e95303b1205aa61c1c185e616",
+    "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh": "ae318d758af06c0cad81edde81c757cedffba4b548e4e9b482935b21e5353f9c",
     "dv/blocks/bus_blocks/tb/include/outstanding_id_cases.svh": "b1283d5eb00ebb11565cfd322904f9a68962c7d6f1275f82ef261ed970cb1c54",
     "dv/blocks/bus_blocks/tb/include/scenario_sequence.svh": "29a493aeecab9f848f4effcfc28a7c436bf688005da17b5c7ca64281d1053af2",
     "dv/blocks/bus_blocks/tb/include/signals.svh": "ae662a3de535b58ccbcd558fc8ab871031f9da620caef8bf2ae168a7b65336c8",
@@ -673,75 +1109,98 @@
     "dv/blocks/coherence_request_arbiter/testplan.md": "5978dc78b4479e7a6e15cc1126177bdc0a5c1953be9ceda7e11bc609e16cf46a",
     "dv/blocks/coherent_cache_axi_subsystem/README.md": "f70731a37589fe664e20d073f7edac80a41a62a02b19f61421187f8ac0b73e4c",
     "dv/blocks/coherent_cache_axi_subsystem/filelist.f": "7a5363895d9b056bcdf919142830d802063cf0f106df303c3c573b94e8a0dc5d",
-    "dv/blocks/coherent_cache_axi_subsystem/tb/CoherentCacheAxiSubsystem_tb.sv": "2e3fa5a85a7b1a5405e3d0b1e1f96b1edbd881068a6d18e6b67377cfed618d23",
-    "dv/blocks/coherent_cache_axi_subsystem/tb/include/axi_memory_model.svh": "30b0acf50c50c2d3a98bf8a7b46bd61b7faf1bcac4767a0094a3740273bbb107",
-    "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh": "dc46bff36e1a9e202cd6a7288cd963ab23521bf120689fc865b0e4a2d3f24a8e",
-    "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh": "a28af0ab65a36054b1d242ea9c6d5d50f1f4db3c14475bf932c66e7d785691e1",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/CoherentCacheAxiSubsystem_tb.sv": "4258a981ce36f12f649cea95be223043e36530fc98cb38a3ea31390f00280ede",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/include/address_and_mmio_sweeps.svh": "83552c5136191478fad992c7cc51283e8f7b2256f8160bf3574497c681045a5f",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/include/axi_memory_model.svh": "9936cbac267a5208c79e0df6896f6a9a0ad68c8407af283a38e5866e4646398e",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh": "8556e93540baa3733b455339c1f3d5eb1ee81d49a89b45490bfd50833bb4bf36",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh": "635015010c934d71f9d07ad8ae52b1dee00263d7e694114cdb25957b47ea20fe",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh": "d7cbc12f2d175d88bfdad7eed4c5889363b334080083526342d66cd7467e1349",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh": "bfcd4b119c764890efb9fc6ce7c13f77a79416c408bb304b633044ff9672791a",
     "dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh": "a8729a93bece49b841cb9e59ddb7462988c75ada180d8a53015f7b6de0437411",
     "dv/blocks/coherent_cache_axi_subsystem/tb/include/signals.svh": "8a4503c976b0fec8d9b4c01c1fe1b0f10e6478d913b921b6de58205804daef84",
     "dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh": "3662973e5f9de791d4805304d3c0baa31aa6f06e057ef751a5344a106cee933b",
+    "dv/blocks/coherent_cache_axi_subsystem/tb/include/writeback_payload_case.svh": "3a5dd9e34e8cbf6af162ce9119aa02db7b470243805c91a4396e4182140c6e7d",
     "dv/blocks/coherent_cache_axi_subsystem/testplan.md": "a651f2331683be2d25aecd69c6fb622272bd5f4c112f437e891f18c53e5816b4",
     "dv/blocks/coherent_cache_subsystem/README.md": "79ff1d3474c327b8099a36a4feef469b87f8df45e1d4b85556fede1534e285d1",
-    "dv/blocks/coherent_cache_subsystem/filelist.f": "63f6a41a226ebc808c66cf5cdcd9f9707fa2fb2dc6f4b76eebee18b2fc673e3f",
-    "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv": "110543304589c0e4eb30606c03660e7d1bd63cd74a492eb7d15666c41ecbfa58",
-    "dv/blocks/coherent_cache_subsystem/tb/include/backpressure_cases.svh": "72f8c52fe6169f66160f365214e181fa340307efb3193240822a6a13af178c0a",
+    "dv/blocks/coherent_cache_subsystem/filelist.f": "893886002ec0f312a8c72f13d784b59eb25d43502ea928459559ecb8ce82c082",
+    "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv": "6da64eb2a07f75e0e77d32971d7a7e39693d393939c5ba64b097c372c98f54bb",
+    "dv/blocks/coherent_cache_subsystem/tb/include/backpressure_cases.svh": "deef2aeeb56c4ef385e6f3853593f793de3d8deb6aa6a595801b7d5928b1cbe2",
     "dv/blocks/coherent_cache_subsystem/tb/include/coherence_invariants.svh": "3c31f97779223e319a0f4e5bb099b5afa3f592247fb2c9836e6c6cb8f211ee4b",
-    "dv/blocks/coherent_cache_subsystem/tb/include/cpu_drivers.svh": "694ef85eb9b360dd098beb1b31d90032ae45fc94a1a71e04c557bbcc16422b33",
-    "dv/blocks/coherent_cache_subsystem/tb/include/error_and_summary_cases.svh": "32cf1c9c095f5dde091aba9b54008128778f6a0a147ee0b4949d1f985c6e498b",
-    "dv/blocks/coherent_cache_subsystem/tb/include/hit_under_miss_coverage.svh": "0b22e43abbd945c5b26ec29e953899ff42861549d798df3da147529df44cd891",
+    "dv/blocks/coherent_cache_subsystem/tb/include/common/coverage_gap_tasks.svh": "e3bc99fe7afe724e751fa2cae40070cbc785f70a72ac304fb532212d7c9999d2",
+    "dv/blocks/coherent_cache_subsystem/tb/include/coverage_gap_cases.svh": "902921d2831288c7c0e08f3e3c3aecb57d78985978368af4c768b7856968f853",
+    "dv/blocks/coherent_cache_subsystem/tb/include/cpu_drivers.svh": "d67dcfa640b09c6b3991052ac962545942a89e4669a3c9118a8e089ecd6b4381",
+    "dv/blocks/coherent_cache_subsystem/tb/include/error_and_summary_cases.svh": "9188de1b4b47295ed1e41aa281aa5a9c20a99e04aaff977d81afab566e317191",
+    "dv/blocks/coherent_cache_subsystem/tb/include/fault_injection/illegal_state_cases.svh": "69cc440b26159a2c91f257f7a7f303eb28c8eb04020e256fcc38efa8de37e4bc",
+    "dv/blocks/coherent_cache_subsystem/tb/include/fault_injection/protocol_error_cases.svh": "03a6c4ef2264a9555569f6f1862e24b9dddc5d672a00a350194c2596a8eb9c4e",
+    "dv/blocks/coherent_cache_subsystem/tb/include/hit_under_miss_coverage.svh": "c9bdd3b5b92777140ff7c1818b6687a93909612c7b26f0177c3a846c02a462aa",
     "dv/blocks/coherent_cache_subsystem/tb/include/l2_multisnoop_victim.svh": "44201ca5386fed07354565b2bf9ea8c169a1688cedd2152edc1ba272914df867",
-    "dv/blocks/coherent_cache_subsystem/tb/include/memory_model.svh": "a04663cc80cbfa61f8e82f9cda33133c7a15874ca634df158dc19d08215a71a7",
-    "dv/blocks/coherent_cache_subsystem/tb/include/mesi_and_concurrency_cases.svh": "f5cb9c3b7fd4d318e901b6d77f5238967b28eaf00f432faed0652dd9ee3cc086",
+    "dv/blocks/coherent_cache_subsystem/tb/include/legal/backpressure_cases.svh": "bb209f16b4ee145d1ec356bf723f9b884103332984c25007afdbd15f25cbd567",
+    "dv/blocks/coherent_cache_subsystem/tb/include/legal/coherence_cases.svh": "62d3ee5c8ca1b120fed0ea3f549a3555f0ef53d8015f12473347b6b5e927dd0e",
+    "dv/blocks/coherent_cache_subsystem/tb/include/legal/mshr_cases.svh": "f128529056cc102307f24822f43ebcdf468c5721999238fd876561cce6642b2e",
+    "dv/blocks/coherent_cache_subsystem/tb/include/legal/replacement_cases.svh": "46ce6eec179207fd84e535ae547c1ea7e1eed3bb6a0e28acab45e70f89d82e52",
+    "dv/blocks/coherent_cache_subsystem/tb/include/memory_model.svh": "121404473266fcc0bfed715d64e9ce31d58491fdf7fc1c4ec80e23437aa0e9e0",
+    "dv/blocks/coherent_cache_subsystem/tb/include/mesi_and_concurrency_cases.svh": "917b1bf0640b9e65ddbc05870329f20d5bce8a29788d1c33ae1c99fde3b3cec5",
     "dv/blocks/coherent_cache_subsystem/tb/include/performance_monitors.svh": "845950c568da8315a9954528044ea1ee9a49325021831fbcb62b0459edde7fb3",
-    "dv/blocks/coherent_cache_subsystem/tb/include/random_and_reset_cases.svh": "74b635fe57fcaee67743fcf0e505c21e894f70d5f085836cfe22baeca0a55f4b",
+    "dv/blocks/coherent_cache_subsystem/tb/include/random_and_reset_cases.svh": "60e719587e55e4c04d275814ca4b580ffa12f31cc21105dc15a0ca05c934f00c",
     "dv/blocks/coherent_cache_subsystem/tb/include/ready_valid_assertions.svh": "0a9651ee28d0558919aed5f88c4343f831acd9f8a74e7b0c49f32da64dc76282",
     "dv/blocks/coherent_cache_subsystem/tb/include/reference_data_model.svh": "42972618e2391af2a4a1c0e97a8053c3f727cd908123efb846f0531c7866ed5e",
     "dv/blocks/coherent_cache_subsystem/tb/include/reference_protocol_model.svh": "0329a38781d830b010bb737eeaefb8acfedaf7a12f09db6e4e469c0160f3e8fd",
     "dv/blocks/coherent_cache_subsystem/tb/include/replacement_and_l2_victims.svh": "967e0e6ea59d48f7136c72cba529f51943aecdba07373687c23f000f8028e342",
-    "dv/blocks/coherent_cache_subsystem/tb/include/scenario_sequence.svh": "2e10eed4788e9539253da641245ba874046d8f0426d731ae8b2a538dd535e764",
-    "dv/blocks/coherent_cache_subsystem/tb/include/signals.svh": "0ed87b42c53c1337aa02e8b5e3fc735131520b09b56ea7c9fa36bf42653daa34",
+    "dv/blocks/coherent_cache_subsystem/tb/include/reset/reset_in_state_cases.svh": "80bc68bb5bbb399688898035f90b9aacb0fda7690865aaa1bc0c30ba78bca67f",
+    "dv/blocks/coherent_cache_subsystem/tb/include/rtl_fsm_coverage.svh": "f319bc8cd9343d078774cdddba5a34a407fd0d4e786624dac1021f1b6a0e90d7",
+    "dv/blocks/coherent_cache_subsystem/tb/include/rtl_fsm_directed.svh": "b8c2df87ac4f4a721a10c6e4169f4aa850b81dd8bb7b98e0363002f9cd241c7d",
+    "dv/blocks/coherent_cache_subsystem/tb/include/scenario_sequence.svh": "b5cc7feafb86cb91fd1e3774588f1476f38174b23ffa113f2fcc1e09e82299ee",
+    "dv/blocks/coherent_cache_subsystem/tb/include/signals.svh": "5da4157dd8d4d450a8d5847eca4ed9c5db67651f7798dc2bb42caa406e9b634f",
     "dv/blocks/coherent_cache_subsystem/tb/include/transaction_checkers.svh": "bb24841233aa12a3bb796a210131efb7e1c7f13e43453164d1ed10b2869b8cf9",
+    "dv/blocks/coherent_cache_subsystem/tb/include/whitebox/directory_cases.svh": "a90e5664b7b7d3a21387f32a621d1cf1b543080b3c0e48547d59a71ccf89bfef",
+    "dv/blocks/coherent_cache_subsystem/tb/include/whitebox/internal_interface_cases.svh": "0257cb78153375e5262139b9d3c44f214fb871e45a1ab0184cfb1e813ed9308a",
     "dv/blocks/coherent_cache_subsystem/testplan.md": "8437c0f54630d30980b7a29c688b5d750bdbea32697613d946c14c4116e61daa",
     "dv/blocks/directory_controller/README.md": "a136d81bdb58b479329bea7d251f18a1d9d1606228f063c5061a91d8338d5421",
     "dv/blocks/directory_controller/filelist.f": "ba1faeb90ec1a2b99cce410c6cfb4d284a521bb1679e3e5120d866164ae2d022",
-    "dv/blocks/directory_controller/tb/DirectoryController_tb.sv": "81c3926089fb33dc00fd8feba1906aa90dc05c6d3756ffbf2181dd3f1efe348c",
-    "dv/blocks/directory_controller/tb/include/directory_agents.svh": "8ca7090bb39687a001174100567d791daed0a61345e24fb6bc2b0336f3fdab2b",
-    "dv/blocks/directory_controller/tb/include/signals.svh": "b2c6a57ffa76173e08b68d35437bcb88661452f2f91468f09824f5a86fbd5e5d",
-    "dv/blocks/directory_controller/tb/include/test_sequence.svh": "dc98759b6ebf128fc68cc3874c2eabe75a6688676d054e508586dbe891011eef",
+    "dv/blocks/directory_controller/tb/DirectoryController_tb.sv": "51774b5a74aeb7d9f00719279dbc8af5ed327010916380791fee0c433ccfc8cc",
+    "dv/blocks/directory_controller/tb/include/coverage_cases.svh": "d991d18f505252eba566f6a201474e8da92e2f18deab9a3614d458d29a656ee8",
+    "dv/blocks/directory_controller/tb/include/directory_agents.svh": "c2205e2d37d6cadcfe342baf6b85eb9fdbb25890845c5de8f9ccab59aa76ee76",
+    "dv/blocks/directory_controller/tb/include/signals.svh": "83b1b927178c97a0cebd16279cf52f207d09ef64bf09b54435d57749e500a771",
+    "dv/blocks/directory_controller/tb/include/test_sequence.svh": "1a421bb7a3e704db9de745c975216b45752392930ff8a1c4e96b3203aae31c15",
     "dv/blocks/directory_controller/testplan.md": "87d2c9b2fd92d725f592ac7f5f04224aa74b51a251a0895c497f6a89f196a8fb",
     "dv/blocks/directory_mshr_bank/README.md": "cb23c0aee1d6b32ebdc889ffc7df9048cc740420d37301f6d0c2ab3f6d054361",
     "dv/blocks/directory_mshr_bank/filelist.f": "06f73bd8b5c19471e738679a54b58fa9e916c0364fb8b7902fe9d52c5f5942a4",
-    "dv/blocks/directory_mshr_bank/tb/DirectoryMshrBank_tb.sv": "789cacb26ae0783e3037a536719898a9b6c8e039bde94a745a7355456fec8d13",
+    "dv/blocks/directory_mshr_bank/tb/DirectoryMshrBank_tb.sv": "d181196195757cd88d15b27f20c86873aae83513568369d867c7dd166c2805c5",
+    "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh": "1721794500f152bc88df2433b3d8c953933e418e43d6a57ecc2b67698dcfc8d5",
     "dv/blocks/directory_mshr_bank/tb/include/context_allocation_and_routing.svh": "6221f22db6f4cdbfe1f54b8cab680885a159ee164de81253abf7942ca0ad7a8b",
-    "dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh": "6f2fa362198545793c43abee74d30f95bef4932ec631f97c419663b2a61f8432",
+    "dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh": "ae02a5288ed4afa564fe14ecc0fce18567f770317b0c404d1ccb531c03bf501e",
+    "dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh": "8c4c811700000593be9b06d43bfb9bf6c5d01eed89f4f6dc966e1e31256d177f",
+    "dv/blocks/directory_mshr_bank/tb/include/offer_lock_closure.svh": "47f5b2c6fc3d0687d45c81e086e706002092aebae7602ff2e3077433c1187e1f",
+    "dv/blocks/directory_mshr_bank/tb/include/owner_retry.svh": "a42fc8a78c395c825d96ece127b282a2417a1abe738c9bf171a5ec273205f56b",
     "dv/blocks/directory_mshr_bank/tb/include/reset_cancellation.svh": "a213dcdc4e0e39dd0016572b8781d24d0bdeb1fae207ca8a91386dec0d713054",
     "dv/blocks/directory_mshr_bank/tb/include/same_line_put_serialization.svh": "70aa2f862f64278b4cba11ac8d38bbd93185ddec0958d3b1d62c760b327c918b",
-    "dv/blocks/directory_mshr_bank/tb/include/scenario_sequence.svh": "1aa9a96f609be2be687d3874bd0a59e5824c236d2d734e5556dccf0fa08eb72a",
-    "dv/blocks/directory_mshr_bank/tb/include/signals.svh": "4c94854835450263f482b574481ba1e2ac9aaf6c9830e43b67adceba50388803",
+    "dv/blocks/directory_mshr_bank/tb/include/scenario_sequence.svh": "5a07f18ff489b70890cb57215e8ba69f979b7c9c733e774318fb6daacba97704",
+    "dv/blocks/directory_mshr_bank/tb/include/signals.svh": "f4b29a581512d641145ec31cb7a7576a4690fef4f8d9d477b6cd246fa859dd4e",
     "dv/blocks/directory_mshr_bank/tb/include/snoop_independence.svh": "b31eb761cc0a0e747d0c37a9f5813c98e6c7e779bee1a38d1b6f2ff832df72f7",
     "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh": "e06b2c713a3790cd8cd4365d6bb7130bb94c23b4b5d73e416512ff8616d84fd4",
     "dv/blocks/directory_mshr_bank/testplan.md": "79cfb6b0311d2d295f8a3e5d95d45b229f2a889fb7343ac45d10895dbab3d004",
     "dv/blocks/dual_l1_mesi_cluster/README.md": "3e55ae054cc7e1c17d6ff12f1b7aebe1b8a70db0b616d0c25b64c418c3dd04d5",
     "dv/blocks/dual_l1_mesi_cluster/filelist.f": "e2a74274ff21d51b814e71da10a4596f363ccc266f94ff91041d2920ae5717d1",
     "dv/blocks/dual_l1_mesi_cluster/tb/DualL1MesiCluster_tb.sv": "e2a74b187f045e8f9964c4fd52bf5191012fe6e547cb08cfae94bb3d53678c72",
-    "dv/blocks/dual_l1_mesi_cluster/tb/include/cluster_agents.svh": "3b53a517a11164016607329dc700a8ae5d77e80f796ed8fd6bf6b9ed91fa602e",
-    "dv/blocks/dual_l1_mesi_cluster/tb/include/interface_and_monitors.svh": "8267aa6fdd9dcb1ea9a23a60b6d5620fa54ae5ef364216562b091b091e049c5c",
+    "dv/blocks/dual_l1_mesi_cluster/tb/include/cluster_agents.svh": "f22ee0504818540e36205c5a0242c2f950dc0b50d957ef5c8ea0e74a71547083",
+    "dv/blocks/dual_l1_mesi_cluster/tb/include/interface_and_monitors.svh": "97371d894844b3d1f241efa492f7946a791f5cf46f13dc74b656207c95ae9808",
     "dv/blocks/dual_l1_mesi_cluster/tb/include/test_sequence.svh": "eb9cf1cca1c17bc2683359c07c1c9f373a481bde913a0c6ed6ca1857f7762990",
     "dv/blocks/dual_l1_mesi_cluster/testplan.md": "f9210749b59e7be19f23c3c4d18b8192ef5246ea34f0b7cf736d1e6ca2a181ee",
     "dv/blocks/mesi_l1_array/README.md": "dae6984ca03a18874d82ae2767657cc9163e6c907eb7365b28747736fa816d71",
     "dv/blocks/mesi_l1_array/filelist.f": "8391cd1c9c384cced933203dbce815c0e200a37bb70be14cc10658a0c0960644",
-    "dv/blocks/mesi_l1_array/tb/MesiL1Array_tb.sv": "33f5233b50c1a39ce885abd8d97b172bb6ef62c83b3588300e9a6173df85bf1f",
+    "dv/blocks/mesi_l1_array/tb/MesiL1Array_tb.sv": "c0137d83d63e8013520711fb29d48d4e821d01bf31988c5813dba10eada26d86",
     "dv/blocks/mesi_l1_array/testplan.md": "fe3448b849a52f3589ddf8a0f56fe612c53e00c38fc2b360438007e3e95b67c3",
     "dv/blocks/mesi_l1_controller/README.md": "8aa66aef0156883be1bd2df8787d7d7a08a32bd01b00ae26987f84f6086c7105",
     "dv/blocks/mesi_l1_controller/filelist.f": "8fe3750be7883e34091f358978bec943c69208fd40bd72cd55dcfe102403303e",
-    "dv/blocks/mesi_l1_controller/tb/MesiL1Controller_tb.sv": "2e7e08688ce36d10ce906277aaec9b0d63684b2dfd298d6cf89e1002bc537bf9",
+    "dv/blocks/mesi_l1_controller/tb/MesiL1Controller_tb.sv": "984d5a89122a2287c111bdccc5d9adb9d1278ba893d5f9e9c6b694ce00a82f11",
     "dv/blocks/mesi_l1_controller/tb/include/clock_driver.svh": "4e08d75c8d42ff607bbfb681d1805122193e6d516b3be372766d116bda707593",
     "dv/blocks/mesi_l1_controller/tb/include/cold_refill_and_local_write.svh": "c9b74269b19a8711c1d1e75e2ab95a7542b238f1157af99d39ede31f9b759b79",
+    "dv/blocks/mesi_l1_controller/tb/include/coverage_cases.svh": "23ff536bce72f7fe28f0083505598664ea5a6bad01b90dbef1209a5c6a12a62b",
     "dv/blocks/mesi_l1_controller/tb/include/remote_owner_and_upgrade.svh": "fd47d65f800ba7ae741591e277e6122b9960afece68251e0e0cc2663c5cb6316",
-    "dv/blocks/mesi_l1_controller/tb/include/reset_and_protocol_error_cases.svh": "7d017da25361421c5d1c8ab93cbc721404fed37dcaef95e02bfdb552ea6225b9",
+    "dv/blocks/mesi_l1_controller/tb/include/reset_and_protocol_error_cases.svh": "aa29ced02b0ad9c71aaf5846f8f8bfb70b9a1eeb8009719a619a1b61fdb6b0c7",
     "dv/blocks/mesi_l1_controller/tb/include/scenario_sequence.svh": "ec0cac35ad71423f87313cc492603d2464321e1be31822040f8efa2d066204ac",
-    "dv/blocks/mesi_l1_controller/tb/include/signals_and_dut.svh": "4cf2b44349200eb3f243812bd4dcaee74174a2447c82cdb9d7925cd3aa81c491",
-    "dv/blocks/mesi_l1_controller/tb/include/snoop_cases.svh": "dfe9f1c42a6adf8462b7bb061a3a9d74e9a4325b45dd0d3874b08a4d10eceffc",
+    "dv/blocks/mesi_l1_controller/tb/include/signals_and_dut.svh": "c6a927a0f98ee69bc12fcc0265db30efffea7789847392125f4f5942acf4087a",
+    "dv/blocks/mesi_l1_controller/tb/include/snoop_cases.svh": "bb0c988f95afab8d955d7de428efcb90fb369058338479d54ac8440b8a43e013",
     "dv/blocks/mesi_l1_controller/testplan.md": "8cbd9171066f09f6e5f9e11cada8a99b326a8fb5c13f73f5047fec402e8f760e",
     "dv/blocks/mesi_l1_snoop_arbiter/README.md": "41d8d5edce877239862f91fbe7d269af3301b3713b32daea5d0483f366cfb718",
     "dv/blocks/mesi_l1_snoop_arbiter/filelist.f": "9908a05bad0582c94c1e3d2e39890d5ccef7d203b7beecc1b0eb0b736268f17d",
@@ -749,13 +1208,13 @@
     "dv/blocks/mesi_l1_snoop_arbiter/testplan.md": "41156db53e0755d608d0111bc2c369537e5df56ee281cf2dd7085e863f871668",
     "dv/blocks/shared_l2_directory_array/README.md": "8f0df5507b5a9a3ce48b2d7c9eada186aab62f324f1abef62c45477255b7c9e2",
     "dv/blocks/shared_l2_directory_array/filelist.f": "1f2df34e40d7a71f7a42d9a027a09672ac7b760a7d58b716154215a2973b3c55",
-    "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv": "21a3408e6bc2c2ad22d35c56c8c560c01f91ed5fd68e31a0c635f45514bfef38",
+    "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv": "44a0cfda454761d9ec74876f6cbb0ac6b76d1baa1a0be975684f7ae9a2e21e95",
     "dv/blocks/shared_l2_directory_array/testplan.md": "8e6bc34f2ea8e9f8f1a697e080322048a80111b7b702eb831939b049007fef7c",
     "dv/blocks/shared_line_engine/README.md": "437c0da7e748a67b7cb63833d53145df1f1035d14d5f27fe5601bb068a40a3e6",
-    "dv/blocks/shared_line_engine/filelist.f": "e7dbd0b9ac5341cb3f0bcfc411bbadcf0a8fe17857de0301ab4703e76cc8044e",
-    "dv/blocks/shared_line_engine/tb/SharedLineEngine_tb.sv": "3c70e6e2afd4bc3d26f5bf8f1ac10465502404b7b74eb4e491d0c97e6f644e2a",
+    "dv/blocks/shared_line_engine/filelist.f": "a5642b38774ac5cef9ba8100d325a5e4b9e770f2f6b9b6649118fd0ee5583027",
+    "dv/blocks/shared_line_engine/tb/SharedLineEngine_tb.sv": "1f32ab07c56a4e0bed2442e9e2d094818e8743e462cda5764200db6637f24337",
     "dv/blocks/shared_line_engine/tb/include/engine_clean_victim_case.svh": "6d6cdbb5b399e43c5da7edf108e759dd6256f126e7c8f4f4b0a68f7d1d6f8bbe",
-    "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh": "e1bb4cf1506afb6a24f405075dfe35e6cc992c93e9ad7977cb49eda43dfbe65f",
+    "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh": "b93011b4fb0be1701c0e1a533bc3585c4bab8e9775f26b3cd5ae9f582181393b",
     "dv/blocks/shared_line_engine/tb/include/engine_fault_cases.svh": "f5f6d693fa79aa6ee30beb056c666a7a08b2670411fd517c1613ef8f9c3b6960",
     "dv/blocks/shared_line_engine/tb/include/engine_grant_cases.svh": "5f1ed0d973f8243699e12c6cba79572aeed376351c89af5fb61c29744732fed5",
     "dv/blocks/shared_line_engine/tb/include/engine_test_tasks.svh": "4c1b4a747384f935a7cf32cc57c8d8f06ae086f3b3fc1253e716b368616c0f28",
@@ -779,32 +1238,38 @@
     "dv/coverage/__init__.py": "496feb4ee6bb19f36cd26a9ec9f7a652bb99c97c24904eb31fdf62cea0a62061",
     "dv/coverage/checked_cross_evidence.py": "bc4dee8603c98b1fd28efdb95ea1d12894442c44f6c447e02a94e6c7d93ebae4",
     "dv/coverage/closure.py": "951f9645c6d8c20a997642e48f6c76d1f5fa6894155d8c2ada74bb5a2c15982a",
+    "dv/coverage/code_coverage_capture.py": "4b6ee8d6880fc393607ab8c7dbcde39277ebdcee6f58594bc1c8a395ac4c70f0",
     "dv/coverage/coherence_closure.py": "4f7165f08cafc31c41c7c0f6cda2b0893e1c2ae08dc9771e4c33ddc524495d0e",
     "dv/coverage/coherence_coverage.py": "d38d3923f15ef597513def4e9727dbb4abff24b49865da01fc210fcb20cd404b",
     "dv/coverage/coherence_gap_review.py": "0fc4a895d12b7a449c350a6042d635a1e3d0413c922e883d3fda0fb836ae0468",
-    "dv/coverage/coherence_map.json": "2612f3fdbc42b11da9fe41cdb6238367304f48afc194ab5b2d97643fb2e52c7a",
+    "dv/coverage/coherence_map.json": "ff10c76c691e86c695c2f927f1ba934336baab37366e3d64b6cf597e76f48327",
     "dv/coverage/coherence_waivers.json": "1a53dacac2848b1e0f8989f876d8f7b27c1afc641c6fb7fc2348f15d24551c6a",
     "dv/coverage/collector.py": "c6711a7d8d49e6c48714a091df2410ba0395bc661c4085ac42b1c385061c54f0",
     "dv/coverage/coverage_closure_matrix.py": "e3b7eb47f85dc8f4046014304a196780144ecdacdf5d826d08eb0092b380c346",
-    "dv/coverage/coverage_raw_runs.py": "7ce8528f9ad46b4027540615a7135a2c52efaebb8bd04e6a681d5384eac0f062",
+    "dv/coverage/coverage_raw_runs.py": "88129a32e76bbf142cbb7f8b0c013f290f6834455fff680888352e05d29a74ff",
     "dv/coverage/full_system_closure.py": "f165131c95661646d0dfde5ce0436ea7a4242467afa3a7d50a9200f349385075",
     "dv/coverage/full_system_coverage.py": "95d33b9ee4cff17023475d12bb55aeb0601a09716ce5e1ce312e6650278f8387",
     "dv/coverage/full_system_coverage_plan.json": "7329744894ccdd0284f6bc8892264485fdc2e14ed6eb4536a3006321b1bfda25",
-    "dv/coverage/full_system_evidence_gate.py": "ed94e2cb0eb496060eb43e198699b488e504f9316acfca059c49e642485ccb20",
+    "dv/coverage/full_system_evidence_gate.py": "0ca966cf5f44136bcbfc50ed0228c54e0405283cbd3372d7d2f43538c0c37347",
     "dv/coverage/full_system_stress_summary.py": "0d9896882933697366e50451049af58ed67695036f691de9497130ba998acc83",
     "dv/coverage/functional_closure.py": "0d2237efa74eafe30142379fc9ea8bd5e619922679098debbe6e6becdb4bcc94",
     "dv/coverage/python_closure.py": "de7265e37e8721411b1badf34af5835aa3f86eb029bdf3f9c3df5c0807582a9b",
+    "dv/coverage/python_code_coverage.py": "63303fb26abd754d5675b4888c83ba2613bd3120be144c8849bff7bad3533886",
     "dv/coverage/python_coherence_map.json": "b84a9197ca4fe6f2701ab921500bb37e430e6a24ced896f047f88bba591d8460",
     "dv/coverage/report.py": "b9fbe5cd701544328955b5fb8c5962ccc102ce489dd4c25a7db390ce2384f834",
     "dv/coverage/rtl_coverage_closure.py": "599f764e5faa03230cd266434e88f9d1361bf5a0eaca18c4be6f2f346f914b17",
-    "dv/coverage/rtl_coverage_dataset_manifest.py": "66f0eef11bb2c23786f7a31cdd5e810e2629c65e5a5522262e0fa7aa402baf73",
-    "dv/coverage/rtl_release_gate.py": "ee52653720fec5128a2f1974e16ad7285daa0c7814a0423371e6176e6748b4e4",
+    "dv/coverage/rtl_coverage_dataset_manifest.py": "8ca81af3fffc276be38f4fa639b58317e5ae5a82e490172c367b2bd5b4cc8f93",
+    "dv/coverage/rtl_fsm_coverage.py": "417bc8a5570f5f8d7bb431e961171f0a901f915de7a0e6bebc1d9ccfab5c4db4",
+    "dv/coverage/rtl_release_gate.py": "9867e8fe064f6586a38dcc2d4a1a278578c2b20df29f4f5a74bc8c9a87c680a2",
+    "dv/coverage/sv/rtl_fsm_engine_fault.svh": "1946ecde4eaebd6e721a4e9711d12223e686571e6b163a9c56cde07b8d5625c4",
+    "dv/coverage/sv/rtl_fsm_monitor.sv": "a56c93e8cd046f0f4326500cb8e30ddba2aadac5e56c9dd2ba03d0edd779e536",
+    "dv/coverage/sv/rtl_fsm_reset_replay.svh": "1fff4b87e6644903122c4c5da92d8877747152bc708a8427e154f047e4b2e1c0",
     "dv/coverage/testcase_selector.py": "19fe8274a4026910a26ebc114db40fc243f51f33fe87ce136179d48b60bc3cd1",
     "dv/coverage/waivers.json": "86ad405faad2454c6a95c9deb0c7c9bd39a0eac001ecbe2312d77b71e57184d2",
     "dv/env/__init__.py": "80820d68fc4e2d02fd69de72964bedba95fc144e8cdd62d6f3fdc9833de1dfe1",
     "dv/env/cache_env.py": "fb569ba2e8a4d343d775509f65dc45e973e9325f20692ca30b74ab8d39d90eef",
     "dv/env/coherence_env.py": "46d0e0ae6dfb91eea8cf843a97537b56e83a09564eaed5b97a71a824332eccd5",
-    "dv/env/full_system_env.py": "2ae3cbb794d6a2997b4bb20544caa00fa86ac939d1751482ec0216dc56f6127b",
+    "dv/env/full_system_env.py": "41f32df96878e79d3b3e3f26ac65a56b6d05a49f5371ae2c1bc6631d92bc4ccd",
     "dv/fault_injection/__init__.py": "9f34e34f54b8c7adb226c77f990d96f9e3acd5bbbb9e32abffa10a34e25b9092",
     "dv/fault_injection/run.py": "a05d50108e1b9bd8313d8433699d55c9fe3e1e1b9ceb3c656c32bcbe2a19d052",
     "dv/models/__init__.py": "32707ed9964d5afa530bc4b87f63bdc10468d4d3bccfef3f23643f2792f5fa8d",
@@ -816,7 +1281,7 @@
     "dv/monitors/__init__.py": "a2705d372b42626265b334e3ecd1932bcd5f3004b1c1a9e05945e18a5c537fb1",
     "dv/monitors/cache_perf_monitor.py": "0a88f1d8a511fdece96e8ef9cde7fc70397b3de1fa41ce12affc67aa98502a21",
     "dv/monitors/full_system_monitor.py": "8f75f6294d4e275325d27718f35779fcb2828cb7004aa750ed3a96e34fa7c477",
-    "dv/monitors/snoop_data_monitor.py": "7a82b77e585cff090103fbacbc85a5eb971ce37ed23d910e04c01c2cba0a043f",
+    "dv/monitors/snoop_data_monitor.py": "373bf6115b11b842afadc88ba83edbdb663aa572d6f24102bd539b75fd8192e9",
     "dv/mutation_testing/__init__.py": "e3d934dae0e290ab5258cc3d23a3abae8aee89a90148dff1d0c814096512e06e",
     "dv/mutation_testing/axi_adapter_mutations.py": "2f0b208b717d36e7949791a1fbb4e2ecc0d0592124592ce2b988ede3f9cbb82e",
     "dv/mutation_testing/coherence_rtl_mutations.py": "e7f0475d9dab7c9d89ed1f5de5abde2bbeedcaee19e4d4ef54d0035114956950",
@@ -834,14 +1299,23 @@
     "dv/sequences/__init__.py": "3279d14b23272fd8ed7d4672494d09e638f0a77cc93c607cfdff5815678e42aa",
     "dv/sequences/coherence_sequences.py": "39def3dae864bccfbb244a8193d7248f290b0e0b3689c9c37097c195eaf078fe",
     "dv/sequences/cpu_sequences.py": "a8e24342a8534adff76b8025b0c315df6207faa2cf8adf14644ca37047223440",
-    "dv/sequences/cross_agent_sequences.py": "f12156825c18d5788ddcf29c9abd86ce7909c50a8dbdf4568b13f97d9439d857",
+    "dv/sequences/cross_agent_sequences.py": "7fa3934ffca7dc229d257e9732395ca5b5b3873721d34543b8d477abb2baa6a4",
     "dv/sequences/full_system_replay.py": "e8ec64d38ed2a6dc922b4ca1cdf97f26597fd64da2c1664536cce06c84342ed3",
     "dv/sequences/full_system_sequences.py": "642d09f03f760441adb129bb0dfb857f1ef117920290822f4e7bfcd800843c1f",
+    "dv/sequences/litmus.py": "c5e43182948574c58d4c803cdf957049ee33941133faa2639de6308deb1a1048",
     "dv/sequences/trace_minimizer.py": "079b6a590d27601d71247966f14c6ce4ff99fcb0366e072c11dd7219cde3cb79",
+    "dv/sequences/trace_replay.py": "b9d1967db253b9e76eacf2bd3146b7e94282922a2b984effe5a05d1808e509bd",
+    "dv/sva/coherence_invariants_sva.sv": "8507994540f4d67b37e3ce7fb6cdb6d3085c04f332700d222be56af9b366fa51",
+    "dv/sva/coherence_sva_binds.sv": "a8a77ca8b1f524a885a7f28af93c4d9cd4ee7e8f7749ea2e9c43df0192a7e217",
+    "dv/sva/l1_cluster_sva.sv": "4ae821ca886685ac86a3c0f51efae6516f197d854437880d035c5de470f5f7fa",
+    "dv/sva/protocol_sva.sv": "f521558334fd4b92ceae26a518540177c4c92dfc560b06d64c88cd38dfa4be43",
+    "dv/sva/sva.files.f": "afe500aef91479e0ee94766bcb34923ba9bd559efeeef094ab78d84aaba41e3e",
     "dv/testbench/__init__.py": "3cdb373b442276a89dac96cf5824a36e8eb2bf59b2ee58edb793bcb439d877a6",
     "dv/testbench/cache_testbench.py": "a6dc5a045fe83cf2aabbcb1c823ddacbef66465e1938afc3fff56bbb0fe06de5",
     "dv/testbench/conftest.py": "67428a9e209b9b4cb3db0c1209b6d01b1d5ad8f166083b939019d2ff975a3f27",
     "dv/testbench/fixtures.py": "ff70c84f9cf83915e7e41d87ce1c6c5de145060b17daeafb3b5a66f7afb785d4",
+    "formal/axi4_adapter.sby": "0013a2abce480359f757b378d341f35f7b7867044c0a969b786db1d8b7f98785",
+    "formal/axi4_adapter_harness.sv": "3c6790980fdb103948429cc59f81a259704db9faf71ece728369e0ae56e7fa48",
     "formal/cache_metadata_invariant.sby": "ed4e64b4a715bf2bf2839a93a9ab6a01b9b60dee154dfeee9c82e9912f31f056",
     "formal/cache_metadata_invariant_harness.v": "4e5bf9f7437fe48ab3c1f98d4431236fcfe33966c233c368978f2c57474cde1e",
     "formal/cache_metadata_reachability.sby": "6549639524b50161ceb97839d0b3b3cee263633dab21abb6ced3be6609cd6a35",
@@ -860,18 +1334,20 @@
     "formal/cache_stage3_stall_cover.sby": "25d2454be0cb7ab6c23d4d03f451c1b68bb9396f2ed42d30097b1368c4117997",
     "formal/cache_way_selector.sby": "3daa230504fea598f2b3f5624c05590ed723841a1ca1bc2cd624fc81b752b804",
     "formal/coherence_directory.sby": "f79cbc9fc8aed33065bc503f53892f013a602b7d23ca7dddc4179252552818df",
-    "formal/coherence_directory_harness.sv": "5720daeb3c49683b1ecbc30a11c810edbcc3bc25efa80b6ae5340e223d68b454",
+    "formal/coherence_directory_harness.sv": "f82b121bea32706ee49aec7d2ee81d2ffc785b5116cd3b0fef3bad3ab3f33a31",
     "formal/coherence_directory_mshr_bank.sby": "cfd6a948ad892ec9ac4e628655980df567bdb0a836a6d086fb6d53a8304487f2",
     "formal/coherence_directory_mshr_bank_cover.sby": "3fda2ae259b384e7e82a94f7315a0347f2184e4e6c59392b216b4238593ba998",
-    "formal/coherence_directory_mshr_bank_harness.sv": "bbeaaf79671a0823f404e8fc7c34f73dbfef34c470182c078a545a46a5e8e6ab",
+    "formal/coherence_directory_mshr_bank_harness.sv": "f91e873f18ecabbf7a5be57476095741c25792206a34e7b2187a757b478c26e3",
     "formal/coherence_directory_progress.sby": "69b5899479093c788c074e89df2dd15b458175ece0925d9eec02d4842e92530e",
-    "formal/coherence_directory_progress_harness.sv": "87540744eabc973d7b6380a31a2391f5ac48b50520eab5eff71cc0d0aa002ea0",
+    "formal/coherence_directory_progress_harness.sv": "b9a115a4e5fb17accbc3e9b01423c882e779eab4cc9e94431ad04c4808976f51",
     "formal/coherence_l1_controller.sby": "9766a5a8706db2cfcf1d3b73a9106de1567bc518961fe5c25476df485cf5b9b3",
-    "formal/coherence_l1_controller_harness.sv": "a3f4f630b0f3867df2f57689928ec2648e55eac2273901fc35e9b4ffea750811",
+    "formal/coherence_l1_controller_harness.sv": "61e481a5bc07cb42051b5dff517e98c3b150248b5f2f3d8637c9ea2ea80237b1",
     "formal/coherence_request_arbiter.sby": "8d56f9ee58e41b40c3eff2cb1d2cea2d891349eb146bcb90e37e9a9001599a98",
     "formal/coherence_request_arbiter_harness.v": "ba6a92b88e050be7af772cb536bc509d1d87767889f544c3f2a1b9142cf8d269",
     "formal/coherence_snoop_arbiter.sby": "649500b1b1b79cdb23c97efe6d030a4c9601dc9e3f6bf5f5b9cdaf21ee22e86e",
     "formal/coherence_snoop_arbiter_harness.sv": "3947cd2713b1e9e2acd99f537e90fa0a1fd29c25d31ff3c650c90a58c2a08437",
+    "formal/coherence_subsystem_swmr.sby": "9660cb5626caabb916169144824f43ed0ca03c114f4bb9fbfdb311e39a68c2fb",
+    "formal/coherence_subsystem_swmr_harness.sv": "cb6271393479964c86d2bbb04568d73e84e4ade17ca13f761bd8fa0b10fd1ccc",
     "formal/mutations/run.py": "1253c6ad4891b586809c01382adb3170c3e27954e369222520b2eff0640435ae",
     "formal/replacement_selector.sby": "cc2a0e8f276481e60a1dd31eecc144ca27e4b38acab43d65b8562e63811d8c99",
     "requirements-dv.txt": "491026a17fcaafa3385e496864bc23f85690f2483ce777cf9727faca4cb186e6",
@@ -879,20 +1355,20 @@
     "rtl/Coherence.files.f": "06af9024a62bc60b30f2bf33550d1c3d9e0362f231377d964e6a9ce64bfcc667",
     "rtl/bus/apb/CachePerformanceCsr.sv": "798f51129c519c7b0b20e956e71e530c8acf8f0eb867d0f7e2bc8872c4572f14",
     "rtl/bus/axi/LineMemoryAxi4Adapter.sv": "e0a274002ca3f03d2bfc7ba65acf10880d9603b1b1022d46ca2a19bfa66fc6fe",
-    "rtl/bus/axi/MemoryRefillMshrBank.sv": "c2592378db9c071c39d90fc0c174712279cc206178d48a71cb9c237cc9616778",
-    "rtl/cluster/DualL1MesiCluster.sv": "50fcbf565d76e96b8335b6063d4f1454de01e83133bc5700449f88a66492cd89",
+    "rtl/bus/axi/MemoryRefillMshrBank.sv": "974a0aff123189bb971f5a99d0ff5457c05de64f3332fe52f3ed6b2eb1e9ab4f",
+    "rtl/cluster/DualL1MesiCluster.sv": "ff9b4020482c3aec7005e915f34c8df2c5ba1414a88e98a609d6b160a4342f03",
     "rtl/coherence/SharedLineEngine.sv": "268eb16e56bce7dc99c37f13fbccdd94ce69d293847bcc2059370ac2b534d364",
     "rtl/common/CoherenceProtocol.sv": "e184896a6b35152c7f6d4b9a8470ea8aeb40891e4cb3c10973990bc46cfdd3f3",
-    "rtl/directory/DirectoryController.sv": "18febf562aed53538ff5929bb6c7e48ec6c50de0730832c5dbdcc4cfa49db81c",
-    "rtl/directory/DirectoryMshrBank.sv": "d5c370d3bab3409214e8f5775c47397bcfeb6bf280d93e01c63893c4a8c91a95",
+    "rtl/directory/DirectoryController.sv": "47007fef500397b112d63c15d3697879e02282b8f1886cded77cef48e00279b3",
+    "rtl/directory/DirectoryMshrBank.sv": "092b3ee435e3dacc9b4002b5d4e23a15da4aea5084fde4ca956a3934eb51c7ff",
     "rtl/interconnect/CoherenceRequestArbiter.sv": "cc0ea69f05d0cfe9520ba6645042849223d7ea9c7dc389e35b44f37ce3951107",
     "rtl/interconnect/CoherenceRequestArbiterCore.sv": "7b3ce2989d0c4dcaadae47b731fe2e887e7da6d98a0ee624bf38171163f1720b",
     "rtl/interconnect/CpuMmioRouter.sv": "2f3e129ba67949c8de0cbf74ee151ff8bec5e89110b706dcc8432100db4b8966",
-    "rtl/interconnect/L2LineWriteArbiter.sv": "226f6ddf8e037882ba6c1b094f9e45f91fc9170c217e68d7c343616e359611db",
-    "rtl/l1/MesiL1Array.sv": "d8262ebbc8e3d94edc89016dd6795a2f55313c8abb6e823764f0769dc13fd295",
-    "rtl/l1/MesiL1Controller.sv": "21be7f1b19a6c217827e44f1122a7ecf191ab589aa829e18268ce16de981f90f",
+    "rtl/interconnect/L2LineWriteArbiter.sv": "57e8740e44921270155a004d92976d7d60975e14d1903e667a308575e55a02f2",
+    "rtl/l1/MesiL1Array.sv": "e4da768eafded92d17e9a6661479cff808da547eabe09aea8c3afe0ad24dead1",
+    "rtl/l1/MesiL1Controller.sv": "7b09fd6d709d25d667dfbb1b90b17f9d7a685d8b6759e8302bc13054bb8f8cb1",
     "rtl/l1/MesiL1SnoopArbiter.sv": "e0c84977fd94255651adbce03ee72b1df078538f7d317bac6a6b0a44a37ba29f",
-    "rtl/l2/SharedL2DirectoryArray.sv": "7f3805013905f7ede743403c1bd6de6abf6b6d444390efb5a1319ee374133b1e",
+    "rtl/l2/SharedL2DirectoryArray.sv": "da030956c0e8906324975da27d2830c2bd31b60ade5a63ae1222e2b82d5b86d5",
     "rtl/legacy_l1/CacheTop.v": "49685ae520729c4002909e5a7bbf66e5c1c22731809cd326d86265049b3df83a",
     "rtl/legacy_l1/array/DataArray.v": "7a602e929ef0d2920dfa328eb65d28e4761e9764d80ec7c3773eeebe83e7e1aa",
     "rtl/legacy_l1/array/DataArrayWithArbiter.v": "6080b9c5e9a4b49869d6cfd0311d37a7a3197f4671dc7996a11786b5bfd79ce2",
@@ -912,16 +1388,17 @@
     "rtl/legacy_l1/pipeline/CacheStage2.v": "85be2661f340219c7036e77e6ef7727b257e2dff5feab5b099be26c8e2794c2e",
     "rtl/legacy_l1/pipeline/CacheStage3.v": "c75b5ea985339b5b1ec1c8b95129aadbf1306034c95b1f319fdd856936827ec7",
     "rtl/top/CoherentCacheAxiSubsystem.sv": "8de813a432493d92069a75fbba447012cee30e793158b32f7b664291c31babb5",
-    "rtl/top/CoherentCacheSubsystem.sv": "da26c45ebeee0436b12baef5a327a5a9db46d4e77339ccc1bf2b7a9a4e7a0189",
-    "scripts/run_rtl_release_regressions.py": "e95b62bc7069bb8f8a48ddd7b30b08331feec7f896f72da609fa5481cea7c537",
+    "rtl/top/CoherentCacheSubsystem.sv": "bf6e36deeb6362466fcd134500e277f2a8454c146735d96b19bf3d3b9ec28298",
+    "scripts/litmus_report.py": "f5c476ab847689b6a15f1199dd1ba2ac79f92a079ab801c22ee18621a180f73c",
+    "scripts/run_rtl_release_regressions.py": "7728a77f01eda73005548d3c8b1f5b1abea06ded5543eb088ce2e75a393823dd",
     "tests/__init__.py": "b758764ba10439a4229d13f194b2a5aef8d0dca45b4788903b9ab325994ec92a",
-    "tests/axi/test_axi4_adapter_python.py": "9794e44b76cb672126b5047d9c17f41759fb7f8ce2f13f9864c3e9537ff6d3ea",
+    "tests/axi/test_axi4_adapter_python.py": "a80e906e8cc29b7dbbd48bdcbe570a00a6f2206196e8cb63c1ccf77bbbb3f857",
     "tests/base_test.py": "8f09aa4284ae06bd56b5a862be91f500f2d92ffc5779c0f32a931abeffd2626a",
     "tests/checkers/test_mshr_lifecycle_checker.py": "7edce2c01cf50ad9a126dec94a76a454304830e46018f7091df1adfb073a2808",
     "tests/checkers/test_trace_minimizer.py": "3fd059eca5b33eab6af88eb4197014ed3f18737b9011b3ac96c0862b0e58a713",
     "tests/coherence/__init__.py": "f3616f9edce6389217367d8720f49f0e08118b5e2a8db4ffc487519edfe1abe3",
-    "tests/coherence/conftest.py": "c60fb955243226885de4eae993dab887e7d8a62857fa77196f33563f76698974",
-    "tests/coherence/support.py": "3f56d1e4979483eee8ab41dc1c4c7ce0115eb66e9e5c166d3640411b871719e4",
+    "tests/coherence/conftest.py": "27c265c3b5f477b3149051a9198b7d6b42820a9613822ad25ce253ccb42de936",
+    "tests/coherence/support.py": "1facfb6ea4d130849aa6f44de1c4e6bd80f3492afa8764f5a888f043cc242e57",
     "tests/coherence/test_benchmark_v3.py": "406c2c42d5cb5526eb7abd203a00a13ef7cd4e80d1e9274a12c47b6961474436",
     "tests/coherence/test_benchmark_v4.py": "ea6ea377e8d3c5b01a0fc2ce4be60c875054ea01e9ee7c7aa90df4863f175f75",
     "tests/coherence/test_directed_concurrency.py": "172c9dc58cdb88cf10bf11e4a648b50ec0db5ea1c236edb16b2cb42086b35867",
@@ -932,27 +1409,32 @@
     "tests/coherence/test_generation_counter.py": "99439b4806bfb00c08b601ada38bcc62acacb82c099cb679f262757ef3da9446",
     "tests/coherence/test_hit_under_miss.py": "d9121b1f5096f3c8d1b29900f3eef7348ad5506db8c8a2dcee890610b56495c3",
     "tests/coherence/test_litmus.py": "172c9dc58cdb88cf10bf11e4a648b50ec0db5ea1c236edb16b2cb42086b35867",
-    "tests/coherence/test_message_passing.py": "bde9c764bbf1de49e0d239cc519596c8710f2816f9fbc3348e036436bfcb8bb1",
-    "tests/coherence/test_mshr_arbitration.py": "1588f26c424abe23e71bfc188b45deb9916ef6012c36b09ce16f2c24e32430a9",
-    "tests/coherence/test_randomized.py": "3de658fab52a47df6639e0f8d4d4daa4c91aee7de38c6b0ec782c4ac2a1c4c87",
-    "tests/coherence/test_recovery.py": "36ecc346b4b977d29aecd11f13f9b43d5d58c237c33ea8ec66db788fcef749ce",
+    "tests/coherence/test_litmus_regressions.py": "d4a71e388378f94c824d08e9a9fe1b7a4dc01e1eb07d10680e58e88be8910f8f",
+    "tests/coherence/test_litmus_suite.py": "16d0be2f48ffa3f205e5cac13b735eb9765ecb1bffdab75e9e64799c6d4b32d5",
+    "tests/coherence/test_message_passing.py": "6d528a3d381b18c695ea5d31f19fa78590c296cd412fa5b944b9020bbf210a42",
+    "tests/coherence/test_mlp_ab.py": "fbd02806b7000679798197460b3021a88222b119614ef9e49d69cdc30fca0830",
+    "tests/coherence/test_mshr_arbitration.py": "5d4a917371d96873dd928684b7fdb0ffee37de156de9d5c735b85172d848a5a2",
+    "tests/coherence/test_perf_ab.py": "cf05be039041fde2cffefef7b6d0481ba6aa0fb7c77011a7060d97bc7e31e47e",
+    "tests/coherence/test_randomized.py": "f1395aba01eb8223e59aba82907bf99b7e66a96a80fcc1977a7a36d62b39c885",
+    "tests/coherence/test_recovery.py": "a17408955b63989f3ab58ce78fd2518083bdd719127965ee290db46956a6975f",
     "tests/coherence/test_snoop_fill_concurrency.py": "e12e24f36e8eab65e8958290e2eeb6c13da103170e5885b1ef08b2e21ceee11b",
     "tests/coherence/test_subsystem_python.py": "59b5d111136e25aef25e3de6aaed23e40fb75203acca3970106c1ca4be98c149",
+    "tests/coherence/test_trace_replay.py": "caa43b24d612bf0b77ddf9b39bb18397fef4e334d3db940772850b291a2cacfc",
     "tests/coherence/test_victims.py": "b82707b951c6167a8be2b22bb2678ccd40363c73e7a226a5346a0db66ced1e03",
-    "tests/full_system/conftest.py": "afb2f73996962218b0f7aa01a96560a08af9ccb1badcebd7179eab2cb62d095d",
-    "tests/full_system/replay_candidate_worker.py": "03e4b1ce78fa16ad1785a417f8aab082fee78a37b7f0e841973942e704dd7b31",
-    "tests/full_system/test_cross_agent_directed.py": "8f17e6eff9c667d9507800fb83c09e459a029db0fd6c805d6b1662a8b341eb1e",
+    "tests/full_system/conftest.py": "b578dfb3d115843ca5f6895085b72685d5a049969040a1ee788243e5ed77aa3a",
+    "tests/full_system/replay_candidate_worker.py": "39d1a8676e7d8f3db0ee9f9ae541c41b9cda50c2a6de27fee718e29b346bc68c",
+    "tests/full_system/test_cross_agent_directed.py": "3e7586349d38cba0564252122ad1522ec89e2a5c3f48ca0aabbce0e27682b4a1",
     "tests/full_system/test_full_system_coherence.py": "bd9ee01ed0f94d0269b56577ef9375758ac301c6ae4236b5b20b167beaecdbf6",
     "tests/full_system/test_full_system_random.py": "d325e8c9de22f3e797acf15ccd250bbf5796643f4808da5980355d0ad09e12b5",
     "tests/full_system/test_full_system_replay.py": "07a29d751bb775c93934949503a5619b905345da83960e7ad29261572be230c6",
-    "tests/full_system/test_full_system_signoff.py": "1a19168088a36090365a690c22842ac5c263cd99d2ecb988eaca1d453f5cadd6",
-    "tests/full_system/test_hit_under_miss_axi.py": "fe0142b778f508e945bef95f21e0a80cac93289b9c67b1898f94784ad654458e",
+    "tests/full_system/test_full_system_signoff.py": "0e43d34810a750ee0251b3af63a42b65632a49d62bbe41adf25fddffd092ed00",
+    "tests/full_system/test_hit_under_miss_axi.py": "481af97c8991f3353346887c037edea3dd7335d859d9bdd70966792ea02357f8",
     "tests/full_system/test_mixed_agent_random.py": "1cccb96f407a2cfe5bac9fb3156e3cc7eca0a4b7f68a25cd0f5d9f7912680e26",
-    "tests/full_system/test_owner_transfer_apb_cross.py": "74dbe79fe071d76724dc4b983380fad0d36423677fc99b4b4efecd12b1a62f7b",
+    "tests/full_system/test_owner_transfer_apb_cross.py": "0f872d3141a9883c773ec1f4edf2a6e502d9d310780e7a6780d76174bda9774d",
     "tests/full_system/test_paired_l2_replacement.py": "266c2467437a3744f133646a8ae002e23f2d925dba8f0c0e18623babfe4224e8",
-    "tests/full_system/test_randomized_recovery.py": "d02c550cb80dd58630e7b427a5a6969fb83d0c32cce288d0108f4dc880a32797",
-    "tests/full_system/test_replay_closure.py": "ecf6ec85130f83ac008ebe93c8a71972600bee4f9f8b7b98b1f7107677074438",
-    "tests/full_system/test_resource_aware_random.py": "d32be0acedd70f84f4a065326eb1b63da902587d763358c6b153b7fcda439dc3",
+    "tests/full_system/test_randomized_recovery.py": "626f888247ede7ec74cb8d641bbb21f83e36cb7c158a727dfd8a576004967d54",
+    "tests/full_system/test_replay_closure.py": "8aa8d7911e1243717f13823b12c2c4b48a6ad83b89f5fb693709cde11e486cfd",
+    "tests/full_system/test_resource_aware_random.py": "5c674e69f63f828e1b36f518ab16d88cde275f1fd86fc902f567df953b3b3552",
     "tests/l1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/l1/test_array_patterns.py": "7afae04bcea9bc955e60293094ff98cbe537024b866607bfbd83334884d4fa5b",
     "tests/l1/test_backpressure.py": "812d742fb97a3b6cbead0e99761fa33d2f3bc6eaf996bcb61316d7b5bfd277b6",
@@ -966,16 +1448,19 @@
     "tests/l1/test_timing.py": "d22c6bce726dca2de43787a9328410ce096d05b4d4df4a94c211a969bc0332dc",
     "tests/l1/test_write_mask.py": "d35f85ae035fe03cd65915d0a7c02babe16e2fb561dd077e1b5bcbf070bbfe01",
     "tests/unit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/unit/test_code_coverage_capture.py": "0f611688866ec0aac849bd9a906520ec41d0db74e401d779bf475fd0fc3e4df2",
     "tests/unit/test_coverage_closure.py": "af861c9ba2e8415c9ffc07f0006d2e1b0b4e1120316ae1c20c74a93572989b15",
     "tests/unit/test_coverage_manifest_and_gate.py": "1cff88b7d2c47cc9de4ff32777e2d56d35beefaf686347e16eeeed62e670aee5",
     "tests/unit/test_dut_properties.py": "fe38b6bf5126499f94701222b9b3704794ba5e4db6b3c0ea30168d7c17b60269",
     "tests/unit/test_fault_injection.py": "e0e44fe52723e570e8ad5eaab5f9b14aef69f4d245def60532fd08bc923fd4bc",
-    "tests/unit/test_full_system_evidence_gate.py": "d6c77fe085b2b0826dad8901de11c2e551108f1aee3a30ac064c99321371391c",
+    "tests/unit/test_full_system_evidence_gate.py": "6a1e40e9584eedd5dba69cf60b2345e3e030656a81c91b411e2e6ae76bf5f5f5",
     "tests/unit/test_protocol_contract.py": "a16841eb5f09a332b43da2f24cd6f74008574f93642844f70c7c090b1c4e3351",
     "tests/unit/test_reference_model.py": "d8f332e51b76ccfe24b915cc2cd29386e65ae5816f99bc077cdf622d77f5bfef",
-    "tests/unit/test_rtl_release_gate.py": "a9dffee5138404b196fafeb6ba031d716d907577b23e78e0d693dd4763811a73"
+    "tests/unit/test_rtl_fsm_coverage.py": "35dbbcd639e45aceb4fbea5ef80cea3ba77cdf84eda19877141d2e2178dd012e",
+    "tests/unit/test_rtl_release_gate.py": "636f85df16e8af7acd9f04f254c2e706bdcbab73ad1208ba3a7d9e60976fd294",
+    "tests/unit/test_rv64_iss.py": "d86ae29605c6e63e7a702faa5f07fde8b21dd2d652b76c4c188a4e27169d3e1e"
   },
-  "source_fingerprint": "552e2c15801193839282bda632b0ce250d49af255d15cc7e5f462be36300f006",
+  "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b",
   "tool_versions": {
     "python": "3.12.3",
     "verilator": "Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)",

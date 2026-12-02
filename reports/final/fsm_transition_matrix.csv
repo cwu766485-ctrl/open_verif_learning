@@ -1,28 +1,429 @@
-Type,Hierarchy,RTL Source,State/Arc,Natural Count,FSM-Clean Count,Whitebox-FI Build Count,Status,Notes
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_ERROR->CPU_IDLE,0,4,0,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_META_WRITE->CPU_IDLE,0,1,0,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_REFILL->CPU_IDLE,12,3,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_RESP->CPU_IDLE,37284,6260,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_SEND_REQ->CPU_IDLE,0,1,0,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_WAIT_GRANT->CPU_IDLE,30,6,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_ERROR->CPU_IDLE,0,1,6,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_META_WRITE->CPU_IDLE,0,1,6,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_REFILL->CPU_IDLE,0,2,12,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_RESP->CPU_IDLE,2712,460,2733,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_SEND_REQ->CPU_IDLE,0,1,6,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_arc,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_WAIT_GRANT->CPU_IDLE,0,1,6,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_ERROR,0,4,0,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_IDLE,37332,6276,7,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_META_WRITE,9503,1602,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_REFILL,9310,1572,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_RESP,37284,6260,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_SEND_REQ,9519,1610,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[0].l1_controller.cpu_state_q::CPU_WAIT_GRANT,9519,1609,0,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_ERROR,0,1,6,COVERED_IN_FSM_CLEAN,Requires reset-in-state or error-path stimulus (not merged across builds)
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_IDLE,2718,467,2776,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_META_WRITE,1820,308,1841,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_REFILL,1743,297,1770,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_RESP,2712,460,2733,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_SEND_REQ,1776,306,1821,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-fsm_state,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller,rtl/l1/MesiL1Controller.sv:249,CoherentCacheSubsystem_tb.dut.l1_cluster.cores[1].l1_controller.cpu_state_q::CPU_WAIT_GRANT,1776,305,1815,COVERED_IN_FSM_CLEAN,Natural legal state/arc
-audit_note,CoherentCacheSubsystem_tb.dut.directory_controller.contexts[*].context_i,rtl/directory/DirectoryController.sv,DirectoryController state_q (Round 5: 40 states / 36 arcs -> Round 28: 0 Verilator auto-extracted FSM points),N/A,N/A,N/A,COVERED_VIA_LINE_BRANCH_TOGGLE,Verilator --coverage-fsm no longer auto-extracts DirectoryController state_q after Rounds 2-5 multi-context RTL optimization; state_q transitions remain 100% covered by Line (45/45) and Branch (46/46) and Formal SBY.
+instance,rtl,kind,from,to,status,natural_hits,diagnostic_hits,block_hits,hit_runs,notes
+l1_primary.0,rtl/l1/MesiL1Controller.sv,state,CPU_IDLE,CPU_IDLE,HIT,147964,26067,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,state,CPU_SEND_REQ,CPU_SEND_REQ,HIT,14048,2349,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,state,CPU_WAIT_GRANT,CPU_WAIT_GRANT,HIT,151380,25480,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,state,CPU_REFILL,CPU_REFILL,HIT,74490,12563,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,state,CPU_META_WRITE,CPU_META_WRITE,HIT,9512,1604,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,state,CPU_RESP,CPU_RESP,HIT,37377,6275,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,state,CPU_ERROR,CPU_ERROR,HIT,0,4,0,diagnostic,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_SEND_REQ,HIT,9528,1611,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_META_WRITE,HIT,26,4,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_RESP,HIT,27781,4659,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_ERROR,HIT,0,2,0,diagnostic,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_SEND_REQ,CPU_WAIT_GRANT,HIT,9528,1610,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_WAIT_GRANT,CPU_REFILL,HIT,9318,1573,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_WAIT_GRANT,CPU_META_WRITE,HIT,180,30,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_WAIT_GRANT,CPU_ERROR,HIT,0,1,0,diagnostic,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_REFILL,CPU_META_WRITE,HIT,9306,1569,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_REFILL,CPU_ERROR,HIT,0,1,0,diagnostic,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_META_WRITE,CPU_RESP,HIT,9512,1602,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,arc,CPU_RESP,CPU_IDLE,HIT,37293,6260,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.0,rtl/l1/MesiL1Controller.sv,reset,CPU_SEND_REQ,CPU_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_primary.0,rtl/l1/MesiL1Controller.sv,reset,CPU_WAIT_GRANT,CPU_IDLE,HIT,30,6,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+l1_primary.0,rtl/l1/MesiL1Controller.sv,reset,CPU_REFILL,CPU_IDLE,HIT,12,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+l1_primary.0,rtl/l1/MesiL1Controller.sv,reset,CPU_META_WRITE,CPU_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_primary.0,rtl/l1/MesiL1Controller.sv,reset,CPU_RESP,CPU_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_primary.0,rtl/l1/MesiL1Controller.sv,reset,CPU_ERROR,CPU_IDLE,HIT,0,4,0,diagnostic,Synchronous reset.
+l1_primary.0,rtl/l1/MesiL1Controller.sv,invalid_recovery,INVALID_7,CPU_IDLE,HIT,0,1,0,diagnostic_directed,Injected illegal encoding.
+l1_primary.1,rtl/l1/MesiL1Controller.sv,state,CPU_IDLE,CPU_IDLE,HIT,385624,66116,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,state,CPU_SEND_REQ,CPU_SEND_REQ,HIT,2816,487,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,state,CPU_WAIT_GRANT,CPU_WAIT_GRANT,HIT,27825,4592,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,state,CPU_REFILL,CPU_REFILL,HIT,13968,2373,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,state,CPU_META_WRITE,CPU_META_WRITE,HIT,1823,310,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,state,CPU_RESP,CPU_RESP,HIT,2715,461,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,state,CPU_ERROR,CPU_ERROR,HIT,0,3,0,diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_SEND_REQ,HIT,1779,309,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_META_WRITE,HIT,44,6,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_RESP,HIT,892,153,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_IDLE,CPU_ERROR,HIT,0,1,0,diagnostic,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_SEND_REQ,CPU_WAIT_GRANT,HIT,1779,308,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_WAIT_GRANT,CPU_REFILL,HIT,1746,299,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_WAIT_GRANT,CPU_META_WRITE,HIT,33,7,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_WAIT_GRANT,CPU_ERROR,HIT,0,1,0,diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_REFILL,CPU_META_WRITE,HIT,1746,296,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_REFILL,CPU_ERROR,HIT,0,1,0,diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_META_WRITE,CPU_RESP,HIT,1823,308,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,arc,CPU_RESP,CPU_IDLE,HIT,2715,460,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+l1_primary.1,rtl/l1/MesiL1Controller.sv,reset,CPU_SEND_REQ,CPU_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_primary.1,rtl/l1/MesiL1Controller.sv,reset,CPU_WAIT_GRANT,CPU_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_primary.1,rtl/l1/MesiL1Controller.sv,reset,CPU_REFILL,CPU_IDLE,HIT,0,2,0,diagnostic,Synchronous reset.
+l1_primary.1,rtl/l1/MesiL1Controller.sv,reset,CPU_META_WRITE,CPU_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_primary.1,rtl/l1/MesiL1Controller.sv,reset,CPU_RESP,CPU_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_primary.1,rtl/l1/MesiL1Controller.sv,reset,CPU_ERROR,CPU_IDLE,HIT,0,3,0,diagnostic diagnostic_directed,Synchronous reset.
+l1_primary.1,rtl/l1/MesiL1Controller.sv,invalid_recovery,INVALID_7,CPU_IDLE,HIT,0,1,0,diagnostic_directed,Injected illegal encoding.
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,state,SEC_IDLE,SEC_IDLE,HIT,423731,72496,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,state,SEC_SEND,SEC_SEND,HIT,288,48,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,state,SEC_WAIT_GRANT,SEC_WAIT_GRANT,HIT,7914,1319,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,state,SEC_REFILL,SEC_REFILL,HIT,2274,379,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,state,SEC_META,SEC_META,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,state,SEC_COMMIT,SEC_COMMIT,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_IDLE,SEC_SEND,HIT,288,48,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_SEND,SEC_WAIT_GRANT,HIT,288,48,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_WAIT_GRANT,SEC_REFILL,HIT,288,48,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_REFILL,SEC_META,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_META,SEC_COMMIT,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_COMMIT,SEC_IDLE,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_SEND,SEC_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_WAIT_GRANT,SEC_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_REFILL,SEC_IDLE,HIT,6,2,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_META,SEC_IDLE,HIT,0,2,0,diagnostic,Synchronous reset.
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_COMMIT,SEC_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+l1_secondary.0,rtl/cluster/DualL1MesiCluster.sv,invalid_recovery,INVALID_7,SEC_IDLE,HIT,0,1,0,diagnostic,Injected illegal encoding.
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,state,SEC_IDLE,SEC_IDLE,HIT,425201,72747,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,state,SEC_SEND,SEC_SEND,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,state,SEC_WAIT_GRANT,SEC_WAIT_GRANT,HIT,6468,1078,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,state,SEC_REFILL,SEC_REFILL,HIT,2256,376,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,state,SEC_META,SEC_META,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,state,SEC_COMMIT,SEC_COMMIT,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_IDLE,SEC_SEND,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_SEND,SEC_WAIT_GRANT,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_WAIT_GRANT,SEC_REFILL,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_REFILL,SEC_META,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_META,SEC_COMMIT,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,arc,SEC_COMMIT,SEC_IDLE,HIT,282,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_SEND,SEC_IDLE,HIT,0,1,0,reset_l1_secondary.1_1,Synchronous reset.
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_WAIT_GRANT,SEC_IDLE,HIT,0,1,0,reset_l1_secondary.1_2,Synchronous reset.
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_REFILL,SEC_IDLE,HIT,0,1,0,reset_l1_secondary.1_3,Synchronous reset.
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_META,SEC_IDLE,HIT,0,1,0,reset_l1_secondary.1_4,Synchronous reset.
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,reset,SEC_COMMIT,SEC_IDLE,HIT,0,1,0,reset_l1_secondary.1_5,Synchronous reset.
+l1_secondary.1,rtl/cluster/DualL1MesiCluster.sv,invalid_recovery,INVALID_7,SEC_IDLE,HIT,0,1,0,diagnostic_directed,Injected illegal encoding.
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_IDLE,DIR_IDLE,HIT,127054,22347,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_START_XFER,DIR_START_XFER,HIT,10544,1814,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_WAIT_XFER,DIR_WAIT_XFER,HIT,144052,24162,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_SEND_SNOOP,DIR_SEND_SNOOP,HIT,777,162,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_WAIT_SNOOP,DIR_WAIT_SNOOP,HIT,1530,273,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_COMMIT,DIR_COMMIT,HIT,13165,2230,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_SEND_GRANT,DIR_SEND_GRANT,HIT,13225,2278,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_WAIT_GRANT_COMMIT,DIR_WAIT_GRANT_COMMIT,HIT,111277,18792,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_FINISH,DIR_FINISH,HIT,13147,2213,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,state,DIR_ERROR,DIR_ERROR,HIT,0,69,0,diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_START_XFER,HIT,10543,1796,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_SEND_SNOOP,HIT,765,142,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_COMMIT,HIT,1881,314,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_ERROR,HIT,0,15,0,diagnostic,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_START_XFER,DIR_WAIT_XFER,HIT,10544,1791,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_XFER,DIR_COMMIT,HIT,10520,1779,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_SEND_SNOOP,DIR_WAIT_SNOOP,HIT,765,141,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_START_XFER,HIT,1,5,0,natural_smoke diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_COMMIT,HIT,764,132,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_ERROR,HIT,0,4,0,diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_COMMIT,DIR_SEND_GRANT,HIT,13159,2219,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_SEND_GRANT,DIR_WAIT_GRANT_COMMIT,HIT,13153,2216,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_GRANT_COMMIT,DIR_FINISH,HIT,13147,2213,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_FINISH,DIR_IDLE,HIT,12504,2099,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+directory.0,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_SEND_SNOOP,EXCLUDED,0,0,0,,In the two-core subsystem each request targets at most one core. Shared masks exclude the requester; a unique owner is one-hot.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_START_XFER,DIR_IDLE,HIT,0,9,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_XFER,DIR_IDLE,HIT,24,12,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_SEND_SNOOP,DIR_IDLE,HIT,0,2,0,diagnostic,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_SNOOP,DIR_IDLE,HIT,0,1,0,reset_directory.0_4,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_COMMIT,DIR_IDLE,HIT,6,6,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_SEND_GRANT,DIR_IDLE,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_GRANT_COMMIT,DIR_IDLE,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_FINISH,DIR_IDLE,HIT,642,113,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,reset,DIR_ERROR,DIR_IDLE,HIT,0,21,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.0,rtl/directory/DirectoryController.sv,invalid_recovery,INVALID_15,DIR_ERROR,HIT,0,2,0,diagnostic,Injected illegal encoding.
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_IDLE,DIR_IDLE,HIT,410696,70234,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_START_XFER,DIR_START_XFER,HIT,610,112,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_WAIT_XFER,DIR_WAIT_XFER,HIT,12559,2083,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_SEND_SNOOP,DIR_SEND_SNOOP,HIT,1023,198,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_WAIT_SNOOP,DIR_WAIT_SNOOP,HIT,318,61,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_COMMIT,DIR_COMMIT,HIT,745,130,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_SEND_GRANT,DIR_SEND_GRANT,HIT,787,165,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_WAIT_GRANT_COMMIT,DIR_WAIT_GRANT_COMMIT,HIT,7306,1206,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_FINISH,DIR_FINISH,HIT,727,120,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,state,DIR_ERROR,DIR_ERROR,HIT,0,33,0,diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_START_XFER,HIT,586,97,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_SEND_SNOOP,HIT,159,32,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_COMMIT,HIT,0,2,0,diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_ERROR,HIT,0,3,0,diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_START_XFER,DIR_WAIT_XFER,HIT,586,95,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_XFER,DIR_COMMIT,HIT,586,95,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_SEND_SNOOP,DIR_WAIT_SNOOP,HIT,159,32,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_START_XFER,HIT,0,1,0,diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_COMMIT,HIT,159,30,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_ERROR,HIT,0,1,0,diagnostic_directed,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_COMMIT,DIR_SEND_GRANT,HIT,745,125,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_SEND_GRANT,DIR_WAIT_GRANT_COMMIT,HIT,739,122,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_GRANT_COMMIT,DIR_FINISH,HIT,727,120,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_FINISH,DIR_IDLE,HIT,721,119,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.1,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_SEND_SNOOP,EXCLUDED,0,0,0,,In the two-core subsystem each request targets at most one core. Shared masks exclude the requester; a unique owner is one-hot.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_START_XFER,DIR_IDLE,HIT,0,2,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_XFER,DIR_IDLE,HIT,0,1,0,reset_directory.1_2,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_SEND_SNOOP,DIR_IDLE,HIT,0,1,0,reset_directory.1_3,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_SNOOP,DIR_IDLE,HIT,0,1,0,reset_directory.1_4,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_COMMIT,DIR_IDLE,HIT,0,2,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_SEND_GRANT,DIR_IDLE,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_GRANT_COMMIT,DIR_IDLE,HIT,12,2,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_FINISH,DIR_IDLE,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,reset,DIR_ERROR,DIR_IDLE,HIT,0,5,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.1,rtl/directory/DirectoryController.sv,invalid_recovery,INVALID_15,DIR_ERROR,HIT,0,1,0,diagnostic,Injected illegal encoding.
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_IDLE,DIR_IDLE,HIT,434429,74182,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_START_XFER,DIR_START_XFER,HIT,6,9,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_WAIT_XFER,DIR_WAIT_XFER,HIT,210,35,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_SEND_SNOOP,DIR_SEND_SNOOP,HIT,6,37,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_WAIT_SNOOP,DIR_WAIT_SNOOP,HIT,12,7,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_COMMIT,DIR_COMMIT,HIT,12,8,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_SEND_GRANT,DIR_SEND_GRANT,HIT,30,26,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_WAIT_GRANT_COMMIT,DIR_WAIT_GRANT_COMMIT,HIT,60,10,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_FINISH,DIR_FINISH,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,state,DIR_ERROR,DIR_ERROR,HIT,0,27,0,diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_START_XFER,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_SEND_SNOOP,HIT,6,5,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_COMMIT,HIT,0,2,0,diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_ERROR,HIT,0,3,0,diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_START_XFER,DIR_WAIT_XFER,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_XFER,DIR_COMMIT,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_SEND_SNOOP,DIR_WAIT_SNOOP,HIT,6,5,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_START_XFER,HIT,0,1,0,diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_COMMIT,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_ERROR,HIT,0,1,0,diagnostic_directed,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_COMMIT,DIR_SEND_GRANT,HIT,12,4,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_SEND_GRANT,DIR_WAIT_GRANT_COMMIT,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_GRANT_COMMIT,DIR_FINISH,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_FINISH,DIR_IDLE,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.2,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_SEND_SNOOP,EXCLUDED,0,0,0,,In the two-core subsystem each request targets at most one core. Shared masks exclude the requester; a unique owner is one-hot.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_START_XFER,DIR_IDLE,HIT,0,2,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_XFER,DIR_IDLE,HIT,0,1,0,reset_directory.2_2,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_SEND_SNOOP,DIR_IDLE,HIT,0,1,0,reset_directory.2_3,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_SNOOP,DIR_IDLE,HIT,0,1,0,reset_directory.2_4,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_COMMIT,DIR_IDLE,HIT,0,2,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_SEND_GRANT,DIR_IDLE,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_GRANT_COMMIT,DIR_IDLE,HIT,0,1,0,reset_directory.2_7,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_FINISH,DIR_IDLE,HIT,0,1,0,reset_directory.2_8,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,reset,DIR_ERROR,DIR_IDLE,HIT,0,5,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.2,rtl/directory/DirectoryController.sv,invalid_recovery,INVALID_15,DIR_ERROR,HIT,0,1,0,diagnostic,Injected illegal encoding.
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_IDLE,DIR_IDLE,HIT,434417,74195,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_START_XFER,DIR_START_XFER,HIT,6,5,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_WAIT_XFER,DIR_WAIT_XFER,HIT,246,41,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_SEND_SNOOP,DIR_SEND_SNOOP,HIT,6,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_WAIT_SNOOP,DIR_WAIT_SNOOP,HIT,12,7,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_COMMIT,DIR_COMMIT,HIT,12,7,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_SEND_GRANT,DIR_SEND_GRANT,HIT,6,8,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_WAIT_GRANT_COMMIT,DIR_WAIT_GRANT_COMMIT,HIT,60,10,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_FINISH,DIR_FINISH,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,state,DIR_ERROR,DIR_ERROR,HIT,0,21,0,diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_START_XFER,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_SEND_SNOOP,HIT,6,5,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_COMMIT,HIT,0,2,0,diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_IDLE,DIR_ERROR,HIT,0,3,0,diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_START_XFER,DIR_WAIT_XFER,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_XFER,DIR_COMMIT,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_SEND_SNOOP,DIR_WAIT_SNOOP,HIT,6,5,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_START_XFER,HIT,0,1,0,diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_COMMIT,HIT,6,3,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_ERROR,HIT,0,1,0,diagnostic_directed,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_COMMIT,DIR_SEND_GRANT,HIT,6,2,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_SEND_GRANT,DIR_WAIT_GRANT_COMMIT,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_GRANT_COMMIT,DIR_FINISH,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_FINISH,DIR_IDLE,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+directory.3,rtl/directory/DirectoryController.sv,arc,DIR_WAIT_SNOOP,DIR_SEND_SNOOP,EXCLUDED,0,0,0,,In the two-core subsystem each request targets at most one core. Shared masks exclude the requester; a unique owner is one-hot.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_START_XFER,DIR_IDLE,HIT,0,2,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_XFER,DIR_IDLE,HIT,0,1,0,reset_directory.3_2,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_SEND_SNOOP,DIR_IDLE,HIT,0,1,0,reset_directory.3_3,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_SNOOP,DIR_IDLE,HIT,0,1,0,reset_directory.3_4,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_COMMIT,DIR_IDLE,HIT,6,4,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_SEND_GRANT,DIR_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_WAIT_GRANT_COMMIT,DIR_IDLE,HIT,0,1,0,reset_directory.3_7,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_FINISH,DIR_IDLE,HIT,0,1,0,reset_directory.3_8,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,reset,DIR_ERROR,DIR_IDLE,HIT,0,5,0,diagnostic diagnostic_directed,Synchronous reset.
+directory.3,rtl/directory/DirectoryController.sv,invalid_recovery,INVALID_15,DIR_ERROR,HIT,0,1,0,diagnostic,Injected illegal encoding.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_IDLE,ENGINE_IDLE,HIT,406613,69669,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_READ,ENGINE_VICTIM_READ,HIT,414,67,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_WRITE_REQ,ENGINE_VICTIM_WRITE_REQ,HIT,465,68,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_WRITE_STREAM,ENGINE_VICTIM_WRITE_STREAM,HIT,7805,1178,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_VICTIM_WRITE_WAIT_RSP,HIT,408,64,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_MARK_CLEAN,ENGINE_VICTIM_MARK_CLEAN,HIT,402,63,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_INVALIDATE,ENGINE_VICTIM_INVALIDATE,HIT,490,79,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_PUTM_STREAM,ENGINE_PUTM_STREAM,HIT,1602,290,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_MEM_REQ,ENGINE_MEM_REQ,HIT,12747,2199,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_XFER_DONE,ENGINE_XFER_DONE,HIT,306,55,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_GRANT_READ,ENGINE_GRANT_READ,EXCLUDED_FORCED_PORT_HIT,0,1,0,diagnostic,Grant path is tied off in this elaboration.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_GRANT_STREAM,ENGINE_GRANT_STREAM,EXCLUDED_FORCED_PORT_HIT,0,3,0,diagnostic,Grant path is tied off in this elaboration.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_SNOOP_SEND,ENGINE_VICTIM_SNOOP_SEND,HIT,299,50,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_VICTIM_SNOOP_WAIT,HIT,2902,472,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_CLEAR_DIR,ENGINE_VICTIM_CLEAR_DIR,HIT,288,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,state,ENGINE_ERROR,ENGINE_ERROR,HIT,30,12,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_VICTIM_READ,HIT,126,21,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_VICTIM_INVALIDATE,HIT,88,14,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_PUTM_STREAM,HIT,178,33,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_MEM_REQ,HIT,10334,1756,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_XFER_DONE,HIT,128,23,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_VICTIM_SNOOP_SEND,HIT,288,47,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_READ,ENGINE_VICTIM_WRITE_REQ,HIT,414,65,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_REQ,ENGINE_VICTIM_WRITE_STREAM,HIT,414,65,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_STREAM,ENGINE_VICTIM_WRITE_WAIT_RSP,HIT,408,64,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_VICTIM_MARK_CLEAN,HIT,402,63,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_MARK_CLEAN,ENGINE_VICTIM_INVALIDATE,HIT,402,63,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_INVALIDATE,ENGINE_MEM_REQ,HIT,490,78,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_PUTM_STREAM,ENGINE_XFER_DONE,HIT,178,32,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_MEM_REQ,ENGINE_IDLE,HIT,10818,1826,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_XFER_DONE,ENGINE_IDLE,HIT,306,55,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_SEND,ENGINE_VICTIM_SNOOP_WAIT,HIT,299,48,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_VICTIM_SNOOP_SEND,HIT,11,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_VICTIM_CLEAR_DIR,HIT,288,46,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_CLEAR_DIR,ENGINE_VICTIM_READ,HIT,288,45,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_CLEAR_DIR,ENGINE_VICTIM_INVALIDATE,HIT,0,1,0,diagnostic,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_ERROR,HIT,6,7,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_engine_fault_0,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_READ,ENGINE_ERROR,HIT,0,2,0,diagnostic diagnostic_engine_fault_1,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_REQ,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_2,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_STREAM,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_3,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_ERROR,HIT,6,2,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_engine_fault_4,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_MARK_CLEAN,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_5,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_INVALIDATE,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_6,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_PUTM_STREAM,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_7,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_MEM_REQ,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_8,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_XFER_DONE,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_9,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_SEND,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_12,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_ERROR,HIT,0,2,0,diagnostic diagnostic_engine_fault_13,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_CLEAR_DIR,ENGINE_ERROR,HIT,0,1,0,diagnostic_engine_fault_14,
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_GRANT_READ,EXCLUDED_FORCED_PORT_HIT,0,1,0,diagnostic,CoherentCacheSubsystem ties shared_line_engine.dir_grant_valid low.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_GRANT_STREAM,EXCLUDED_FORCED_PORT_HIT,0,1,0,diagnostic,CoherentCacheSubsystem ties shared_line_engine.dir_grant_valid low.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_READ,ENGINE_GRANT_STREAM,EXCLUDED_FORCED_PORT_HIT,0,1,0,diagnostic,CoherentCacheSubsystem ties shared_line_engine.dir_grant_valid low.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_STREAM,ENGINE_IDLE,EXCLUDED_FORCED_PORT_HIT,0,1,0,diagnostic,CoherentCacheSubsystem ties shared_line_engine.dir_grant_valid low.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_READ,ENGINE_ERROR,EXCLUDED,0,0,0,,CoherentCacheSubsystem ties shared_line_engine.dir_grant_valid low.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_STREAM,ENGINE_ERROR,EXCLUDED,0,0,0,,CoherentCacheSubsystem ties shared_line_engine.dir_grant_valid low.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_READ,ENGINE_IDLE,HIT,0,1,0,reset_shared_line.integrated_1,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_WRITE_REQ,ENGINE_IDLE,HIT,0,1,0,reset_shared_line.integrated_2,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_WRITE_STREAM,ENGINE_IDLE,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_MARK_CLEAN,ENGINE_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_INVALIDATE,ENGINE_IDLE,HIT,0,1,0,reset_shared_line.integrated_6,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_PUTM_STREAM,ENGINE_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_MEM_REQ,ENGINE_IDLE,HIT,6,8,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_XFER_DONE,ENGINE_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_GRANT_READ,ENGINE_IDLE,EXCLUDED_FORCED_PORT_HIT,0,1,0,diagnostic,Grant path is tied off in this elaboration.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_GRANT_STREAM,ENGINE_IDLE,EXCLUDED_FORCED_PORT_HIT,0,1,0,diagnostic,Grant path is tied off in this elaboration.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_SNOOP_SEND,ENGINE_IDLE,HIT,0,1,0,reset_shared_line.integrated_12,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_IDLE,HIT,0,1,0,reset_shared_line.integrated_13,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_CLEAR_DIR,ENGINE_IDLE,HIT,0,1,0,reset_shared_line.integrated_14,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_ERROR,ENGINE_IDLE,HIT,12,15,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+shared_line.integrated,rtl/coherence/SharedLineEngine.sv,invalid_recovery,INVALID_31,ENGINE_ERROR,HIT,0,1,0,diagnostic,Injected illegal encoding.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_IDLE,ENGINE_IDLE,HIT,0,0,98,engine_block block_invalid,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_READ,ENGINE_VICTIM_READ,HIT,0,0,8,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_WRITE_REQ,ENGINE_VICTIM_WRITE_REQ,HIT,0,0,10,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_WRITE_STREAM,ENGINE_VICTIM_WRITE_STREAM,HIT,0,0,38,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_VICTIM_WRITE_WAIT_RSP,HIT,0,0,6,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_MARK_CLEAN,ENGINE_VICTIM_MARK_CLEAN,HIT,0,0,4,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_INVALIDATE,ENGINE_VICTIM_INVALIDATE,HIT,0,0,6,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_PUTM_STREAM,ENGINE_PUTM_STREAM,HIT,0,0,11,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_MEM_REQ,ENGINE_MEM_REQ,HIT,0,0,10,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_XFER_DONE,ENGINE_XFER_DONE,HIT,0,0,4,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_GRANT_READ,ENGINE_GRANT_READ,HIT,0,0,5,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_GRANT_STREAM,ENGINE_GRANT_STREAM,HIT,0,0,11,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_SNOOP_SEND,ENGINE_VICTIM_SNOOP_SEND,HIT,0,0,14,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_VICTIM_SNOOP_WAIT,HIT,0,0,52,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_VICTIM_CLEAR_DIR,ENGINE_VICTIM_CLEAR_DIR,HIT,0,0,8,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,state,ENGINE_ERROR,ENGINE_ERROR,HIT,0,0,19,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_VICTIM_READ,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_VICTIM_INVALIDATE,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_PUTM_STREAM,HIT,0,0,2,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_MEM_REQ,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_XFER_DONE,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_GRANT_READ,HIT,0,0,2,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_GRANT_STREAM,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_VICTIM_SNOOP_SEND,HIT,0,0,11,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_READ,ENGINE_VICTIM_WRITE_REQ,HIT,0,0,5,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_REQ,ENGINE_VICTIM_WRITE_STREAM,HIT,0,0,5,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_STREAM,ENGINE_VICTIM_WRITE_WAIT_RSP,HIT,0,0,4,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_VICTIM_MARK_CLEAN,HIT,0,0,2,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_MARK_CLEAN,ENGINE_VICTIM_INVALIDATE,HIT,0,0,2,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_INVALIDATE,ENGINE_MEM_REQ,HIT,0,0,4,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_PUTM_STREAM,ENGINE_XFER_DONE,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_MEM_REQ,ENGINE_IDLE,HIT,0,0,5,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_XFER_DONE,ENGINE_IDLE,HIT,0,0,2,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_READ,ENGINE_GRANT_STREAM,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_STREAM,ENGINE_IDLE,HIT,0,0,2,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_SEND,ENGINE_VICTIM_SNOOP_WAIT,HIT,0,0,12,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_VICTIM_SNOOP_SEND,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_VICTIM_CLEAR_DIR,HIT,0,0,6,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_CLEAR_DIR,ENGINE_VICTIM_READ,HIT,0,0,5,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_CLEAR_DIR,ENGINE_VICTIM_INVALIDATE,HIT,0,0,1,engine_block,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_IDLE,ENGINE_ERROR,HIT,0,0,7,engine_block block_engine_fault_0,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_READ,ENGINE_ERROR,HIT,0,0,2,engine_block block_engine_fault_1,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_REQ,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_2,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_STREAM,ENGINE_ERROR,HIT,0,0,2,engine_block block_engine_fault_3,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_ERROR,HIT,0,0,3,engine_block block_engine_fault_4,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_MARK_CLEAN,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_5,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_INVALIDATE,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_6,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_PUTM_STREAM,ENGINE_ERROR,HIT,0,0,2,engine_block block_engine_fault_7,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_MEM_REQ,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_8,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_XFER_DONE,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_9,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_READ,ENGINE_ERROR,HIT,0,0,2,engine_block block_engine_fault_10,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_GRANT_STREAM,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_11,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_SEND,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_12,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_ERROR,HIT,0,0,6,engine_block block_engine_fault_13,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,arc,ENGINE_VICTIM_CLEAR_DIR,ENGINE_ERROR,HIT,0,0,1,block_engine_fault_14,
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_READ,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_1,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_WRITE_REQ,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_2,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_WRITE_STREAM,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_3,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_WRITE_WAIT_RSP,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_4,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_MARK_CLEAN,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_5,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_INVALIDATE,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_6,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_PUTM_STREAM,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_7,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_MEM_REQ,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_8,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_XFER_DONE,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_9,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_GRANT_READ,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_10,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_GRANT_STREAM,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_11,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_SNOOP_SEND,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_12,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_SNOOP_WAIT,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_13,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_VICTIM_CLEAR_DIR,ENGINE_IDLE,HIT,0,0,1,reset_shared_line.block_14,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,reset,ENGINE_ERROR,ENGINE_IDLE,HIT,0,0,17,engine_block block_invalid,Synchronous reset.
+shared_line.block,rtl/coherence/SharedLineEngine.sv,invalid_recovery,INVALID_31,ENGINE_ERROR,HIT,0,0,1,block_invalid,Injected illegal encoding.
+snoop.0,rtl/l1/MesiL1Controller.sv,state,SNP_IDLE,SNP_IDLE,HIT,426584,72873,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+snoop.0,rtl/l1/MesiL1Controller.sv,state,SNP_SEND_RSP,SNP_SEND_RSP,HIT,795,165,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+snoop.0,rtl/l1/MesiL1Controller.sv,state,SNP_READ_LINE,SNP_READ_LINE,HIT,733,132,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,state,SNP_SEND_DATA,SNP_SEND_DATA,HIT,5864,1027,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,state,SNP_META_WRITE,SNP_META_WRITE,HIT,795,139,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,state,SNP_ERROR,SNP_ERROR,HIT,0,3,0,diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_IDLE,SNP_SEND_RSP,HIT,0,16,0,diagnostic diagnostic_directed,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_IDLE,SNP_READ_LINE,HIT,733,131,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_IDLE,SNP_META_WRITE,HIT,62,11,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_RSP,SNP_IDLE,HIT,795,152,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_READ_LINE,SNP_SEND_RSP,HIT,0,2,0,diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_READ_LINE,SNP_SEND_DATA,HIT,733,129,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_DATA,SNP_META_WRITE,HIT,733,128,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_DATA,SNP_ERROR,HIT,0,1,0,diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_META_WRITE,SNP_SEND_RSP,HIT,795,138,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.0,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_DATA,SNP_IDLE,EXCLUDED,0,0,0,,Both paths to SNP_READ_LINE set snoop_state_change_q. A read miss clears it and goes directly to SNP_SEND_RSP.
+snoop.0,rtl/l1/MesiL1Controller.sv,reset,SNP_SEND_RSP,SNP_IDLE,HIT,0,4,0,diagnostic,Synchronous reset.
+snoop.0,rtl/l1/MesiL1Controller.sv,reset,SNP_READ_LINE,SNP_IDLE,HIT,0,1,0,reset_snoop.0_2,Synchronous reset.
+snoop.0,rtl/l1/MesiL1Controller.sv,reset,SNP_SEND_DATA,SNP_IDLE,HIT,0,1,0,reset_snoop.0_3,Synchronous reset.
+snoop.0,rtl/l1/MesiL1Controller.sv,reset,SNP_META_WRITE,SNP_IDLE,HIT,0,2,0,diagnostic,Synchronous reset.
+snoop.0,rtl/l1/MesiL1Controller.sv,reset,SNP_ERROR,SNP_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+snoop.0,rtl/l1/MesiL1Controller.sv,invalid_recovery,INVALID_7,SNP_IDLE,HIT,0,1,0,diagnostic,Injected illegal encoding.
+snoop.1,rtl/l1/MesiL1Controller.sv,state,SNP_IDLE,SNP_IDLE,HIT,431932,73860,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,state,SNP_SEND_RSP,SNP_SEND_RSP,HIT,434,72,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,state,SNP_READ_LINE,SNP_READ_LINE,HIT,223,40,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,state,SNP_SEND_DATA,SNP_SEND_DATA,HIT,1748,299,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,state,SNP_META_WRITE,SNP_META_WRITE,HIT,434,70,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.1,rtl/l1/MesiL1Controller.sv,state,SNP_ERROR,SNP_ERROR,HIT,0,1,0,diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_IDLE,SNP_SEND_RSP,HIT,0,1,0,diagnostic,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_IDLE,SNP_READ_LINE,HIT,223,40,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_IDLE,SNP_META_WRITE,HIT,217,33,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_RSP,SNP_IDLE,HIT,434,70,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_READ_LINE,SNP_SEND_RSP,HIT,0,1,0,diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_READ_LINE,SNP_SEND_DATA,HIT,223,39,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_DATA,SNP_META_WRITE,HIT,217,37,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_DATA,SNP_ERROR,HIT,0,1,0,diagnostic_directed,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_META_WRITE,SNP_SEND_RSP,HIT,434,70,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop diagnostic,
+snoop.1,rtl/l1/MesiL1Controller.sv,arc,SNP_SEND_DATA,SNP_IDLE,EXCLUDED,0,0,0,,Both paths to SNP_READ_LINE set snoop_state_change_q. A read miss clears it and goes directly to SNP_SEND_RSP.
+snoop.1,rtl/l1/MesiL1Controller.sv,reset,SNP_SEND_RSP,SNP_IDLE,HIT,0,2,0,diagnostic diagnostic_directed,Synchronous reset.
+snoop.1,rtl/l1/MesiL1Controller.sv,reset,SNP_READ_LINE,SNP_IDLE,HIT,0,1,0,reset_snoop.1_2,Synchronous reset.
+snoop.1,rtl/l1/MesiL1Controller.sv,reset,SNP_SEND_DATA,SNP_IDLE,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+snoop.1,rtl/l1/MesiL1Controller.sv,reset,SNP_META_WRITE,SNP_IDLE,HIT,0,1,0,reset_snoop.1_4,Synchronous reset.
+snoop.1,rtl/l1/MesiL1Controller.sv,reset,SNP_ERROR,SNP_IDLE,HIT,0,1,0,diagnostic_directed,Synchronous reset.
+snoop.1,rtl/l1/MesiL1Controller.sv,invalid_recovery,INVALID_7,SNP_IDLE,HIT,0,1,0,diagnostic_directed,Injected illegal encoding.
+mmio,rtl/interconnect/CpuMmioRouter.sv,state,MMIO_IDLE,MMIO_IDLE,HIT,431435,73790,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_multisnoop natural_directed diagnostic diagnostic_directed,
+mmio,rtl/interconnect/CpuMmioRouter.sv,state,MMIO_SEND_REQ,MMIO_SEND_REQ,HIT,678,113,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_directed diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,state,MMIO_WAIT_RESP,MMIO_WAIT_RESP,HIT,2658,439,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_directed diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,arc,MMIO_IDLE,MMIO_SEND_REQ,HIT,654,109,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_directed diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,arc,MMIO_SEND_REQ,MMIO_WAIT_RESP,HIT,654,108,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_directed diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,arc,MMIO_WAIT_RESP,MMIO_IDLE,HIT,648,107,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 natural_directed diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,reset,MMIO_SEND_REQ,MMIO_IDLE,HIT,0,1,0,diagnostic,Synchronous reset.
+mmio,rtl/interconnect/CpuMmioRouter.sv,reset,MMIO_WAIT_RESP,MMIO_IDLE,HIT,6,1,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,Synchronous reset.
+mmio,rtl/interconnect/CpuMmioRouter.sv,collision_core0,,,HIT,1,1,0,natural_directed diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,collision_core1,,,HIT,1,0,0,natural_directed,
+mmio,rtl/interconnect/CpuMmioRouter.sv,request_stall,,,HIT,24,4,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,response_stall,,,HIT,42,7,0,natural_smoke natural_00000001 natural_00001234 natural_5EEDC0DE natural_DEADBEEF natural_2468ACE0 diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,unsolicited_response,,,HIT,0,1,0,diagnostic,
+mmio,rtl/interconnect/CpuMmioRouter.sv,invalid_recovery,INVALID_3,MMIO_IDLE,HIT,0,1,0,diagnostic,Injected illegal encoding.

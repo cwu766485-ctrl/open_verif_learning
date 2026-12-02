@@ -1,400 +1,1033 @@
 {
-  "build_configurations": {
-    "coherence_build": {
-      "defines": [],
-      "flags": "--binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -CFLAGS -O0 --unroll-count 10000",
-      "fsm_sampling_note": "Includes cov_cpu_error_default procedural deposit on cores[0].l1_controller.cpu_state_q, which causes Verilator to report 8/14 FSM states and 6/12 FSM arcs on cores[0].",
-      "mdir": "reports/coherence/obj_dir",
-      "target": "coherence_build"
-    },
-    "coherence_fsm_build": {
-      "defines": [
-        "COHERENCE_COVERAGE_FSM_SAMPLE"
+  "datasets": {
+    "axi_subsystem": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
       ],
-      "flags": "--binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -CFLAGS -O0 --unroll-count 10000",
-      "fsm_sampling_note": "Excludes cov_cpu_error_default at compile time so Verilator cleanly instruments all 14/14 FSM states and 12/12 FSM arcs across both cores.",
-      "mdir": "reports/coherence/fsm_obj_dir",
-      "target": "coherence_fsm_build"
-    }
-  },
-  "generated_utc": "2026-12-01T14:13:12.558974+00:00",
-  "git_branch": "final-dv-signoff",
-  "git_commit": "74fed30637aa60077539859aa480db7d0628eee5",
-  "merge_policy": "STRICT_SAME_BUILD_ONLY (no wildcard *.dat merges; coherence_build and coherence_fsm_build are never merged)",
-  "schema_version": 1,
-  "separated_datasets": {
-    "fsm_clean_subsystem": {
-      "build": "coherence_fsm_build",
-      "dut_native": {
+      "compiled_manifest_sha256": "f2416030e437176574a613d809db6c9a3ffe776b9f21fda4e2a36363d96aa51b",
+      "compiled_product_sources": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/common/CoherenceProtocol.sv",
+        "rtl/directory/DirectoryController.sv",
+        "rtl/directory/DirectoryMshrBank.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "dataset_fingerprint": "1c8dd4e5b4b35b7c0a00b43d646cfb5acbe687700538cdaa85b486f7b9b0cd71",
+      "filelist": "dv/blocks/coherent_cache_axi_subsystem/filelist.f",
+      "filelist_sha256": "7a5363895d9b056bcdf919142830d802063cf0f106df303c3c573b94e8a0dc5d",
+      "label": "AXI cache subsystem E2E (five fixed seeds)",
+      "line_info_file": "reports/coherence/block_coverage/coherent_cache_axi_subsystem_line.info",
+      "line_info_sha256": "02d5e28d45545f0f31b6fd4595879dbfbbb867d908adafd072db74f5e80e3a4b",
+      "manifest_product_sources_missing_from_top": [],
+      "metrics": {
         "branch": {
-          "hit": 631,
-          "pct": 99.84,
-          "total": 632
+          "hit": 626,
+          "miss": 82,
+          "total": 708
         },
         "fsm_arc": {
-          "hit": 12,
-          "pct": 100.0,
-          "total": 12
-        },
-        "fsm_state": {
-          "hit": 14,
-          "pct": 100.0,
-          "total": 14
-        },
-        "line": {
-          "hit": 287,
-          "pct": 99.31,
-          "total": 289
-        },
-        "toggle": {
-          "hit": 27674,
-          "pct": 92.75,
-          "total": 29838
-        }
-      },
-      "lcov_rtl_line": {
-        "hit": 1049,
-        "pct": 99.62,
-        "total": 1053
-      },
-      "raw_file": "reports/coherence/datasets/fsm/fsm_clean.dat",
-      "raw_sha256": "6c713cac97d0b78cb73b0adb624e53002d2c0c76da37c9f6b9f812076fed12b2",
-      "scope": "FSM-Clean Subsystem Regression (-DCOHERENCE_COVERAGE_FSM_SAMPLE, no cpu_state_q deposit)"
-    },
-    "independent_audit_datasets": {
-      "axi_subsystem": {
-        "metrics": {
-          "branch": {
-            "hit": 561,
-            "miss": 147,
-            "total": 708
-          },
-          "fsm_arc": {
-            "hit": 2,
-            "miss": 10,
-            "total": 12
-          },
-          "fsm_state": {
-            "hit": 12,
-            "miss": 2,
-            "total": 14
-          },
-          "line": {
-            "hit": 943,
-            "miss": 186,
-            "total": 1129
-          },
-          "toggle": {
-            "hit": 16631,
-            "miss": 18065,
-            "total": 34696
-          }
-        },
-        "raw_file": "reports/coherence/block_coverage/coherent_cache_axi_subsystem.dat",
-        "raw_sha256": "16ae995e5c89bf556517e75abaf7465b6691df8095b9c16d6876f47d724cb6cd",
-        "top": "CoherentCacheAxiSubsystem_tb"
-      },
-      "bus_blocks": {
-        "metrics": {
-          "branch": {
-            "hit": 70,
-            "miss": 6,
-            "total": 76
-          },
-          "fsm_arc": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "fsm_state": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "line": {
-            "hit": 68,
-            "miss": 0,
-            "total": 68
-          },
-          "toggle": {
-            "hit": 1100,
-            "miss": 1350,
-            "total": 2450
-          }
-        },
-        "raw_file": "reports/coherence/block_coverage/bus_blocks.dat",
-        "raw_sha256": "e8697b7f83fb1bb585089fbdb842752869471040f504b6711aaf4fcb4f60369a",
-        "top": "CacheBusBlocks_tb"
-      },
-      "directory_controller": {
-        "metrics": {
-          "branch": {
-            "hit": 31,
-            "miss": 15,
-            "total": 46
-          },
-          "fsm_arc": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "fsm_state": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "line": {
-            "hit": 122,
-            "miss": 64,
-            "total": 186
-          },
-          "toggle": {
-            "hit": 250,
-            "miss": 366,
-            "total": 616
-          }
-        },
-        "raw_file": "reports/coherence/block_coverage/directory_controller.dat",
-        "raw_sha256": "fef15f3bdc45f7a77272f98f2d9dd033a4ad9a69dd31af71bca00eca7cbedef2",
-        "top": "DirectoryController_tb"
-      },
-      "directory_mshr_bank": {
-        "metrics": {
-          "branch": {
-            "hit": 98,
-            "miss": 30,
-            "total": 128
-          },
-          "fsm_arc": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "fsm_state": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "line": {
-            "hit": 170,
-            "miss": 123,
-            "total": 293
-          },
-          "toggle": {
-            "hit": 1065,
-            "miss": 1855,
-            "total": 2920
-          }
-        },
-        "raw_file": "reports/coherence/block_coverage/directory_mshr_bank.dat",
-        "raw_sha256": "447d28353d726400a1ae51c6438d944d625a343d64bd25737b433fb8353232cd",
-        "top": "DirectoryMshrBank_tb"
-      },
-      "main_subsystem": {
-        "metrics": {
-          "branch": {
-            "hit": 632,
-            "miss": 0,
-            "total": 632
-          },
-          "fsm_arc": {
-            "hit": 6,
-            "miss": 6,
-            "total": 12
-          },
-          "fsm_state": {
-            "hit": 8,
-            "miss": 6,
-            "total": 14
-          },
-          "line": {
-            "hit": 1053,
-            "miss": 0,
-            "total": 1053
-          },
-          "toggle": {
-            "hit": 27674,
-            "miss": 2164,
-            "total": 29838
-          }
-        },
-        "raw_file": "reports/coherence/coverage.dat",
-        "raw_sha256": "9189c6ff31c69819452344e2132d1ce95f055874d39af3c9eabd9c786fe0ba31",
-        "top": "CoherentCacheSubsystem_tb"
-      },
-      "mesi_l1_controller": {
-        "metrics": {
-          "branch": {
-            "hit": 37,
-            "miss": 5,
-            "total": 42
-          },
-          "fsm_arc": {
-            "hit": 3,
-            "miss": 3,
-            "total": 6
-          },
-          "fsm_state": {
-            "hit": 7,
-            "miss": 0,
-            "total": 7
-          },
-          "line": {
-            "hit": 114,
-            "miss": 23,
-            "total": 137
-          },
-          "toggle": {
-            "hit": 691,
-            "miss": 1127,
-            "total": 1818
-          }
-        },
-        "raw_file": "reports/coherence/block_coverage/mesi_l1_controller.dat",
-        "raw_sha256": "29743de3492f93669e495e450ad5a242a351b734642d9726a0b62b4376ccfa00",
-        "top": "MesiL1Controller_tb"
-      },
-      "shared_l2_directory_array": {
-        "metrics": {
-          "branch": {
-            "hit": 65,
-            "miss": 11,
-            "total": 76
-          },
-          "fsm_arc": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "fsm_state": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "line": {
-            "hit": 97,
-            "miss": 10,
-            "total": 107
-          },
-          "toggle": {
-            "hit": 217,
-            "miss": 2163,
-            "total": 2380
-          }
-        },
-        "raw_file": "reports/coherence/block_coverage/shared_l2_directory_array.dat",
-        "raw_sha256": "35078f5b9b771970c2d7f69546d1b596881e96d62a700db40cfb11a81d3e9240",
-        "top": "SharedL2DirectoryArray_tb"
-      },
-      "shared_line_engine": {
-        "metrics": {
-          "branch": {
-            "hit": 44,
-            "miss": 8,
-            "total": 52
-          },
-          "fsm_arc": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "fsm_state": {
-            "hit": 0,
-            "miss": 0,
-            "total": 0
-          },
-          "line": {
-            "hit": 101,
-            "miss": 3,
-            "total": 104
-          },
-          "toggle": {
-            "hit": 304,
-            "miss": 344,
-            "total": 648
-          }
-        },
-        "raw_file": "reports/coherence/block_coverage/shared_line_engine.dat",
-        "raw_sha256": "2577449b714135d44bb4eb101d3dd26d14e7c936431dbe26af557a45c686f575",
-        "top": "SharedLineEngine_tb"
-      }
-    },
-    "natural_subsystem": {
-      "build": "coherence_fsm_build",
-      "dut_native": {
-        "branch": {
-          "hit": 549,
-          "pct": 86.87,
-          "total": 632
-        },
-        "fsm_arc": {
-          "hit": 4,
-          "pct": 33.33,
+          "hit": 6,
+          "miss": 6,
           "total": 12
         },
         "fsm_state": {
           "hit": 12,
-          "pct": 85.71,
+          "miss": 2,
           "total": 14
         },
         "line": {
-          "hit": 241,
-          "pct": 83.39,
-          "total": 289
+          "hit": 990,
+          "miss": 139,
+          "total": 1129
         },
         "toggle": {
-          "hit": 26791,
-          "pct": 89.79,
-          "total": 29838
+          "hit": 30680,
+          "miss": 4016,
+          "total": 34696
         }
       },
-      "lcov_rtl_line": {
-        "hit": 904,
-        "pct": 85.85,
-        "total": 1053
+      "raw_file": "reports/coherence/block_coverage/coherent_cache_axi_subsystem.dat",
+      "raw_sha256": "2bec62e07935140c8f077b1be2ed7e5ce6e530fbd429ca349ffc9dd8e09f0c84",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Five official AXI E2E seeds and checked AXI-directed coverage scenarios run under the identical top and build.",
+      "tests": [
+        "seeds:6699,24301,12648430,195936478,219540062",
+        "+coverage_directed"
+      ],
+      "top": "CoherentCacheAxiSubsystem_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic cpu_access",
+              "returned %016x expected %016x"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/reference_model_and_cpu_tasks.svh"
+          },
+          {
+            "markers": [
+              "Owner-missing ACK retry did not hit L2",
+              "An AXI request or response escaped from before reset",
+              "AXI SLVERR was not classified as a memory error",
+              "Shared victim did not complete exactly one AXI writeback",
+              "Unknown AXI BID was not classified",
+              "Resident hit changed under backpressure or reused the pending miss ID"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh"
+          },
+          {
+            "markers": [
+              "APB counted a CPU hit before the response handshook",
+              "Resident response lost payload"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh"
+          },
+          {
+            "markers": [
+              "AXI writeback corrupted or reordered data",
+              "AXI readback did not retrieve the evicted line",
+              "Backpressured dirty writeback address tag or payload changed",
+              "First writeback data beat changed while W was stalled"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/writeback_payload_case.svh"
+          },
+          {
+            "markers": [
+              "Backpressured MMIO response lost its owner or payload",
+              "APB failed to reject",
+              "Early RLAST or unknown RID was not rejected"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh"
+          },
+          {
+            "markers": [
+              "$fatal"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/timeout_guard.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS: AXI memory-model end-to-end MESI read/write stress"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI four outstanding refills",
+              "PASS: AXI owner-missing ACK retries from L2",
+              "PASS: AXI R SLVERR",
+              "PASS: AXI B SLVERR",
+              "PASS: AXI address walk",
+              "PASS: AXI shared victim invalidates both sharers",
+              "PASS: AXI unknown BID",
+              "PASS: AXI hit under refill",
+              "PASS: AXI concurrent refills hold response payloads"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI wrapper arbitrates and backpressures MMIO",
+              "PASS: AXI early RLAST and unknown RID",
+              "PASS: AXI APB counters correlate cold"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/external_port_cases.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI writeback and refetch preserve all eight data words",
+              "PASS: AXI writeback/refetch scoreboard walks",
+              "PASS: AXI reset cancels an outstanding B and R together"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/writeback_payload_case.svh"
+          },
+          {
+            "markers": [
+              "PASS: AXI set and way sweep",
+              "PASS: AXI address sweep checks four saturated refills",
+              "PASS: MMIO masked writes round-trip",
+              "PASS: AXI hit bypass preserves",
+              "PASS: APB rejects each unmapped address"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/address_and_mmio_sweeps.svh"
+          },
+          {
+            "markers": [
+              "initial begin : axi_response_backpressure_injection",
+              "AXI R response changed during forced backpressure"
+            ],
+            "path": "dv/blocks/coherent_cache_axi_subsystem/tb/include/response_backpressure.svh"
+          }
+        ]
       },
-      "raw_file": "reports/coherence/datasets/natural/natural.dat",
-      "raw_sha256": "f2a757a229a40b222c02dd7918f8d73c4b73b19d52e3caf7fafcc5466e54c8bb",
-      "scope": "Natural System Tests Only (+natural_only, zero internal DUT force/deposit)"
+      "verification_contract_sha256": "007b2a01930077f5b70a1fc8e075b5c27a8697598dcbd29a54da31b6ec8713c4"
     },
-    "whitebox_fault_injection_subsystem": {
-      "build": "coherence_build",
-      "dut_native": {
+    "bus_blocks": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
+      ],
+      "compiled_manifest_sha256": "c828421f6cd983228fa253335002111455c50bc8a1c9832423367a397286fb55",
+      "compiled_product_sources": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/common/CoherenceProtocol.sv"
+      ],
+      "dataset_fingerprint": "697a2aec013686090cf054d97fa139ca2831648c5e0b78ee523559dff731857e",
+      "filelist": "dv/blocks/bus_blocks/filelist.f",
+      "filelist_sha256": "030261883e8baa055756743fa39a4c82b385d5fe16466d69c6c5aa1bb6c6f6dd",
+      "label": "Bus blocks",
+      "line_info_file": "reports/coherence/block_coverage/bus_blocks_line.info",
+      "line_info_sha256": "a9e6ffce2f761255d8472bca7679de400663565096022f84070ce6a6019a4d66",
+      "manifest_product_sources_missing_from_top": [
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/directory/DirectoryController.sv",
+        "rtl/directory/DirectoryMshrBank.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "metrics": {
+        "branch": {
+          "hit": 75,
+          "miss": 1,
+          "total": 76
+        },
+        "fsm_arc": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "fsm_state": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "line": {
+          "hit": 68,
+          "miss": 0,
+          "total": 68
+        },
+        "toggle": {
+          "hit": 1110,
+          "miss": 1340,
+          "total": 2450
+        }
+      },
+      "raw_file": "reports/coherence/block_coverage/bus_blocks.dat",
+      "raw_sha256": "16b91f8b158bd0df6e201c8caca420a5720653d62d98bf2d96987703000ff239",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Standalone AXI line adapter and APB CSR tests, including malformed response and outstanding-ID cases.",
+      "tests": [
+        "standalone AXI adapter and APB CSR directed sequences"
+      ],
+      "top": "CacheBusBlocks_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic apb_read",
+              "task automatic send_interleaved_r",
+              "$fatal"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/bus_agents.svh"
+          },
+          {
+            "markers": [
+              "adapter_protocol_error",
+              "Early RLAST was not forwarded",
+              "Malformed line write launched AXI data"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS: AXI4 burst adapter and APB performance CSR",
+              "PASS: standalone AXI drains",
+              "PASS: standalone AXI catches unmatched"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/invalid_response_cases.svh"
+          },
+          {
+            "markers": [
+              "read adapter accepted more than four outstanding requests",
+              "write adapter accepted more than four outstanding requests"
+            ],
+            "path": "dv/blocks/bus_blocks/tb/include/outstanding_id_cases.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "de67091cf4824fb4ebd692f3f65ca104fce1f9048c4a03e819f0ee1109d28dc5"
+    },
+    "directory_controller": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
+      ],
+      "compiled_manifest_sha256": "4cd123e9396c0ba5d53b17596bb9fdd2663bc6ec95186205d82adfb8a885a8cc",
+      "compiled_product_sources": [
+        "rtl/common/CoherenceProtocol.sv",
+        "rtl/directory/DirectoryController.sv"
+      ],
+      "dataset_fingerprint": "acbb0b2f9bcdffac5262d7dcb412fd21c7360994a4c34749ed93517cbd351476",
+      "filelist": "dv/blocks/directory_controller/filelist.f",
+      "filelist_sha256": "ba1faeb90ec1a2b99cce410c6cfb4d284a521bb1679e3e5120d866164ae2d022",
+      "label": "DirectoryController block",
+      "line_info_file": "reports/coherence/block_coverage/directory_controller_line.info",
+      "line_info_sha256": "39f96d2a2a08cd1d0b172da087295bb6554b4ce8eaf17ded2352bdeb4a6130f1",
+      "manifest_product_sources_missing_from_top": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/directory/DirectoryMshrBank.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "metrics": {
+        "branch": {
+          "hit": 45,
+          "miss": 1,
+          "total": 46
+        },
+        "fsm_arc": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "fsm_state": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "line": {
+          "hit": 182,
+          "miss": 4,
+          "total": 186
+        },
+        "toggle": {
+          "hit": 264,
+          "miss": 352,
+          "total": 616
+        }
+      },
+      "raw_file": "reports/coherence/block_coverage/directory_controller.dat",
+      "raw_sha256": "74cac9f856a40b6a68595ac2207f5295e7b20df50e7b52081813cc2fb6d69e3f",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Standalone DirectoryController directed TB.",
+      "tests": [
+        "standalone directed block sequence"
+      ],
+      "top": "DirectoryController_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic finish_commit",
+              "task automatic finish_grant",
+              "Wrong-ID line transfer completion accepted",
+              "$fatal"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/directory_agents.svh"
+          },
+          {
+            "markers": [
+              "Directory expected sticky fault",
+              "Wrong source retired a late owner response"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/coverage_cases.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS DirectoryController_tb",
+              "PASS: DIR_I Upgrade reports protocol error",
+              "PASS: Directory shared lookup"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/test_sequence.svh"
+          },
+          {
+            "markers": [
+              "PASS: Directory malformed metadata",
+              "PASS: Directory late owner response checked"
+            ],
+            "path": "dv/blocks/directory_controller/tb/include/coverage_cases.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "41cfb6c3ea687d2bdd5ea22be80c234083dc2b6c1383abd0799ab80375d931fe"
+    },
+    "directory_mshr_bank": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
+      ],
+      "compiled_manifest_sha256": "a989fada333c0819c275f7a0d678de149956bc5972922249bb7f5a7acea26248",
+      "compiled_product_sources": [
+        "rtl/common/CoherenceProtocol.sv",
+        "rtl/directory/DirectoryController.sv",
+        "rtl/directory/DirectoryMshrBank.sv"
+      ],
+      "dataset_fingerprint": "f87643c03067ae35652169306c8090283ad5e45c603b7a9ea0d994558608485e",
+      "filelist": "dv/blocks/directory_mshr_bank/filelist.f",
+      "filelist_sha256": "06f73bd8b5c19471e738679a54b58fa9e916c0364fb8b7902fe9d52c5f5942a4",
+      "label": "DirectoryMshrBank block",
+      "line_info_file": "reports/coherence/block_coverage/directory_mshr_bank_line.info",
+      "line_info_sha256": "4f1753aa756bb7babf133ae50d698fdbf1ccc1e7bcef4b7e5f3e6d7cbb272ec6",
+      "manifest_product_sources_missing_from_top": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "metrics": {
+        "branch": {
+          "hit": 127,
+          "miss": 1,
+          "total": 128
+        },
+        "fsm_arc": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "fsm_state": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "line": {
+          "hit": 289,
+          "miss": 4,
+          "total": 293
+        },
+        "toggle": {
+          "hit": 2525,
+          "miss": 395,
+          "total": 2920
+        }
+      },
+      "raw_file": "reports/coherence/block_coverage/directory_mshr_bank.dat",
+      "raw_sha256": "32918dbe92fc8845b43ae0953d19964bf11dd43980132a1becb1a846a7acdab3",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Standalone four-context MSHR directed/stress TB, including transfer-start backpressure.",
+      "tests": [
+        "standalone directed/stress sequence including write, transfer-start and grant stalls"
+      ],
+      "top": "DirectoryMshrBank_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic complete_xfer",
+              "task automatic accept_directory_writes",
+              "task automatic accept_grants"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/mshr_agents.svh"
+          },
+          {
+            "markers": [
+              "refill start payload changed during five-cycle backpressure",
+              "complete_xfer(held_context)"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh"
+          },
+          {
+            "markers": [
+              "Same-set miss bypassed an active clean Put",
+              "Parallel hit disturbed the held clean Put metadata"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh"
+          },
+          {
+            "markers": [
+              "Bank grant response mismatch",
+              "Bank fault mismatch",
+              "First owner beat did not advance the bank",
+              "Tagged address walk did not allocate four distinct contexts"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS: refill-start address/ID/context/source remain stable"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/xfer_start_backpressure.svh"
+          },
+          {
+            "markers": [
+              "routes four distinct contexts and out-of-order fills"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/context_allocation_and_routing.svh"
+          },
+          {
+            "markers": [
+              "PASS: Four Directory owner ACKs"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/owner_retry.svh"
+          },
+          {
+            "markers": [
+              "PASS: Directory clean Put allows same-set hit"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/clean_put_parallel_hit.svh"
+          },
+          {
+            "markers": [
+              "PASS: Directory bank checks permission transactions",
+              "PASS: Directory bank walks every line address bit",
+              "PASS: Directory bank checks permission and fault routing in all four contexts"
+            ],
+            "path": "dv/blocks/directory_mshr_bank/tb/include/context_transactions.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "305db592f211aac595716489d518684bf6e8aa8b3fff64a4535fdac4ad922349"
+    },
+    "main_subsystem": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
+      ],
+      "compiled_manifest_sha256": "c132a338d6dd96be5cc73b137e43dde3e7b91ae815b9f17079faef38bc98f710",
+      "compiled_product_sources": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/common/CoherenceProtocol.sv",
+        "rtl/directory/DirectoryController.sv",
+        "rtl/directory/DirectoryMshrBank.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "dataset_fingerprint": "657ac6cd6bb0ce003e71dc4e554f4eba093f2d44d8d9596d95952410492ae4a2",
+      "filelist": "rtl/Coherence.files.f",
+      "filelist_sha256": "06af9024a62bc60b30f2bf33550d1c3d9e0362f231377d964e6a9ce64bfcc667",
+      "label": "Full coherent subsystem regression",
+      "line_info_file": "reports/coherence/closure-final/main/coverage.info",
+      "line_info_sha256": "a43f043e754772d3d6bdce8f9ccf8a22a684b7b613992046c0810eea2f943d98",
+      "manifest_product_sources_missing_from_top": [],
+      "metrics": {
         "branch": {
           "hit": 632,
-          "pct": 100.0,
+          "miss": 0,
           "total": 632
         },
         "fsm_arc": {
           "hit": 6,
-          "pct": 50.0,
+          "miss": 6,
           "total": 12
         },
         "fsm_state": {
           "hit": 8,
-          "pct": 57.14,
+          "miss": 6,
           "total": 14
         },
         "line": {
-          "hit": 289,
-          "pct": 100.0,
-          "total": 289
+          "hit": 1053,
+          "miss": 0,
+          "total": 1053
         },
         "toggle": {
           "hit": 27674,
-          "pct": 92.75,
+          "miss": 2164,
           "total": 29838
         }
       },
-      "lcov_rtl_line": {
-        "hit": 1053,
-        "pct": 100.0,
-        "total": 1053
-      },
-      "raw_file": "reports/coherence/coverage.dat",
+      "raw_file": "reports/coherence/closure-final/main/coverage.dat",
       "raw_sha256": "9189c6ff31c69819452344e2132d1ce95f055874d39af3c9eabd9c786fe0ba31",
-      "scope": "Full Subsystem including White-box Internal Interface + Fault Injection + Illegal State (explicit 7-run merge, same build)"
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Main subsystem smoke, multisnoop and five seeded regressions, all from one common subsystem elaboration and coverage definition. The standalone Directory MSHR regression is a separate dataset and is not included here.",
+      "tests": [
+        "smoke",
+        "l2_multisnoop_only",
+        "seeds:00000001,00001234,5EEDC0DE,DEADBEEF,2468ACE0"
+      ],
+      "top": "CoherentCacheSubsystem_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic state_model_check_all"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/reference_protocol_model.svh"
+          },
+          {
+            "markers": [
+              "task automatic expect_word",
+              "task automatic expect_protocol_state"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/transaction_checkers.svh"
+          },
+          {
+            "markers": [
+              "always_ff @(posedge clock) begin : ready_valid_assertions",
+              "CPU%0d response changed while stalled"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/ready_valid_assertions.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "`include \"include/scenario_sequence.svh\""
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/CoherentCacheSubsystem_tb.sv"
+          },
+          {
+            "markers": [
+              "PASS: raw RTL Hit-under-Miss preserves both checked responses"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/hit_under_miss_coverage.svh"
+          },
+          {
+            "markers": [
+              "PASS: L2 live victim back-invalidates an M owner"
+            ],
+            "path": "dv/blocks/coherent_cache_subsystem/tb/include/replacement_and_l2_victims.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "44ca91eddef304521fbde30c0841e8dc22e4182487af55ad2a27a0ad6b8d5c57"
+    },
+    "mesi_l1_controller": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
+      ],
+      "compiled_manifest_sha256": "e3fb0772563a328d09ec5339f2f66bb706c0c539559ddda7ce5c180b3cdcd094",
+      "compiled_product_sources": [
+        "rtl/common/CoherenceProtocol.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv"
+      ],
+      "dataset_fingerprint": "1d925e1df10cdf648213bc0e08a0ee131cb049c90182e87f8dfdac2ab049b8bd",
+      "filelist": "dv/blocks/mesi_l1_controller/filelist.f",
+      "filelist_sha256": "8fe3750be7883e34091f358978bec943c69208fd40bd72cd55dcfe102403303e",
+      "label": "MesiL1Controller block",
+      "line_info_file": "reports/coherence/block_coverage/mesi_l1_controller_line.info",
+      "line_info_sha256": "eb2abb49f782ce757515a5cfbb4683657f04d6122d8e16de5668c06e1d552142",
+      "manifest_product_sources_missing_from_top": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/directory/DirectoryController.sv",
+        "rtl/directory/DirectoryMshrBank.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "metrics": {
+        "branch": {
+          "hit": 41,
+          "miss": 1,
+          "total": 42
+        },
+        "fsm_arc": {
+          "hit": 6,
+          "miss": 0,
+          "total": 6
+        },
+        "fsm_state": {
+          "hit": 7,
+          "miss": 0,
+          "total": 7
+        },
+        "line": {
+          "hit": 131,
+          "miss": 6,
+          "total": 137
+        },
+        "toggle": {
+          "hit": 737,
+          "miss": 1081,
+          "total": 1818
+        }
+      },
+      "raw_file": "reports/coherence/block_coverage/mesi_l1_controller.dat",
+      "raw_sha256": "bb9eee3c82f7382a45305b35e2ebcca2c2ef58d1c8ea650c31586de43a974a6c",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Standalone controller refill, snoop, reset and malformed-beat tests.",
+      "tests": [
+        "standalone refill, snoop, reset and malformed-beat sequences"
+      ],
+      "top": "MesiL1Controller_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "$fatal",
+              "protocol_error"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/reset_and_protocol_error_cases.svh"
+          },
+          {
+            "markers": [
+              "$fatal"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/remote_owner_and_upgrade.svh"
+          },
+          {
+            "markers": [
+              "Primary miss accepted PutAck as a successful grant",
+              "L1 returned incorrect no-data snoop response"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/coverage_cases.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "read miss Directory request mismatch",
+              "refill completion did not request metadata update"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/cold_refill_and_local_write.svh"
+          },
+          {
+            "markers": [
+              "M SnoopInvalidate not accepted",
+              "SnoopData first beat was not held under backpressure"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/snoop_cases.svh"
+          },
+          {
+            "markers": [
+              "PASS: L1 invalid hit and PutAck fail closed",
+              "PASS: L1 shared read",
+              "PASS: L1 reset cancels stalled CPU request",
+              "PASS: L1 local shared read and modified write hits"
+            ],
+            "path": "dv/blocks/mesi_l1_controller/tb/include/coverage_cases.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "b5e7a7dc0195a2e212cdb82c8305280174ebe4015e16838b3dae9dd7c5ec3c3b"
+    },
+    "shared_l2_directory_array": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
+      ],
+      "compiled_manifest_sha256": "96dda67c44774ef11f55b2eed41095c2f0888ec902d91c3b4b6d4360964bc039",
+      "compiled_product_sources": [
+        "rtl/common/CoherenceProtocol.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv"
+      ],
+      "dataset_fingerprint": "a9eba5bbe464b34b532c05ba833e6cc99b96187f65715036ed79be97eac8f727",
+      "filelist": "dv/blocks/shared_l2_directory_array/filelist.f",
+      "filelist_sha256": "1f2df34e40d7a71f7a42d9a027a09672ac7b760a7d58b716154215a2973b3c55",
+      "label": "SharedL2DirectoryArray block",
+      "line_info_file": "reports/coherence/block_coverage/shared_l2_directory_array_line.info",
+      "line_info_sha256": "b3002083562d04b8575865bc6abfa2a078d8771ec63febe2a793694119e05606",
+      "manifest_product_sources_missing_from_top": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/directory/DirectoryController.sv",
+        "rtl/directory/DirectoryMshrBank.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "metrics": {
+        "branch": {
+          "hit": 75,
+          "miss": 1,
+          "total": 76
+        },
+        "fsm_arc": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "fsm_state": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "line": {
+          "hit": 105,
+          "miss": 2,
+          "total": 107
+        },
+        "toggle": {
+          "hit": 1298,
+          "miss": 1082,
+          "total": 2380
+        }
+      },
+      "raw_file": "reports/coherence/block_coverage/shared_l2_directory_array.dat",
+      "raw_sha256": "a3fc66c05259b702f6ff0ba6e2c09b92b9943197f644357f1877f9c827bf00da",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Standalone L2 array lookup, stream, victim and malformed-write tests.",
+      "tests": [
+        "standalone lookup, stream, victim and malformed-write sequences"
+      ],
+      "top": "SharedL2DirectoryArray_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "$fatal",
+              "protocol_error"
+            ],
+            "path": "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "PASS SharedL2DirectoryArray_tb",
+              "PASS: concurrent L2 grants hold each core",
+              "PASS: L2 rejects inconsistent metadata"
+            ],
+            "path": "dv/blocks/shared_l2_directory_array/tb/SharedL2DirectoryArray_tb.sv"
+          }
+        ]
+      },
+      "verification_contract_sha256": "e36592ecc44e6e65959b4be7d47614ed8681f86fd0c97b670857a10b1f0e711d"
+    },
+    "shared_line_engine": {
+      "compile_options": [
+        "verilator --binary --timing --assert",
+        "--coverage-line",
+        "--coverage-branch",
+        "--coverage-toggle",
+        "--coverage-fsm",
+        "-CFLAGS -O0",
+        "-Wall -Wno-fatal -Wno-BLKSEQ"
+      ],
+      "compiled_manifest_sha256": "fe5e44d364e5634be6100e4ba9d9c95e0959a59155294780ff1034304a1b26ee",
+      "compiled_product_sources": [
+        "rtl/coherence/SharedLineEngine.sv",
+        "rtl/common/CoherenceProtocol.sv"
+      ],
+      "dataset_fingerprint": "01c20f7d3716ed503fa1b66b05490cdf4e3d4d380832b5c03846cfc34093a042",
+      "filelist": "dv/blocks/shared_line_engine/filelist.f",
+      "filelist_sha256": "a5642b38774ac5cef9ba8100d325a5e4b9e770f2f6b9b6649118fd0ee5583027",
+      "label": "SharedLineEngine block",
+      "line_info_file": "reports/coherence/block_coverage/shared_line_engine_line.info",
+      "line_info_sha256": "1e6c2e14e3b0e8ce569b656c1af2642ead8f7da476106a98121dcef3854a3804",
+      "manifest_product_sources_missing_from_top": [
+        "rtl/bus/apb/CachePerformanceCsr.sv",
+        "rtl/bus/axi/LineMemoryAxi4Adapter.sv",
+        "rtl/bus/axi/MemoryRefillMshrBank.sv",
+        "rtl/cluster/DualL1MesiCluster.sv",
+        "rtl/directory/DirectoryController.sv",
+        "rtl/directory/DirectoryMshrBank.sv",
+        "rtl/interconnect/CoherenceRequestArbiter.sv",
+        "rtl/interconnect/CoherenceRequestArbiterCore.sv",
+        "rtl/interconnect/CpuMmioRouter.sv",
+        "rtl/interconnect/L2LineWriteArbiter.sv",
+        "rtl/l1/MesiL1Array.sv",
+        "rtl/l1/MesiL1Controller.sv",
+        "rtl/l1/MesiL1SnoopArbiter.sv",
+        "rtl/l2/SharedL2DirectoryArray.sv",
+        "rtl/top/CoherentCacheAxiSubsystem.sv",
+        "rtl/top/CoherentCacheSubsystem.sv"
+      ],
+      "metrics": {
+        "branch": {
+          "hit": 52,
+          "miss": 0,
+          "total": 52
+        },
+        "fsm_arc": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "fsm_state": {
+          "hit": 0,
+          "miss": 0,
+          "total": 0
+        },
+        "line": {
+          "hit": 101,
+          "miss": 3,
+          "total": 104
+        },
+        "toggle": {
+          "hit": 315,
+          "miss": 333,
+          "total": 648
+        }
+      },
+      "raw_file": "reports/coherence/block_coverage/shared_line_engine.dat",
+      "raw_sha256": "4f347ee0e568d8f8981bcd8b70ddf2b6cc18a7bb7eb156d672f6049167f5b3cc",
+      "regression_gate": "coherence_coverage_audit",
+      "scope": "Standalone immediate/delayed grant read, refill, PutM, multi-sharer clean victim, dirty-owner writeback, backpressure and selected protocol fault cases.",
+      "tests": [
+        "standalone grant, victim, refill, writeback and fault sequences"
+      ],
+      "top": "SharedLineEngine_tb",
+      "verification_contract": {
+        "checker_sources": [
+          {
+            "markers": [
+              "task automatic complete_xfer",
+              "accepted transfer completion did not return engine to idle"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_xfer_cases.svh"
+          },
+          {
+            "markers": [
+              "task automatic expect_engine_protocol_error"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_fault_cases.svh"
+          },
+          {
+            "markers": [
+              "Writeback consumed a data beat while memory was stalled",
+              "Writeback released refill before invalidation was accepted"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh"
+          }
+        ],
+        "test_sources": [
+          {
+            "markers": [
+              "test_grant_read_backpressure",
+              "PASS: grant read backpressure"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_grant_cases.svh"
+          },
+          {
+            "markers": [
+              "task automatic test_refill_hit_and_cold_miss",
+              "one ordered eight-beat line"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_xfer_cases.svh"
+          },
+          {
+            "markers": [
+              "PASS: dirty unowned victim waits for L2",
+              "PASS: dirty owner data is collected"
+            ],
+            "path": "dv/blocks/shared_line_engine/tb/include/engine_dirty_owner_case.svh"
+          }
+        ]
+      },
+      "verification_contract_sha256": "4ac74860e9d62d4e1854e714e940bf95bc08d9c701942cb14670d1b2c7cd3946"
     }
   },
-  "source_fingerprint": "308c75db2d945e5d67ea64746298fa317a2def28b659d6a828ad0b64487739a8"
+  "main_profiles": {
+    "fsm": "Native FSM-clean and per-instance RTL-derived metrics are independent",
+    "natural": "Natural-only is retained beside the release dataset",
+    "release_dataset": "White-box + fault injection"
+  },
+  "merge_policy": "Raw coverage is measured in each independent elaborated top.",
+  "repository_head": "d3c0a336c8855cd9f637e9069924685b04653c41",
+  "schema_version": 2,
+  "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b"
 }

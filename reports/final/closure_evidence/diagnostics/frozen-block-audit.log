@@ -1,0 +1,15 @@
+=== Coverage audit: coherent_cache_axi_subsystem (CoherentCacheAxiSubsystem_tb) ===
+PASS: coherent_cache_axi_subsystem; raw=reports/coherence/block_coverage/coherent_cache_axi_subsystem.dat; summary=reports/coherence/block_coverage/coherent_cache_axi_subsystem_summary.txt
+=== Coverage audit: directory_controller (DirectoryController_tb) ===
+PASS: directory_controller; raw=reports/coherence/block_coverage/directory_controller.dat; summary=reports/coherence/block_coverage/directory_controller_summary.txt
+=== Coverage audit: directory_mshr_bank (DirectoryMshrBank_tb) ===
+PASS: directory_mshr_bank; raw=reports/coherence/block_coverage/directory_mshr_bank.dat; summary=reports/coherence/block_coverage/directory_mshr_bank_summary.txt
+=== Coverage audit: shared_line_engine (SharedLineEngine_tb) ===
+PASS: shared_line_engine; raw=reports/coherence/block_coverage/shared_line_engine.dat; summary=reports/coherence/block_coverage/shared_line_engine_summary.txt
+=== Coverage audit: mesi_l1_controller (MesiL1Controller_tb) ===
+PASS: mesi_l1_controller; raw=reports/coherence/block_coverage/mesi_l1_controller.dat; summary=reports/coherence/block_coverage/mesi_l1_controller_summary.txt
+=== Coverage audit: shared_l2_directory_array (SharedL2DirectoryArray_tb) ===
+PASS: shared_l2_directory_array; raw=reports/coherence/block_coverage/shared_l2_directory_array.dat; summary=reports/coherence/block_coverage/shared_l2_directory_array_summary.txt
+=== Coverage audit: bus_blocks (CacheBusBlocks_tb) ===
+PASS: bus_blocks; raw=reports/coherence/block_coverage/bus_blocks.dat; summary=reports/coherence/block_coverage/bus_blocks_summary.txt
+Independent coverage datasets are intentionally not merged: each top has a different elaboration and testcase set.

@@ -1,0 +1,6 @@
+plugin -i slang
+read_slang --top MesiL1Controller -GTXN_ID_WIDTH=4 rtl/common/CoherenceProtocol.sv rtl/l1/MesiL1SnoopArbiter.sv rtl/l1/MesiL1Controller.sv reports/final/closure_evidence/proofs/primary_id_width.sv
+prep -top MesiL1Controller -flatten
+chformal -lower
+opt
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 8 -verify

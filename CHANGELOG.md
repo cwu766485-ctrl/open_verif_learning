@@ -2,6 +2,15 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
+## [v1.3 integration RC] — 2026-12-02
+
+- Added checked AXI response reordering, dirty writeback and refill overlap, response cancellation on reset, all-set replacement, and APB/MMIO address and data sweeps.
+- Exercised permission and error routing through every Directory MSHR context.
+- Refreshed the eight independent coverage datasets and bound structural proof proposals to canonical point IDs.
+- Restored the original educational Cache package alongside the MESI Cache project.
+- Isolated the coherence, per-instance FSM, and full-system CI campaigns following a runner shutdown.
+- Release review remains open. The current evidence is in the [coverage report](reports/final/final_coverage_report.md) and [regression summary](reports/final/final_regression_summary.md).
+
 ## [v1.3-rc1] — 2026-12-01 (Release Candidate — `final-dv-signoff`)
 
 ### Frozen Product RTL

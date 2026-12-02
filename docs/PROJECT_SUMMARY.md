@@ -1,5 +1,9 @@
 # 项目一页纸：双核 MESI Cache 子系统（设计 + 验证）
 
+## v1.3 候选状态
+
+主系统仍采用独立的 Natural、Native FSM-clean 和 White-box/Fault Injection 测量。验收覆盖范围包含八个 elaborated top。AXI 与 Directory Bank 的新增定向测试和证明按源码指纹归档，复核仍为 OPEN。[当前覆盖数据](../reports/final/final_coverage_report.md) · [发布回归状态](../reports/final/final_regression_summary.md) · [原课程工程](../workspace/README.md)
+
 ## 做了什么
 
 一个双核、基于 Directory 的 MESI cache 子系统 RTL，以及一整套开源验证环境。

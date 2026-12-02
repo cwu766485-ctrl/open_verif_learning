@@ -1,0 +1,5 @@
+GitHub Actions run 46825069366, job 143268024911, 88d9ede
+2026-12-02T07:21:46.1015417Z Building independent RTL FSM coverage monitors
+2026-12-02T07:26:02.0341409Z make: *** [Makefile:667: coherence_rtl_fsm_gate] Terminated
+2026-12-02T07:26:02.1184929Z ##[error]Process completed with exit code 143.
+2026-12-02T07:26:02.1186348Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.

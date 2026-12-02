@@ -1,0 +1,245 @@
+{
+  "deltas": [
+    {
+      "change": "new",
+      "count": 2,
+      "dataset_id": "axi_subsystem",
+      "metric": "branch"
+    },
+    {
+      "change": "new",
+      "count": 4,
+      "dataset_id": "axi_subsystem",
+      "metric": "line"
+    },
+    {
+      "change": "new",
+      "count": 4881,
+      "dataset_id": "axi_subsystem",
+      "metric": "toggle"
+    },
+    {
+      "change": "new",
+      "count": 55,
+      "dataset_id": "directory_mshr_bank",
+      "metric": "toggle"
+    }
+  ],
+  "open_zero_points": 11028,
+  "pending_proof_points": 1959,
+  "proof_groups": [
+    {
+      "count": 1,
+      "dataset_id": "axi_subsystem",
+      "group": "axi_write_buffer_limit_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 1,
+      "dataset_id": "axi_subsystem",
+      "group": "directory_snoop_target_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 11,
+      "dataset_id": "axi_subsystem",
+      "group": "engine_grant_tieoff",
+      "metric": "branch"
+    },
+    {
+      "count": 1,
+      "dataset_id": "axi_subsystem",
+      "group": "l1_snoop_data_metadata_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 4,
+      "dataset_id": "axi_subsystem",
+      "group": "directory_snoop_target_proof",
+      "metric": "line"
+    },
+    {
+      "count": 2,
+      "dataset_id": "axi_subsystem",
+      "group": "engine_grant_tieoff",
+      "metric": "line"
+    },
+    {
+      "count": 6,
+      "dataset_id": "axi_subsystem",
+      "group": "l1_snoop_data_metadata_proof",
+      "metric": "line"
+    },
+    {
+      "count": 3,
+      "dataset_id": "axi_subsystem",
+      "group": "shared_line_legal_state_proof",
+      "metric": "line"
+    },
+    {
+      "count": 200,
+      "dataset_id": "axi_subsystem",
+      "group": "axi_constants",
+      "metric": "toggle"
+    },
+    {
+      "count": 348,
+      "dataset_id": "axi_subsystem",
+      "group": "bank_alignment_proof",
+      "metric": "toggle"
+    },
+    {
+      "count": 148,
+      "dataset_id": "axi_subsystem",
+      "group": "engine_grant_tieoff",
+      "metric": "toggle"
+    },
+    {
+      "count": 222,
+      "dataset_id": "axi_subsystem",
+      "group": "inactive_write_slots",
+      "metric": "toggle"
+    },
+    {
+      "count": 18,
+      "dataset_id": "axi_subsystem",
+      "group": "mmio_window",
+      "metric": "toggle"
+    },
+    {
+      "count": 32,
+      "dataset_id": "axi_subsystem",
+      "group": "primary_id_width",
+      "metric": "toggle"
+    },
+    {
+      "count": 14,
+      "dataset_id": "axi_subsystem",
+      "group": "transfer_enum",
+      "metric": "toggle"
+    },
+    {
+      "count": 1,
+      "dataset_id": "bus_blocks",
+      "group": "axi_write_buffer_limit_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 100,
+      "dataset_id": "bus_blocks",
+      "group": "axi_constants",
+      "metric": "toggle"
+    },
+    {
+      "count": 1,
+      "dataset_id": "directory_controller",
+      "group": "directory_snoop_target_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 4,
+      "dataset_id": "directory_controller",
+      "group": "directory_snoop_target_proof",
+      "metric": "line"
+    },
+    {
+      "count": 4,
+      "dataset_id": "directory_controller",
+      "group": "transfer_enum",
+      "metric": "toggle"
+    },
+    {
+      "count": 1,
+      "dataset_id": "directory_mshr_bank",
+      "group": "directory_snoop_target_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 4,
+      "dataset_id": "directory_mshr_bank",
+      "group": "directory_snoop_target_proof",
+      "metric": "line"
+    },
+    {
+      "count": 348,
+      "dataset_id": "directory_mshr_bank",
+      "group": "bank_alignment_proof",
+      "metric": "toggle"
+    },
+    {
+      "count": 14,
+      "dataset_id": "directory_mshr_bank",
+      "group": "transfer_enum",
+      "metric": "toggle"
+    },
+    {
+      "count": 348,
+      "dataset_id": "main_subsystem",
+      "group": "bank_alignment_proof",
+      "metric": "toggle"
+    },
+    {
+      "count": 28,
+      "dataset_id": "main_subsystem",
+      "group": "engine_grant_tieoff",
+      "metric": "toggle"
+    },
+    {
+      "count": 12,
+      "dataset_id": "main_subsystem",
+      "group": "mmio_window",
+      "metric": "toggle"
+    },
+    {
+      "count": 32,
+      "dataset_id": "main_subsystem",
+      "group": "primary_id_width",
+      "metric": "toggle"
+    },
+    {
+      "count": 14,
+      "dataset_id": "main_subsystem",
+      "group": "transfer_enum",
+      "metric": "toggle"
+    },
+    {
+      "count": 1,
+      "dataset_id": "mesi_l1_controller",
+      "group": "l1_snoop_data_metadata_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 6,
+      "dataset_id": "mesi_l1_controller",
+      "group": "l1_snoop_data_metadata_proof",
+      "metric": "line"
+    },
+    {
+      "count": 24,
+      "dataset_id": "mesi_l1_controller",
+      "group": "primary_id_width",
+      "metric": "toggle"
+    },
+    {
+      "count": 1,
+      "dataset_id": "shared_l2_directory_array",
+      "group": "l2_write_ready_proof",
+      "metric": "branch"
+    },
+    {
+      "count": 2,
+      "dataset_id": "shared_l2_directory_array",
+      "group": "l2_write_ready_proof",
+      "metric": "line"
+    },
+    {
+      "count": 3,
+      "dataset_id": "shared_line_engine",
+      "group": "shared_line_legal_state_proof",
+      "metric": "line"
+    }
+  ],
+  "same_point_denominators": true,
+  "sampled_commit": "d3c0a336c8855cd9f637e9069924685b04653c41",
+  "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b"
+}

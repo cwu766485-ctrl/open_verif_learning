@@ -1,0 +1,6 @@
+plugin -i slang
+read_slang --top SharedLineEngine rtl/common/CoherenceProtocol.sv rtl/coherence/SharedLineEngine.sv reports/final/closure_evidence/proofs/single_write_issue.sv
+prep -top SharedLineEngine -flatten
+chformal -lower
+opt
+sat -set-assumes -prove-asserts -tempinduct -seq 2 -maxsteps 8 -verify

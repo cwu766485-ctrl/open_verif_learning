@@ -1,0 +1,7 @@
+plugin -i slang
+read_slang --top DirectoryMshrBank -GNUM_MSHRS=4 -GMSHR_ID_WIDTH=2 rtl/common/CoherenceProtocol.sv rtl/directory/DirectoryController.sv rtl/directory/DirectoryMshrBank.sv reports/final/closure_evidence/proofs/bank_alignment_proof.sv
+prep -top DirectoryMshrBank -flatten
+chformal -lower
+memory_map
+opt
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 8 -verify

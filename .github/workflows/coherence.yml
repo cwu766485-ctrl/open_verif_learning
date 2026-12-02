@@ -126,6 +126,9 @@ jobs:
       - name: Install build dependencies
         run: bash .github/scripts/install-apt-deps-with-retry.sh
 
+      - name: Create FSM project virtual environment
+        run: python3 -m venv .tooling/venv
+
       - name: Enforce per-instance RTL FSM coverage
         run: source scripts/env.sh && make COHERENCE_JOBS=2 coherence_rtl_fsm_gate
 

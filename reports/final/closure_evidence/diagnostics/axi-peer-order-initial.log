@@ -1,0 +1,2 @@
+[36235000] %Fatal: writeback_payload_case.svh:154: Assertion failed in CoherentCacheAxiSubsystem_tb.check_writeback_stalls_and_cancellation.unnamedblk63: Peer refill failed to complete while B was withheld
+%Error: ../dv/blocks/coherent_cache_axi_subsystem/tb/include/writeback_payload_case.svh:154: Verilog $stop

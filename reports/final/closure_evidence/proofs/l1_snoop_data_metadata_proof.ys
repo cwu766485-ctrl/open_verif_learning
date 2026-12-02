@@ -1,0 +1,5 @@
+plugin -i slang
+read_slang --top MesiL1Controller rtl/common/CoherenceProtocol.sv rtl/l1/MesiL1SnoopArbiter.sv rtl/l1/MesiL1Controller.sv reports/final/closure_evidence/proofs/l1_snoop_data_metadata_proof.sv
+prep -top MesiL1Controller -flatten
+chformal -lower
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 6 -verify

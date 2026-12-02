@@ -1,0 +1,29 @@
+Remote heads and tags
+41d7cd5bd75a06985e50933a625199b62c2ccb37	refs/heads/final-dv-signoff
+d3c0a336c8855cd9f637e9069924685b04653c41	refs/heads/integration/latest-cache
+d9010e29751f183e7eff2220f079780db6e1a506	refs/heads/main
+e3008dc522e0f3060261da268165f4ad527f48be	refs/heads/release/v1.0
+a3270dba789c9572e3c8a7815d818aa8f8aaf48e	refs/heads/release/v1.1
+06008c83680c19b46139908f7138eb75ed804129	refs/heads/release/v1.2
+3932487065141b0e8356b5d007d3e63027bbc629	refs/heads/release/v1.3
+1b643d964405abfca40002185b7eb6078ee83f4c	refs/tags/archive/v1.3-coverage-closure
+
+Local branch reachability vs candidate
+refs/heads/codex/v1.3-coverage-closure 0	16
+refs/heads/dv/axi-coverage-closure 0	9
+refs/heads/dv/coverage-bank 0	4
+refs/heads/dv/coverage-data 0	3
+refs/heads/dv/coverage-l2 0	5
+refs/heads/dv/coverage-next 0	6
+refs/heads/final-dv-signoff 0	11
+refs/heads/integration/latest-cache 0	0
+
+Remote PR #4 snapshot
+{"baseRefName":"main","headRefName":"integration/latest-cache","headRefOid":"d3c0a336c8855cd9f637e9069924685b04653c41","isDraft":true,"mergeStateStatus":"UNSTABLE","reviewDecision":"","state":"OPEN","url":"https://github.com/cwu766485-ctrl/open_verif_learning/pull/4"}
+
+Preserved course tree hash comparison
+workspace/picker_fifo 84abeab5391ccd9eac3dbc2074d54cfeaf2a8b46 84abeab5391ccd9eac3dbc2074d54cfeaf2a8b46
+workspace/toffee_fifo 3805f795f116c4f019ef3a4418e9df70ad293953 3805f795f116c4f019ef3a4418e9df70ad293953
+workspace/nutshell_src b7cd2f5fa666cf2d03dc79856d71b9fc850a57fd b7cd2f5fa666cf2d03dc79856d71b9fc850a57fd
+workspace/nutshell_cache 660adb4c544b5974ee84900b71eb185c261a1abc 660adb4c544b5974ee84900b71eb185c261a1abc
+docs/letures de553fedb0e97072482bf233266ee69bd9a2b063 de553fedb0e97072482bf233266ee69bd9a2b063

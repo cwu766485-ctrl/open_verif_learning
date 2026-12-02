@@ -1,0 +1,7 @@
+plugin -i slang
+read_slang --top LineMemoryAxi4Adapter rtl/common/CoherenceProtocol.sv rtl/bus/axi/LineMemoryAxi4Adapter.sv reports/final/closure_evidence/proofs/axi_write_buffer_limit_proof.sv
+prep -top LineMemoryAxi4Adapter -flatten
+chformal -lower
+memory_map
+opt
+sat -prove-asserts -seq 1 -verify

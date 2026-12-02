@@ -1,0 +1,12 @@
+  );
+  /* verilator lint_on PINCONNECTEMPTY */
+
+  DirectoryMshrBank #(
+    .TXN_ID_WIDTH(TXN_ID_WIDTH), .NUM_MSHRS(NUM_MSHRS),
+    .L2_SET_INDEX_WIDTH($clog2(L2_SETS))
+  ) directory_controller (
+    .clock(clock), .reset(reset),
+    .req_valid(cluster_dir_req_valid && dir_lookup_available),
+6:  parameter int NUM_MSHRS = 4,
+10:  parameter int L2_SETS = 512
+295:  localparam int MSHR_ID_WIDTH = (NUM_MSHRS < 2) ? 1 : $clog2(NUM_MSHRS);

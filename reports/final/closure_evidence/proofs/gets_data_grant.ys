@@ -1,0 +1,6 @@
+plugin -i slang
+read_slang --top DirectoryController -GTXN_ID_WIDTH=4 rtl/common/CoherenceProtocol.sv rtl/directory/DirectoryController.sv reports/final/closure_evidence/proofs/gets_data_grant.sv
+prep -top DirectoryController -flatten
+chformal -lower
+opt
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 8 -verify

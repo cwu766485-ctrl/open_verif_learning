@@ -1,0 +1,6 @@
+plugin -i slang
+read_slang --top DirectoryController rtl/common/CoherenceProtocol.sv rtl/directory/DirectoryController.sv reports/final/closure_evidence/proofs/transfer_enum.sv
+prep -top DirectoryController -flatten
+chformal -lower
+opt
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 8 -verify

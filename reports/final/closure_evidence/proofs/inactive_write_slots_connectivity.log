@@ -1,0 +1,6 @@
+rtl/top/CoherentCacheAxiSubsystem.sv:150:    .mem_wr_req_valid(line_wr_req_valid), .mem_wr_req_ready(line_wr_req_ready),
+rtl/top/CoherentCacheAxiSubsystem.sv:155:    .mem_wr_rsp_valid(line_wr_rsp_valid), .mem_wr_rsp_ready(line_wr_rsp_ready),
+rtl/top/CoherentCacheSubsystem.sv:845:    mem_wr_req_valid = !reset &&
+rtl/top/CoherentCacheSubsystem.sv:847:                       (engine_state_q == ENGINE_VICTIM_WRITE_REQ);
+rtl/top/CoherentCacheSubsystem.sv:1160:    .mem_wr_rsp_valid(mem_wr_rsp_valid), .mem_wr_rsp_ready(mem_wr_rsp_ready),
+rtl/top/CoherentCacheSubsystem.sv:1187:    .mem_wr_req_valid(mem_wr_req_valid), .mem_wr_req_ready(mem_wr_req_ready),

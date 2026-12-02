@@ -1,0 +1,7 @@
+plugin -i slang
+read_slang --top SharedL2DirectoryArray -GSETS=4 -GWAYS=2 -GTAG_WIDTH=24 rtl/common/CoherenceProtocol.sv rtl/l2/SharedL2DirectoryArray.sv reports/final/closure_evidence/proofs/l2_write_ready_proof.sv
+prep -top SharedL2DirectoryArray -flatten
+chformal -lower
+memory_map
+opt
+sat -prove-asserts -seq 1 -verify

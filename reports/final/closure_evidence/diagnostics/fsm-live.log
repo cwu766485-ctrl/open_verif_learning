@@ -1,0 +1,6 @@
+Building independent RTL FSM coverage monitors
+Running complete FSM stimulus suites
+Checking Shared Line Engine error transitions
+Replaying the remaining synchronous reset transitions
+Native FSM coverage: 14/14 states, 12/12 arcs
+RTL-derived FSM coverage: CLOSED; 0 open points, 0 unexpected points; /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/reports/coherence/rtl_fsm/summary.md

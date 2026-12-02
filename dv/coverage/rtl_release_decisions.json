@@ -1,8 +1,9 @@
 {
+  "pending_review_file": "reports/final/coverage_waivers.csv",
   "points": [],
   "policy": "Raw hits are machine-attested per exact dataset. Active points contain zero-count review decisions only. Historical records are retained separately and never auto-migrated.",
-  "schema_version": 2,
-  "source_fingerprint": "fc32de7aee92ec8450a6eedc927bed637eb490c6c31678e63074fef796d9f385",
+  "schema_version": 1,
+  "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b",
   "stale_decisions": [
     {
       "archive_note": "Not active for release decisions; manual point-by-point re-review is required before any future reuse.",

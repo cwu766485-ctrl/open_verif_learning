@@ -1,0 +1,12 @@
+python: /home/preston/workspace/nutshell_cache/.tooling/venv/bin/python3
+Python 3.12.3
+pytest: /home/preston/workspace/nutshell_cache/.tooling/venv/bin/pytest
+pytest 9.1.1
+toffee: OK
+picker: /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/.tooling/picker-install/bin/picker
+Running as normal executable
+version: 0.9.0-HEAD-c100874-2026-08-06
+sby: /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/.tooling/sby-install/bin/sby
+SBY v0.70
+verilator: /home/preston/workspace/nutshell_cache/.tooling/oss-cad-suite/bin/verilator
+Verilator 5.053 devel rev v5.052-521-g6388139f7 (mod)

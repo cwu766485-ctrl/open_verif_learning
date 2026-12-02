@@ -2,11 +2,11 @@
 
 [![Cache CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/coherence.yml/badge.svg?branch=main)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/coherence.yml)
 
-这是一个面向开源数字 IC 验证的双核 MESI Cache 子系统项目（包含独立双 L1D、共享 inclusive L2 + Directory、AXI4 内存接口与 APB 性能 CSR）。当前处于 **v1.3 Release Candidate**。冻结主子系统数据集记录了 LCOV Line `1053/1053`、Native Line `289/289`、Branch `632/632` 和 Raw Toggle `27674/29838`。FSM-clean 数据集的 Verilator Native FSM 为 **`14/14` State、`12/12` Arc**。逐实例 RTL 状态转移的覆盖情况见独立报告。发布签核仍待完成。PPA、物理 SRAM 映射和芯片级时序不在交付范围内。
+这是一个面向开源数字 IC 验证的双核 MESI Cache 子系统项目，包含双 L1D、共享 inclusive L2 与 Directory、AXI4 内存接口和 APB 性能 CSR。当前处于 **v1.3 Release Candidate**，发布门禁为 **OPEN**。八个数据集的 Raw 与 Adjusted 覆盖、当前源码指纹和逐点复核状态以[当前覆盖收敛报告](reports/final/final_coverage_report.md)为准。
 
-> **v1.3 签核证据入口**：[独立 RTL FSM 转移覆盖](docs/rtl_fsm_coverage.md) · [冻结版 Native FSM 矩阵](reports/final/fsm_transition_matrix.csv) · [最终覆盖率审计报告](reports/final/final_coverage_report.md) · [最终回归汇总](reports/final/final_regression_summary.md) · [Toggle Waiver 清单](reports/final/coverage_waivers.csv) · [覆盖率构建隔离清单](reports/final/coverage_scope_manifest.json) · [仓库清理清单](reports/final/cleanup_manifest.csv) · [发布清单](reports/final/release_manifest.json) · [SHA256SUMS](reports/final/SHA256SUMS) · [CHANGELOG](CHANGELOG.md)
+> **v1.3 签核证据入口**：[独立 RTL FSM 转移覆盖](docs/rtl_fsm_coverage.md) · [逐实例 RTL FSM 矩阵](reports/final/fsm_transition_matrix.csv) · [最终覆盖率审计报告](reports/final/final_coverage_report.md) · [最终回归汇总](reports/final/final_regression_summary.md) · [Toggle Waiver 清单](reports/final/coverage_waivers.csv) · [覆盖率构建隔离清单](reports/final/coverage_scope_manifest.json) · [仓库清理清单](reports/final/cleanup_manifest.csv) · [发布清单](reports/final/release_manifest.json) · [SHA256SUMS](reports/final/SHA256SUMS) · [CHANGELOG](CHANGELOG.md)
 
-FIFO Picker、Toffee 和 NutShell Chisel 学习材料保留在原有工作区目录。[学习材料索引](workspace/README.md)
+Picker FIFO、Toffee FIFO、NutShell Chisel 和原 SimpleBus Cache 课程工程位于原工作区目录。[学习材料索引](workspace/README.md)
 
 ## 架构
 

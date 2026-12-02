@@ -1,0 +1,4 @@
+842:    mem_rd_data_ready = !reset;
+843:    mem_wr_rsp_ready = !reset;
+146:    .mem_rd_data_valid(line_rd_data_valid), .mem_rd_data_ready(line_rd_data_ready),
+155:    .mem_wr_rsp_valid(line_wr_rsp_valid), .mem_wr_rsp_ready(line_wr_rsp_ready),

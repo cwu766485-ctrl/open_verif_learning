@@ -1,0 +1,5 @@
+plugin -i slang
+read_slang --top DirectoryController rtl/common/CoherenceProtocol.sv rtl/directory/DirectoryController.sv reports/final/closure_evidence/proofs/directory_snoop_target_proof.sv
+prep -top DirectoryController -flatten
+chformal -lower
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 12 -verify

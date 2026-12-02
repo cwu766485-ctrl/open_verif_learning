@@ -1,0 +1,5 @@
+plugin -i slang
+read_slang --top SharedLineEngine rtl/common/CoherenceProtocol.sv rtl/coherence/SharedLineEngine.sv reports/final/closure_evidence/proofs/shared_line_legal_state_proof.sv
+prep -top SharedLineEngine -flatten
+chformal -lower
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 6 -verify

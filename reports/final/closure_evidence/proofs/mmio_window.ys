@@ -1,0 +1,6 @@
+plugin -i slang
+read_slang --top CpuMmioRouter rtl/common/CoherenceProtocol.sv rtl/interconnect/CpuMmioRouter.sv reports/final/closure_evidence/proofs/mmio_window.sv
+prep -top CpuMmioRouter -flatten
+chformal -lower
+opt
+sat -prove-asserts -tempinduct -seq 2 -maxsteps 8 -verify

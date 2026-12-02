@@ -1,0 +1,398 @@
+{
+  "status": "CLOSED",
+  "native_fsm_clean": {
+    "fsm_state": [
+      14,
+      14
+    ],
+    "fsm_arc": [
+      12,
+      12
+    ]
+  },
+  "rtl_derived": {
+    "l1_primary.0": {
+      "state": [
+        7,
+        7
+      ],
+      "arc": [
+        12,
+        12
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        6,
+        6
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "l1_primary.1": {
+      "state": [
+        7,
+        7
+      ],
+      "arc": [
+        12,
+        12
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        6,
+        6
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "l1_secondary.0": {
+      "state": [
+        6,
+        6
+      ],
+      "arc": [
+        6,
+        6
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        5,
+        5
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "l1_secondary.1": {
+      "state": [
+        6,
+        6
+      ],
+      "arc": [
+        6,
+        6
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        5,
+        5
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "directory.0": {
+      "state": [
+        10,
+        10
+      ],
+      "arc": [
+        14,
+        14
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        9,
+        9
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "directory.1": {
+      "state": [
+        10,
+        10
+      ],
+      "arc": [
+        14,
+        14
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        9,
+        9
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "directory.2": {
+      "state": [
+        10,
+        10
+      ],
+      "arc": [
+        14,
+        14
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        9,
+        9
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "directory.3": {
+      "state": [
+        10,
+        10
+      ],
+      "arc": [
+        14,
+        14
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        9,
+        9
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "shared_line.integrated": {
+      "state": [
+        14,
+        14
+      ],
+      "arc": [
+        33,
+        33
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        13,
+        13
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "shared_line.block": {
+      "state": [
+        16,
+        16
+      ],
+      "arc": [
+        39,
+        39
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        15,
+        15
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "snoop.0": {
+      "state": [
+        6,
+        6
+      ],
+      "arc": [
+        9,
+        9
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        5,
+        5
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "snoop.1": {
+      "state": [
+        6,
+        6
+      ],
+      "arc": [
+        9,
+        9
+      ],
+      "event": [
+        0,
+        0
+      ],
+      "reset": [
+        5,
+        5
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    },
+    "mmio": {
+      "state": [
+        3,
+        3
+      ],
+      "arc": [
+        3,
+        3
+      ],
+      "event": [
+        5,
+        5
+      ],
+      "reset": [
+        2,
+        2
+      ],
+      "invalid_recovery": [
+        1,
+        1
+      ]
+    }
+  },
+  "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b",
+  "open_points": [],
+  "unexpected_points": [],
+  "rtl_sha256": {
+    "rtl/cluster/DualL1MesiCluster.sv": "ff9b4020482c3aec7005e915f34c8df2c5ba1414a88e98a609d6b160a4342f03",
+    "rtl/coherence/SharedLineEngine.sv": "268eb16e56bce7dc99c37f13fbccdd94ce69d293847bcc2059370ac2b534d364",
+    "rtl/directory/DirectoryController.sv": "47007fef500397b112d63c15d3697879e02282b8f1886cded77cef48e00279b3",
+    "rtl/interconnect/CpuMmioRouter.sv": "2f3e129ba67949c8de0cbf74ee151ff8bec5e89110b706dcc8432100db4b8966",
+    "rtl/l1/MesiL1Controller.sv": "7b09fd6d709d25d667dfbb1b90b17f9d7a685d8b6759e8302bc13054bb8f8cb1",
+    "rtl/top/CoherentCacheSubsystem.sv": "bf6e36deeb6362466fcd134500e277f2a8454c146735d96b19bf3d3b9ec28298"
+  },
+  "run_log_sha256": {
+    "natural_smoke": "d4f00b68c456d66a47a6b2c24ec8217f6c9419a224b10594eca3fc4b8f35b4ce",
+    "natural_00000001": "16f7e6c300fab8046298631250502936e4f922044408c19040cbfc1d0bccd63f",
+    "natural_00001234": "22087c2ff54204718bc275df5e6827542bd294ea82365552b346fe78f990cd54",
+    "natural_5EEDC0DE": "6bac18ac0dfe563a32a38d9400ed79f3ddcbea89f2b5f76c7941d66ade71c902",
+    "natural_DEADBEEF": "578aba16cae1ecc72c7f3ceea47c7b4cf085f2f85444fb5bafe76e240070a084",
+    "natural_2468ACE0": "6ca625b1baef5325a7bd7e5e80bfc29f2effaa090e14e3bc8e8f78186fc31de5",
+    "natural_multisnoop": "1ab840b2f6524df4ec7ed81e1261c1bf22ff0979c6e359cc07d0837cde29c5f9",
+    "natural_directed": "ecf92a966ad210dc6aad801b0132114da1f77c55e9935d3bf1c5569a55fc34f7",
+    "diagnostic": "2ca5b799ce0f0dcfc992f99589e91e94eab6e27aee15f18ed96b0f45265a4566",
+    "diagnostic_directed": "2223a7f7962e0860f06605b3776a3847ec585b68e41931a18f1740cfe4714e1e",
+    "diagnostic_engine_fault_0": "0f6de3e8abd61a9d010c0dba00c6cba017b652dc06a11e515fb0e51c44a22e99",
+    "diagnostic_engine_fault_1": "0214ead9f0565acaa2c47e2affeb886656eb17435825aec5d8dd0d8df5957c4d",
+    "diagnostic_engine_fault_2": "580c48e410f709802fe06dc53027193e8cab67ad9e476a7478fc71edbb79c6c9",
+    "diagnostic_engine_fault_3": "dc26c13f6dfabf62253aa9c33a012552d9b259a286ce87b02245ff153f281628",
+    "diagnostic_engine_fault_4": "e6368457b898ddbc3c3d9b387c4030ba61cd7d6eb86c7abba5cd83028861731c",
+    "diagnostic_engine_fault_5": "bf5cd48b46373b71b4665815fed7cead443a55ce144ce70c31cca6c160d20ee5",
+    "diagnostic_engine_fault_6": "7b4bdebe1f04e508040aa2335f348a8a6c4ee4ec3c37c926245c99310551e2cf",
+    "diagnostic_engine_fault_7": "9afcc3ec709a035baa6f38534fba4a8d0c65cabaf0aea340186831446b7eccf7",
+    "diagnostic_engine_fault_8": "d3fe83c365546021ca1e4e52481a55929ca6e87d3be9112282fec2d7a8e3e3ba",
+    "diagnostic_engine_fault_9": "7940d0002290300da299e6af082d73d1c602c2aeddb949edbf2b4fdb27a8c2dd",
+    "diagnostic_engine_fault_12": "2a38bc6fe26876f4c45824688fcbb93baf6ebf72f45617ae3bd583601806f1e5",
+    "diagnostic_engine_fault_13": "17cc13c95768448f3a0c52260d27586b8d7f360a1a5b7d9e8866c9395d695db4",
+    "diagnostic_engine_fault_14": "d709df3d150fd2b8f671fd073508ee4799d5ffd3a36c7172c20b0983a399ea5d",
+    "engine_block": "53c6bb256ff6780cc7d3e7a4099854ebc769ebca210b7b8779b5092437a216f3",
+    "block_invalid": "3e0b9a727331ba945986518af0d1fc3d48fbefec941e5b2c6d8beab14c7ecd1b",
+    "block_engine_fault_0": "351a55d5dd82e2363c551666c85aea8b6549af1095f36c13658cd15bdc49572e",
+    "block_engine_fault_1": "d793518e64b57b4d951b0075b327cfd1dde94f75c460fd86eb2d5bbc9f7b97ee",
+    "block_engine_fault_2": "ad8220b529e868ca838bae6c8be25dd2694d63bebe59a6d5ee4981ac98d8892a",
+    "block_engine_fault_3": "af69c0dbce4a5a926152d65e4d410fce994cbb788fd4945ff2208234612f40c9",
+    "block_engine_fault_4": "e9972b048cd5a81ec7c16ba4025bcc55c0d73d2e4546f2b38ba302c02d8dd0da",
+    "block_engine_fault_5": "410c497e6c1c9de52edbd5b16a0f6853c4159f16bcaee462219b0b8bfed76bcd",
+    "block_engine_fault_6": "57dbd3878d7b8301354f858fb1753f9bfe7a3d44b070fd5d9fa3aa4c8bfa4760",
+    "block_engine_fault_7": "589b57d8aa8bd70986f86a50548c4d551160a91d39c25056a9391e3f928a1a51",
+    "block_engine_fault_8": "dac1e29a1f9df9cefd61c23475d5a21d126d1223bfbf4ef6a94f5c020386ba30",
+    "block_engine_fault_9": "58e10ffc8685a5f941ce98d1c70050a8dba365e3fcecb33413d7c5797cd10f5c",
+    "block_engine_fault_10": "9afdd259fc7501d238791b99fd24f333c5e58391a8ec3cad9adf4eedc1d44bb8",
+    "block_engine_fault_11": "1948d114ccc9682ee7a125b4c5bf347997fe38392404c8f69ae2e0f6cfb640c2",
+    "block_engine_fault_12": "947ae31fe7fcf2e5898e2bacbfc3d2861072d23d99fb0e3305b2434b32713a47",
+    "block_engine_fault_13": "ed142bb8149512c30e4fb7ce5fb5c1e8e8719e19617650a1f77656790bd77717",
+    "block_engine_fault_14": "2cd59bcaf8b8e79ac77358f2e87c4a3f8308682f5fc8d3886f0a945b10233868",
+    "reset_l1_secondary.1_1": "42b47b2bae6c95254ecc8a08a6d29c0d60b9c9971205f560131d89722107e754",
+    "reset_l1_secondary.1_2": "d1144a691602471a6181a7a8362cf6e162add43ae10b2a9f92940efefa8fb62a",
+    "reset_l1_secondary.1_3": "c9aed3f93ed16503d8d642d71aa14042869bec84faaf36fe9990abd7807ae5e7",
+    "reset_l1_secondary.1_4": "2e53e1141473b8b5dfc0afdf9c12748596436a480a941983a1e0335772b45cdf",
+    "reset_l1_secondary.1_5": "e6964ba574b9a39f4cf06d68446ee040e57538807727cfa82905ba0f43a70790",
+    "reset_directory.0_4": "5e781598cbda5e7632a0400a7fd5aee64ce89d9deb83595b9a8551b97db58fab",
+    "reset_directory.1_2": "74d1454d58756039b580ef37df2603898eccdc883277ade763fbf88563686c97",
+    "reset_directory.1_3": "174f6ba0bb27e7bb6dfc40820f8c15c0cee390e24078ed692a6c30a751068700",
+    "reset_directory.1_4": "ccbdfd7fd7878ffedd0385b07cd8a957fdf4fddea80c1b45e9be0e890c5862bb",
+    "reset_directory.2_2": "fb221a58cacb9f25fdd8ef2167ad0aec0a6a4b288261bfd1aab9d80b52416ceb",
+    "reset_directory.2_3": "7d6168f19b94b94dd938a9c163dd71f7b3bde6c51cae61b47d6da4fd98965730",
+    "reset_directory.2_4": "055f5b014423df14b81e876c110230d61f293e4fabf5d24c138562a5c6d286cb",
+    "reset_directory.2_7": "ab80c593acbf74a7d1f41742761dde43e74f84335071c314ccc00678c488bc22",
+    "reset_directory.2_8": "a6b7df4866774791431443646925af60e1e7ec247b1d0cebf3c9952cfb7b3437",
+    "reset_directory.3_2": "84fcc7c601fecaf81b729e42754a720b320402491f236445aaf8eddd15583258",
+    "reset_directory.3_3": "eb0ba255800e7c7b41bdbe8025a35cb19a961f3ac72f4e30640372fc0c4f55b5",
+    "reset_directory.3_4": "9ab663cab9fc7f415098b58bcaeb357336bb76e6d994f82081f576efb34e54f3",
+    "reset_directory.3_7": "ea19c1e05fb090919b4544d97e77178e7e5402efce13f8697d4f6d66b613b7b7",
+    "reset_directory.3_8": "bc49b86810b831e966beef312737b1b4ae07f4de1ee1beaee19474d5f4cc9792",
+    "reset_shared_line.integrated_1": "96ce1e434817204501837ca69de0c9035af6faef95a2b8c3aa5d83f3c83649e9",
+    "reset_shared_line.integrated_2": "226f1b4459a282921fb83b78dfab5d4f4ea942e68190c0152c5a14768358b040",
+    "reset_shared_line.integrated_6": "16c06146775c17b403de0cb01c913a3f8934758d55d790e787509cfee1587797",
+    "reset_shared_line.integrated_12": "d9627d78535da9088217c65362e3a58c7add96c51d515a203bbe625fffcd0ce3",
+    "reset_shared_line.integrated_13": "73579010fe6b377de669c21c7c2fc732960bc62ffa2dd9b28726e8c8aa56859e",
+    "reset_shared_line.integrated_14": "7a6afc18ab14795451581e9a859156a2475d8724c9459907c8670523162f141f",
+    "reset_shared_line.block_1": "7eacf759ba2387fc98afe6bf82d05efc8d9107ca72d012b039e8726e4269b03f",
+    "reset_shared_line.block_2": "248872e84e4141375e2c3d4236d7a5e923a81c3f54b11d2701ae7427845be8a7",
+    "reset_shared_line.block_3": "0711d8c4f4c56a3dd1468b7720e9d173ac548e84f207570c812fce7572afb2ff",
+    "reset_shared_line.block_4": "0be2085d286b3cb622ef892a18da138c9fd85b922f7d174af3b787dec956584e",
+    "reset_shared_line.block_5": "aa40560baefb1a638677dacee7030f52ea15193f1b71782a98f33214efcb5fc7",
+    "reset_shared_line.block_6": "9bf32a6fea67c4c4677fa4b2e647aac16bdce39199117497128b08874008a543",
+    "reset_shared_line.block_7": "bceca538195c3a510fbe28d3ab0e49c7528cb46cf76f8329c99a200c20666b57",
+    "reset_shared_line.block_8": "4abb7178a2557c9a755a3ff0869d645f89329b71bb83442f277a2ae2fe95bc13",
+    "reset_shared_line.block_9": "d022334692d1bffbc20811da3eda87daa6938ebc2bc397e165a82c773dc13fb7",
+    "reset_shared_line.block_10": "c0f70852f3915ca86e302ed79eb3427dbf5440a2624bb3ea6360132e1d4c6d0c",
+    "reset_shared_line.block_11": "b8e3830f0b2bced3191f0cfabb17bff3d6ddd43ed05fe40626cd0e69653b11a9",
+    "reset_shared_line.block_12": "82eb8c5111459f6030216f1f1457cf0f756591f118176f7e0a1d6516ba497afa",
+    "reset_shared_line.block_13": "30c5960310b7fb781092594fbebd420622e93d5b1de5b2f38182baa423953957",
+    "reset_shared_line.block_14": "5b9662d53ad6ff553cf53de07054fcbdb45d31e269ce064e3b8ea5f7b58b6cb6",
+    "reset_snoop.0_2": "caf3e2fd187169ffb075cba5a8b5d9367749dcde31245fdab30606a28ebb397b",
+    "reset_snoop.0_3": "8e2911751395d04a80db61e5af3ecc30d5e6a292a4de6db3c52c998fecad5b88",
+    "reset_snoop.1_2": "d8700cf0f33f00032a33c63dff4cffc60cf0a032e85c02c57e816c7ee36cfe59",
+    "reset_snoop.1_4": "022eba236de50b3a54ae0df285bbae5d5102d0d3049b2f80510c6c8f1f0d59ea"
+  },
+  "native_data_sha256": "e9fb8811ade3ad4fa785779ec84971b1ea9f88b1c0f9faae9c7092b897990f91"
+}
